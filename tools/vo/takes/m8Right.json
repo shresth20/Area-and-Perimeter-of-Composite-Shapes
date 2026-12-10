@@ -1,0 +1,12 @@
+{
+  "key": "m8Right",
+  "text": "Correct! 9 − 5 = 4 cm.",
+  "said": "Correct! 9 minus 5 equals 4 centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 9 minus 5 equals 4 centimetres.",
+  "spoken": "Correct! 9 minus 5 equals 4 centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! nˈIn mˈInəs fˈIv ˈikwᵊlz fˈɔɹ sˈɛntəmˌiTəɹz."
+}

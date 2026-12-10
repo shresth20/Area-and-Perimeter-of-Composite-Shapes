@@ -1,0 +1,47 @@
+[
+  {
+    "text": "Correct",
+    "start": 0.25,
+    "end": 0.775
+  },
+  {
+    "text": "10",
+    "start": 0.863,
+    "end": 1.175
+  },
+  {
+    "text": "minus",
+    "start": 1.175,
+    "end": 1.587
+  },
+  {
+    "text": "2",
+    "start": 1.587,
+    "end": 1.8
+  },
+  {
+    "text": "minus",
+    "start": 1.8,
+    "end": 2.2
+  },
+  {
+    "text": "6",
+    "start": 2.2,
+    "end": 2.688
+  },
+  {
+    "text": "equals",
+    "start": 2.688,
+    "end": 3.275
+  },
+  {
+    "text": "2",
+    "start": 3.275,
+    "end": 3.6
+  },
+  {
+    "text": "centimetres",
+    "start": 3.6,
+    "end": 4.85
+  }
+]

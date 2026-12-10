@@ -1,0 +1,12 @@
+{
+  "key": "m11Ask",
+  "text": "How wide is the border on the right?",
+  "said": "How wide is the border on the right?",
+  "mood": "ask",
+  "prompt": "How wide is the border on the right?",
+  "spoken": "How wide is the border on the right?",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "hˌW wˈId ɪz ðə bˈɔɹdəɹ ˌɔn ðə ɹˈIt?"
+}

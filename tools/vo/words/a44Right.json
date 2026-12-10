@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Correct",
+    "start": 0.25,
+    "end": 0.8
+  },
+  {
+    "text": "10",
+    "start": 0.887,
+    "end": 1.212
+  },
+  {
+    "text": "times",
+    "start": 1.212,
+    "end": 1.712
+  },
+  {
+    "text": "5",
+    "start": 1.712,
+    "end": 2.175
+  },
+  {
+    "text": "equals",
+    "start": 2.175,
+    "end": 2.675
+  },
+  {
+    "text": "50",
+    "start": 2.675,
+    "end": 3.163
+  },
+  {
+    "text": "square",
+    "start": 3.163,
+    "end": 3.663
+  },
+  {
+    "text": "centimetres",
+    "start": 3.663,
+    "end": 4.9
+  }
+]

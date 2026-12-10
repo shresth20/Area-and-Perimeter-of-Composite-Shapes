@@ -1,0 +1,12 @@
+{
+  "key": "m13Done",
+  "text": "Well done! The border is 6 cm wide on the right and 2 cm at the bottom.",
+  "said": "Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom.",
+  "mood": "right",
+  "prompt": "[cheerfully] Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom.",
+  "spoken": "Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "wˈɛl dˈʌn! ðə bˈɔɹdəɹ ɪz sˈɪks sˈɛntəmˌiTəɹz wˈId ˌɔn ðə ɹˈIt ænd tˈu sˈɛntəmˌiTəɹz æt ðə bˈɑTəm."
+}

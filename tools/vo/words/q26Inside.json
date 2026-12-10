@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Tap",
+    "start": 0.25,
+    "end": 0.512
+  },
+  {
+    "text": "an",
+    "start": 0.512,
+    "end": 0.637
+  },
+  {
+    "text": "outside",
+    "start": 0.637,
+    "end": 1.275
+  },
+  {
+    "text": "edge",
+    "start": 1.275,
+    "end": 2.025
+  }
+]

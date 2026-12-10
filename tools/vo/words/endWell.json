@@ -1,0 +1,67 @@
+[
+  {
+    "text": "Well",
+    "start": 0.25,
+    "end": 0.562
+  },
+  {
+    "text": "done",
+    "start": 0.562,
+    "end": 1.025
+  },
+  {
+    "text": "You",
+    "start": 1.137,
+    "end": 1.275
+  },
+  {
+    "text": "can",
+    "start": 1.275,
+    "end": 1.462
+  },
+  {
+    "text": "now",
+    "start": 1.462,
+    "end": 1.75
+  },
+  {
+    "text": "find",
+    "start": 1.75,
+    "end": 2.112
+  },
+  {
+    "text": "the",
+    "start": 2.112,
+    "end": 2.3
+  },
+  {
+    "text": "area",
+    "start": 2.3,
+    "end": 2.837
+  },
+  {
+    "text": "and",
+    "start": 2.837,
+    "end": 2.987
+  },
+  {
+    "text": "perimeter",
+    "start": 2.987,
+    "end": 3.725
+  },
+  {
+    "text": "of",
+    "start": 3.725,
+    "end": 3.888
+  },
+  {
+    "text": "composite",
+    "start": 3.888,
+    "end": 4.675
+  },
+  {
+    "text": "shapes",
+    "start": 4.675,
+    "end": 5.575
+  }
+]

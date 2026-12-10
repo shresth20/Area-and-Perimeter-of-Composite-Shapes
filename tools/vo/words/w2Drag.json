@@ -1,0 +1,47 @@
+[
+  {
+    "text": "Drag",
+    "start": 0.25,
+    "end": 0.637
+  },
+  {
+    "text": "the",
+    "start": 0.637,
+    "end": 0.738
+  },
+  {
+    "text": "square",
+    "start": 0.738,
+    "end": 1.337
+  },
+  {
+    "text": "and",
+    "start": 1.337,
+    "end": 1.5
+  },
+  {
+    "text": "join",
+    "start": 1.5,
+    "end": 1.85
+  },
+  {
+    "text": "it",
+    "start": 1.85,
+    "end": 1.988
+  },
+  {
+    "text": "to",
+    "start": 1.988,
+    "end": 2.087
+  },
+  {
+    "text": "the",
+    "start": 2.087,
+    "end": 2.212
+  },
+  {
+    "text": "rectangle",
+    "start": 2.212,
+    "end": 3.5
+  }
+]

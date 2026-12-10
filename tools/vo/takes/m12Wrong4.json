@@ -1,0 +1,12 @@
+{
+  "key": "m12Wrong4",
+  "text": "Not quite. Take away the top border too: 10 − 2 − 6.",
+  "said": "Not quite. Take away the top border too: 10 minus 2 minus 6.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. Take away the top border too: 10 minus 2 minus 6.",
+  "spoken": "Not quite. Take away the top border too: 10 minus 2 minus 6.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. tˈAk əwˈA ðə tˈɑp bˈɔɹdəɹ tˈu: tˈɛn mˈInəs tˈu mˈInəs sˈɪks."
+}

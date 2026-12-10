@@ -1,0 +1,12 @@
+{
+  "key": "m8Ask",
+  "text": "Now, how tall is the part of the rectangle above the square?",
+  "said": "Now, how tall is the part of the rectangle above the square?",
+  "mood": "ask",
+  "prompt": "Now, how tall is the part of the rectangle above the square?",
+  "spoken": "Now, how tall is the part of the rectangle above the square?",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˈW, hˌW tˈɔl ɪz ðə pˈɑɹt ʌv ðə ɹˈɛktˌæŋɡᵊl əbˈʌv ðə skwˈɛɹ?"
+}

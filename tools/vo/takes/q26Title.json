@@ -1,0 +1,12 @@
+{
+  "key": "q26Title",
+  "text": "Find the perimeter. Tap each side of the boundary.",
+  "said": "Find the perimeter. Tap each side of the boundary.",
+  "mood": "tell",
+  "prompt": "Find the perimeter. Tap each side of the boundary.",
+  "spoken": "Find the perimeter. Tap each side of the boundary.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "fˈInd ðə pəɹˈɪməTəɹ. tˈæp ˈiʧ sˈId ʌv ðə bˈWndəɹi."
+}

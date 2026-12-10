@@ -1,0 +1,12 @@
+{
+  "key": "m9Done",
+  "text": "Well done! The rectangle is 5 cm wide, and the part above the square is 4 cm tall.",
+  "said": "Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall.",
+  "mood": "right",
+  "prompt": "[cheerfully] Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall.",
+  "spoken": "Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "wˈɛl dˈʌn! ðə ɹˈɛktˌæŋɡᵊl ɪz fˈIv sˈɛntəmˌiTəɹz wˈId, ænd ðə pˈɑɹt əbˈʌv ðə skwˈɛɹ ɪz fˈɔɹ sˈɛntəmˌiTəɹz tˈɔl."
+}

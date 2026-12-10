@@ -1,0 +1,12 @@
+{
+  "key": "a43Tap",
+  "text": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+  "said": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+  "mood": "tell",
+  "prompt": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+  "spoken": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðə tˈɑp ɹˈɛktˌæŋɡᵊl ɪz twˈɛnti skwˈɛɹ sˈɛntəmˌiTəɹz. nˈW tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
+}

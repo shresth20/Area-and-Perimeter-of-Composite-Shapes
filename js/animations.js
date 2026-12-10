@@ -20,42 +20,55 @@
 
   /* ======================================================================
    * Sound
+   * Every beat asks js/sound.js for the sound of what it does -- a card
+   * laid down, a line pencilled, a point dropped in -- placed on its own
+   * timeline, so the sound lands on the frame it belongs to. sound.js picks
+   * the clip and decides whether it may sound: never while Skip runs a page
+   * out, never twice at once.
    * ====================================================================== */
-  var CLIPS = {
-    click:   'assets/audio/button-click.webm',
-    correct: 'assets/audio/correct-answer.webm',
-    wrong:   'assets/audio/incorrect-answer.webm',
-    cheer:   'assets/audio/confetti-sound.webm'
-  };
-  var A = global.GameAudio;
-  var live = Object.create(null);
-  var RING_MS = { correct: 600, wrong: 600 };
-  var rang = Object.create(null);
+  var S = global.Sound;
+  function cue(name, el, o) {
+    if (!S) return;
+    var opts = {};
+    if (o) Object.keys(o).forEach(function (k) { opts[k] = o[k]; });
+    if (el) opts.el = el;
+    S.cue(name, opts);
+  }
+  /* a cue `at` seconds into a timeline, on the same clock as its tweens */
+  function cueAt(tl, at, name, el, o) {
+    tl.call(cue, [name, el, o], M.gap(at));
+  }
+  /* The pencil on the paper while a stroke runs (at .. at + seconds): held
+     for a long stroke, one flick for a short one, nothing for a tick of a
+     line (a tap's own sound covers that). */
+  var PENCIL_MIN = 0.45;
+  var PENCIL_HOLD = 0.7;    /* a side drawn slowly (0.8 s and up) is heard all the way along */
+  function pencil(tl, at, seconds, el) {
+    if (!S || !(seconds >= PENCIL_MIN)) return;
+    var secs = M.dur(seconds);
+    if (secs < PENCIL_HOLD) { cueAt(tl, at, 'swipe', el); return; }
+    var pen = null;
+    tl.call(function () {
+      if (pen) pen.stop(0.05);
+      pen = S.held('pencil', secs + 0.4, { el: el });
+    }, null, M.gap(at));
+    tl.call(function () {
+      if (pen) { pen.stop(0.16); pen = null; }
+    }, null, M.gap(at) + secs);
+  }
 
+  /* The sounds the pages and sections ask for by name. A 'click' is a
+     control pressed: sound.js knows which one, and how it should sound. */
   function sfx(key) {
-    var src = CLIPS[key];
-    if (!src || !A || !M || !M.mayPlay(key)) return;
-    if (live[key]) live[key].stop();
-    var h = live[key] = A.play(src, { keep: true });
-    h.done.then(function () { if (live[key] === h) live[key] = null; });
-    rang[key] = performance.now();
+    if (!S) return;
+    if (key === 'click') return S.press();
+    if (key === 'cheer') return S.cheer();
+    if (key === 'start') return S.start();
+    return S.cue(key);
   }
-  function ringing() {
-    var now = performance.now(), left = 0;
-    Object.keys(RING_MS).forEach(function (k) {
-      if (rang[k]) left = Math.max(left, rang[k] + RING_MS[k] - now);
-    });
-    return left;
-  }
-  var POP_GATE = 46;
-  var popAt = 0;
-  function pop() {
-    var now = performance.now();
-    if (!A || (M.isMuted && M.isMuted())) return;
-    if (now - popAt < POP_GATE) return;
-    popAt = now;
-    A.play(CLIPS.click, { keep: true, volume: 0.3, rate: 0.94 + Math.random() * 0.2 });
-  }
+  function ringing() { return S ? S.ringing() : 0; }
+  /* something small landing (a section's own little arrivals) */
+  function pop() { if (S) S.cue('pop'); }
 
   /* ======================================================================
    * Strokes -- the dash trick
@@ -81,7 +94,7 @@
     M.set(line, { opacity: 1 });
     var tl = M.timeline({ revert: function () { undash([line]); } });
     stroke(tl, line, 0, seconds || 0.55, ease || 'power2.out');
-    tl.call(pop, null, 0);
+    pencil(tl, 0, seconds || 0.55, line);
     return tl;
   }
 
@@ -115,12 +128,14 @@
     line.__mask = path;
     return path;
   }
-  function drawDotted(line, seconds, ease) {
+  /* silent: no pencil tapping along it (it appears at once under reduced
+     motion, and what lands after it is the one sound) */
+  function drawDotted(line, seconds, ease, silent) {
     M.set(line, { opacity: 1 });
     var reveal = maskFor(line);
     var tl = M.timeline({ revert: function () { undash([reveal]); } });
     stroke(tl, reveal, 0, seconds || 0.7, ease || 'power1.inOut');
-    tl.call(pop, null, 0);
+    if (!silent) cueAt(tl, 0, 'dots', line);
     return tl;
   }
 
@@ -145,8 +160,13 @@
       }
     });
     tl.to(tip, { scale: 1, duration: M.dur(0.2), ease: M.POP }, 0);
-    tl.call(pop, null, 0);
     stroke(tl, s.edge, 0.2, seconds, 'sine.inOut');
+    /* the pen touches down and draws -- unless the shape simply appears
+       (reduced motion), when the colour going in is the one sound */
+    if (!M.reducedMotion() || o.fill === false) {
+      cueAt(tl, 0, 'tick', s.g);
+      pencil(tl, 0.2, seconds, s.g);
+    }
     tl.to(run, { t: 1, duration: M.dur(seconds), ease: 'sine.inOut', onUpdate: function () {
       var p = s.edge.getPointAtLength(run.t * len);
       tip.setAttribute('cx', G.round2(p.x));
@@ -157,6 +177,7 @@
       var c = s.centre();
       tl.fromTo(s.fill, { opacity: 0, scale: 0.9, svgOrigin: c.x + ' ' + c.y },
         { opacity: 1, scale: 1, duration: M.dur(0.5), ease: 'power2.out' }, M.gap(0.2 + seconds));
+      cueAt(tl, 0.2 + seconds, 'wash', s.g);         /* the colour poured in */
     }
     return tl;
   }
@@ -168,6 +189,7 @@
     M.set(s.g, { opacity: 0 });
     var tl = M.timeline({ willChange: s.g, willChangeValue: 'opacity' });
     tl.to(s.g, { opacity: 1, duration: M.dur(seconds || 0.5), ease: 'power2.out' });
+    cueAt(tl, 0, 'wash', s.g);
     return tl;
   }
   function showPoly(s, seconds) {
@@ -176,6 +198,7 @@
     M.set([s.edge, s.fill], { opacity: 1 });
     tl.fromTo(s.g, { opacity: 0, scale: 0.94, svgOrigin: c.x + ' ' + c.y },
       { opacity: 1, scale: 1, duration: M.dur(seconds || 0.5), ease: 'power3.out' });
+    cueAt(tl, 0, 'wash', s.g);
     return tl;
   }
   function putPoly(s) { M.set([s.edge, s.fill, s.g], { opacity: 1 }); }
@@ -188,14 +211,16 @@
     var tl = M.timeline({ revert: function () { M.set(sq, { clearProps: 'transform' }); } });
     tl.fromTo(sq, { scale: 0, svgOrigin: at.x + ' ' + at.y },
       { scale: 1, svgOrigin: at.x + ' ' + at.y, duration: M.dur(0.36), ease: 'back.out(2.2)' });
-    tl.call(pop, null, 0);
+    cueAt(tl, 0, 'tick', sq);
     return tl;
   }
   /* Angle arcs drawn round their corners, one after another. */
   function arcsIn(list, each) {
     var tl = M.timeline();
     [].concat(list).filter(Boolean).forEach(function (a, i) {
-      tl.add(growLine(a, 0.38, 'power2.out'), M.gap(i * (each == null ? 0.16 : each)));
+      var at = i * (each == null ? 0.16 : each);
+      tl.add(growLine(a, 0.38, 'power2.out'), M.gap(at));
+      cueAt(tl, at, 'swipe', a, { volume: 0.7 });
     });
     return tl;
   }
@@ -204,6 +229,7 @@
     var list = [].concat(marks).filter(Boolean);
     var tl = M.timeline({ revert: function () { M.set(list, { clearProps: 'transform' }); } });
     var n = times || 1;
+    if (list.length) cueAt(tl, 0, 'drop', list[0]);        /* look here */
     list.forEach(function (m) {
       var at = m.at || { x: 0, y: 0 };
       for (var i = 0; i < n; i++) {
@@ -222,6 +248,7 @@
     var tl = M.timeline({ revert: function () { undash([a.line, a.head]); } });
     stroke(tl, a.line, 0, 0.34 * k, 'power2.inOut');
     stroke(tl, a.head, 0.26 * k, 0.14 * k, 'power2.out');
+    cueAt(tl, 0, 'swipe', a.line, { volume: 0.8 });
     return tl;
   }
   /* A word sliding in beside the mark it names (from dx, dy), then its arrow. */
@@ -230,7 +257,7 @@
     var tl = M.timeline({ willChange: text, willChangeValue: 'transform, opacity',
       revert: function () { M.set(text, { clearProps: 'transform' }); } });
     tl.fromTo(text, { opacity: 0, x: f.x, y: f.y }, { opacity: 1, x: 0, y: 0, duration: M.dur(0.42), ease: 'power3.out' }, 0);
-    tl.call(pop, null, 0);
+    cueAt(tl, 0, 'deal', text);
     if (arrow) tl.add(arrowIn(arrow), M.gap(0.22));
     return tl;
   }
@@ -241,11 +268,14 @@
     var tl = M.timeline({ revert: function () { undash([m.line, m.ticks]); } });
     stroke(tl, m.ticks, 0, 0.22, 'power2.out');
     stroke(tl, m.line, 0.12, 0.42, 'power2.inOut');
+    /* the line ruled out (with its words at once, under reduced motion,
+       the writing is the one sound) */
+    if (!m.label || !M.reducedMotion()) cueAt(tl, 0.12, 'swipe', m.g);
     tl.fromTo(m.heads, { opacity: 0 }, { opacity: 1, duration: M.dur(0.2), ease: 'power2.out' }, M.gap(0.46));
     if (m.label) {
       tl.fromTo(m.label, { opacity: 0, scale: 0.6, transformOrigin: 'center center' },
         { opacity: 1, scale: 1, duration: M.dur(0.34), ease: 'back.out(1.7)' }, M.gap(0.5));
-      tl.call(pop, null, M.gap(0.5));
+      cueAt(tl, 0.5, 'write', m.label);              /* its length written in */
     }
     return tl;
   }
@@ -258,7 +288,26 @@
       var at = i * (each == null ? 0.16 : each);
       M.set(t, { opacity: 0, scale: 0.6, transformOrigin: 'center center' });
       tl.to(t, { opacity: 1, scale: 1, duration: M.dur(0.34), ease: 'back.out(1.7)' }, M.gap(at));
-      tl.call(pop, null, M.gap(at));
+      cueAt(tl, at, 'write', t);
+    });
+    return tl;
+  }
+  /* A length's number popping in beside its side, once the side has been
+     drawn: it swells up from small, a touch past its size, and settles,
+     with the pop heard the moment it appears. Several, `each` s apart. */
+  var POP_FROM = 0.3;       /* its size as it appears */
+  var POP_SHOW = 0.16;      /* s: seen */
+  var POP_GROW = 0.5;       /* s: grown to its size and settled */
+  function popIn(els, each) {
+    var list = [].concat(els).filter(Boolean);
+    var tl = M.timeline({ willChange: list, willChangeValue: 'transform, opacity',
+                          revert: function () { M.set(list, { clearProps: 'transform' }); } });
+    list.forEach(function (t, i) {
+      var at = i * (each == null ? 0.16 : each);
+      M.set(t, { opacity: 0, scale: POP_FROM, transformOrigin: 'center center' });
+      tl.to(t, { opacity: 1, duration: M.dur(POP_SHOW), ease: 'power1.out' }, M.gap(at));
+      tl.to(t, { scale: 1, duration: M.dur(POP_GROW), ease: 'back.out(1.8)' }, M.gap(at));
+      cueAt(tl, at, 'pop-in', t);
     });
     return tl;
   }
@@ -285,6 +334,7 @@
       list.forEach(function (m) { m.classList.remove('is-pulsing'); m.style.removeProperty('--pulse-times'); });
     }
     var tl = M.timeline({ revert: off });
+    if (list.length) cueAt(tl, 0, 'glow', list[0]);        /* a finger round a glass's rim */
     tl.call(function () {
       list.forEach(function (m) {
         m.classList.remove('is-pulsing');
@@ -308,7 +358,7 @@
   /* A shape flashing green: a right answer, two halves found to match. */
   function flashGreen(shapes, seconds) {
     var list = [].concat(shapes).map(function (s) { return s.g || s; });
-    sfx('correct');
+    cue('correct', list[0]);
     return holdClass(list, 'is-flash', seconds || 1.5);
   }
 
@@ -318,7 +368,7 @@
     var tl = M.timeline({ revert: function () { M.set(d.core, { clearProps: 'transform' }); } });
     tl.fromTo(d.core, { scale: 0, transformOrigin: 'center center' },
       { scale: 1, duration: M.dur(0.34), ease: M.POP });
-    tl.call(pop, null, 0);
+    cueAt(tl, 0, 'drop', d.g);                       /* a drop into still water */
     return tl;
   }
   function dotCall(d) { d.g.classList.add('is-calling'); }
@@ -331,11 +381,21 @@
   }
 
   /* ---- the figure moved -------------------------------------------------- */
+  /* Heard as what the move is: slid across the paper; carried off (an
+     ease-in move is a departure) up into the air; or picked up (a swell
+     where it stands). */
+  function moveSound(v, seconds) {
+    if (!(seconds >= 0.25)) return null;
+    if (v.x != null || v.y != null) return /\.in$/.test(String(v.ease)) ? 'lift' : 'slide';
+    return v.scale > 1 ? 'grab' : null;
+  }
   function moveGroup(g, vars, seconds, ease, origin) {
     var tl = M.timeline({ willChange: g, willChangeValue: 'transform' });
     var v = Object.assign({ duration: M.dur(seconds || 0.7), ease: ease || 'power2.inOut' }, vars);
     if (origin) v.svgOrigin = origin;
     tl.to(g, v);
+    var heard = moveSound(v, seconds || 0.7);
+    if (heard) cueAt(tl, 0, heard, g);
     return tl;
   }
   function slideGroup(g, x, y, seconds) {
@@ -353,7 +413,7 @@
   function markWrong(el, hold) {
     el.classList.remove('is-near');
     el.classList.add('is-wrong');
-    sfx('wrong');
+    cue('wrong', el);
     var tl = M.timeline({
       willChange: el, willChangeValue: 'transform',
       revert: function () { M.set(el, { clearProps: 'transform' }); }
@@ -370,6 +430,7 @@
     var tl = M.timeline({ revert: function () { M.set(box.g, { clearProps: 'transform' }); } });
     tl.fromTo(box.g, { opacity: 0, scale: 0.85, svgOrigin: c.x + ' ' + c.y },
       { opacity: 1, scale: 1, svgOrigin: c.x + ' ' + c.y, duration: M.dur(0.4), ease: 'back.out(1.6)' });
+    cueAt(tl, 0, 'card', box.g);
     return tl;
   }
   /* A name dropped in the right box flies the rest of the way in and
@@ -377,6 +438,7 @@
   function chipDock(chip, dx, dy) {
     var x = global.gsap.getProperty(chip, 'x') || 0;
     var y = global.gsap.getProperty(chip, 'y') || 0;
+    cue('snap', chip);                               /* dropped into its place */
     return M.to(chip, {
       x: x + dx, y: y + dy, scale: 0.55, opacity: 0,
       duration: M.dur(0.4), ease: 'power2.inOut', overwrite: 'auto',
@@ -387,12 +449,14 @@
     });
   }
   function chipHome(chip) {
+    var far = Math.abs(global.gsap.getProperty(chip, 'x') || 0) + Math.abs(global.gsap.getProperty(chip, 'y') || 0);
+    if (far > 12) cue('slide', chip, { volume: 0.75 });   /* slid back to the tray */
     return M.to(chip, { x: 0, y: 0, scale: 1, duration: M.dur(0.36), ease: 'power3.out', overwrite: 'auto' });
   }
   function boxRight(box) {
     box.rect.classList.remove('is-wrong', 'is-near');
     box.rect.classList.add('is-right');
-    sfx('correct');
+    cue('correct', box.g);
     M.set(box.text, { opacity: 0, scale: 0.7, transformOrigin: 'center center' });
     M.set(box.badge, { opacity: 1, scale: 0, transformOrigin: 'center center' });
     var tl = M.timeline({ willChange: [box.text, box.badge], willChangeValue: 'transform, opacity' });
@@ -414,8 +478,12 @@
     var tl = M.timeline({ willChange: chips, willChangeValue: 'transform, opacity' });
     tl.fromTo(chips, { opacity: 0, y: 26, scale: 0.92 },
       { opacity: 1, y: 0, scale: 1, duration: M.dur(0.42), ease: M.POP, stagger: M.gap(0.12) });
-    tl.call(pop, null, 0);
+    dealt(tl, chips, 0.12);
     return tl;
+  }
+  /* one card dealt for each, on its own beat of the stagger */
+  function dealt(tl, list, each) {
+    [].concat(list).filter(Boolean).forEach(function (el, i) { cueAt(tl, i * each, 'deal', el); });
   }
   /* The names sliding in from the right, one under the other. */
   function trayInSide(tray, chips) {
@@ -423,7 +491,7 @@
     var tl = M.timeline({ willChange: chips, willChangeValue: 'transform, opacity' });
     tl.fromTo(chips, { opacity: 0, x: 60 },
       { opacity: 1, x: 0, duration: M.dur(0.46), ease: 'power3.out', stagger: M.gap(0.14) });
-    tl.call(pop, null, 0);
+    dealt(tl, chips, 0.14);
     return tl;
   }
   function trayOut(tray, chips) {
@@ -432,19 +500,22 @@
       willChange: list, willChangeValue: 'transform, opacity',
       revert: function () { tray.setAttribute('hidden', ''); }
     });
-    if (list.length) tl.to(list, { opacity: 0, y: 10, duration: M.dur(0.26), ease: 'power2.in', stagger: M.gap(0.03) });
+    if (list.length) {
+      tl.to(list, { opacity: 0, y: 10, duration: M.dur(0.26), ease: 'power2.in', stagger: M.gap(0.03) });
+      cueAt(tl, 0, 'card-out', tray);
+    }
     else tl.to({}, { duration: M.dur(0.01) });
     return tl;
   }
   function choiceRight(btn) {
     btn.classList.remove('is-wrong');
     btn.classList.add('is-right');
-    sfx('correct');
+    cue('correct', btn);
     return M.correct(btn);
   }
   function choiceWrong(btn) {
     btn.classList.add('is-wrong');
-    sfx('wrong');
+    cue('wrong', btn);
     return M.incorrect(btn);
   }
   /* The answers, one by one. */
@@ -453,7 +524,7 @@
     var tl = M.timeline({ willChange: list, willChangeValue: 'transform, opacity' });
     tl.fromTo(list, { opacity: 0, x: 40 },
       { opacity: 1, x: 0, duration: M.dur(0.42), ease: 'power3.out', stagger: M.gap(0.28) });
-    list.forEach(function (b, i) { tl.call(pop, null, M.gap(i * 0.28)); });
+    dealt(tl, list, 0.28);
     return tl;
   }
 
@@ -462,29 +533,35 @@
     var tl = M.timeline({ willChange: el, willChangeValue: 'transform, opacity' });
     tl.fromTo(el, { opacity: 0, y: 14, scale: 0.96 },
       Object.assign({ opacity: 1, y: 0, scale: 1, duration: M.dur(0.42), ease: 'power3.out' }, vars || {}));
+    cueAt(tl, 0, 'card', el);
     return tl;
   }
   function cardOut(els) {
     var list = [].concat(els).filter(Boolean);
     var tl = M.timeline({ willChange: list, willChangeValue: 'transform, opacity' });
-    if (list.length) tl.to(list, { opacity: 0, y: -8, duration: M.dur(0.26), ease: 'power2.in', stagger: M.gap(0.03) });
+    if (list.length) {
+      tl.to(list, { opacity: 0, y: -8, duration: M.dur(0.26), ease: 'power2.in', stagger: M.gap(0.03) });
+      cueAt(tl, 0, 'card-out', list[0]);
+    }
     else tl.to({}, { duration: M.dur(0.01) });
     return tl;
   }
   function rowIn(el) {
     var tl = M.timeline({ willChange: el, willChangeValue: 'transform, opacity' });
     tl.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: M.dur(0.36), ease: 'power3.out' });
+    cueAt(tl, 0, 'write', el);                       /* the line written in */
     return tl;
   }
   /* A formula set down as a plate: slides up, settles. */
   function ruleIn(el) {
     var tl = M.timeline({ willChange: el, willChangeValue: 'transform, opacity' });
     tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: M.dur(0.55), ease: 'power3.out' });
-    tl.call(pop, null, 0);
+    cueAt(tl, 0, 'card', el, { rate: 0.84 });        /* a heavier card: a plate */
     return tl;
   }
   function cardLit(el, seconds) {
     var tl = M.timeline({ revert: function () { el.classList.remove('is-lit'); } });
+    cueAt(tl, 0, 'glow', el);
     tl.call(function () { el.classList.add('is-lit'); }, null, 0);
     tl.call(function () {}, null, M.gap(seconds || 1.6));
     return tl;
@@ -495,6 +572,7 @@
     var n = times || 2;
     function off() { list.forEach(function (m) { m.classList.remove('is-glowing'); m.style.removeProperty('--pulse-times'); }); }
     var tl = M.timeline({ revert: off });
+    if (list.length) cueAt(tl, 0, 'sparkle', list[0]);
     tl.call(function () {
       list.forEach(function (m) {
         m.classList.remove('is-glowing');
@@ -510,10 +588,24 @@
   /* ======================================================================
    * Clearing up
    * ====================================================================== */
+  /* Heard only when there is something to clear: the whole board (its
+     figure groups, as every scene opens) turns over like a page; a part
+     of it is wiped. */
+  function inked(e) {
+    if (String(e.tagName).toLowerCase() === 'g' && !e.firstElementChild) return false;
+    return !(Number(global.gsap.getProperty(e, 'opacity')) < 0.02);
+  }
   function clearFigure(parts) {
     var list = [].concat(parts).filter(Boolean);
     var tl = M.timeline({ willChange: list, willChangeValue: 'opacity' });
-    if (list.length) tl.to(list, { opacity: 0, duration: M.dur(0.36), ease: 'power2.in', stagger: M.gap(0.03) });
+    if (list.length) {
+      tl.to(list, { opacity: 0, duration: M.dur(0.36), ease: 'power2.in', stagger: M.gap(0.03) });
+      var shown = list.filter(inked);
+      if (shown.length) {
+        var whole = shown.some(function (e) { return e.parentNode && e.parentNode === e.ownerSVGElement; });
+        cueAt(tl, 0, whole ? 'page-turn' : 'wipe', shown[0]);
+      }
+    }
     else tl.to({}, { duration: M.dur(0.01) });
     return tl;
   }
@@ -535,7 +627,7 @@
       revert: function () { M.set(tag, { x: 0, y: 0, scale: 1 }); } });   /* keeps its centring */
     tl.fromTo(tag, { opacity: 0, scale: 0.6, y: -10 },
       { opacity: 1, scale: 1, y: 0, duration: M.dur(0.5), ease: 'back.out(1.8)' });
-    tl.call(pop, null, 0);
+    cueAt(tl, 0, 'tag', tag);                        /* a new part of the lesson */
     return tl;
   }
   function tagOut(tag) {
@@ -554,13 +646,14 @@
   }
   function lineOut(line) {
     var tl = M.timeline({ willChange: line, willChangeValue: 'transform, opacity' });
-    tl.to(line, { opacity: 0, y: -8, filter: 'blur(3px)', duration: M.dur(0.26), ease: 'power2.in' });
+    tl.to(line, { opacity: 0, y: -8, duration: M.dur(0.26), ease: 'power2.in' });   /* crisp: no blur */
     return tl;
   }
   function controlIn(btn) {
     btn.removeAttribute('hidden');
     var tl = M.timeline({ willChange: btn, willChangeValue: 'transform, opacity' });
     tl.fromTo(btn, { opacity: 0, scale: 0.7, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: M.dur(0.38), ease: 'back.out(1.6)' });
+    cueAt(tl, 0.08, 'ready', btn);                   /* your turn */
     return tl;
   }
   function controlOut(btn) {
@@ -590,6 +683,7 @@
       bits.push(e);
     }
     var tl = M.timeline({ revert: function () { bits.forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); }); } });
+    cue('burst', bits[0]);
     if (M.reducedMotion()) return tl;
     bits.forEach(function (b, i) {
       var ang = (i / BURST_N) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
@@ -634,11 +728,12 @@
 
   global.Beats = {
     sfx: sfx, pop: pop, ringing: ringing,
-    sounds: function () { return Object.keys(CLIPS).map(function (k) { return CLIPS[k]; }); },
-    stroke: stroke, undash: undash, pathLength: pathLength, growLine: growLine, drawDotted: drawDotted,
+    /* every clip, for the loader to fetch before the lesson starts */
+    sounds: function () { return S ? S.urls() : []; },
+    stroke: stroke, undash: undash, pathLength: pathLength, growLine: growLine, drawDotted: drawDotted, pencil: pencil,
     drawPoly: drawPoly, showPoly: showPoly, fadePoly: fadePoly, putPoly: putPoly,
     squareIn: squareIn, arcsIn: arcsIn, markPulse: markPulse, arrowIn: arrowIn, tagLabel: tagLabel, measureIn: measureIn,
-    labelsIn: labelsIn, fadeIn: fadeIn, fadeTo: fadeTo, marksOut: marksOut,
+    labelsIn: labelsIn, popIn: popIn, fadeIn: fadeIn, fadeTo: fadeTo, marksOut: marksOut,
     partPulse: partPulse, holdClass: holdClass, flashGreen: flashGreen, glowText: glowText,
     dotIn: dotIn, dotCall: dotCall, dotStill: dotStill, dotOut: dotOut,
     moveGroup: moveGroup, slideGroup: slideGroup, shake: shake, markWrong: markWrong,

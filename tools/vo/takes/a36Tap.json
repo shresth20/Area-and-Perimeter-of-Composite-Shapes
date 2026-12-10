@@ -1,0 +1,12 @@
+{
+  "key": "a36Tap",
+  "text": "The rectangle is 45 square centimetres. Now tap the square.",
+  "said": "The rectangle is 45 square centimetres. Now tap the square.",
+  "mood": "tell",
+  "prompt": "The rectangle is 45 square centimetres. Now tap the square.",
+  "spoken": "The rectangle is 45 square centimetres. Now tap the square.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðə ɹˈɛktˌæŋɡᵊl ɪz fˈɔɹTi fˈIv skwˈɛɹ sˈɛntəmˌiTəɹz. nˈW tˈæp ðə skwˈɛɹ."
+}

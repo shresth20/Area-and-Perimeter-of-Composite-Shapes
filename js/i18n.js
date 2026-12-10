@@ -279,23 +279,26 @@ var I18n = (function () {
     var p = _pack();
     return p && p.urls ? Object.keys(p.urls).map(function (k) { return p.urls[k]; }) : [];
   }
-  function stop() {
+  /* stop(fade): the clip playing cut, at once or faded over `fade` s */
+  function stop(fade) {
     var h = _playing;
     _playing = null;
-    if (h) h.stop();
+    if (h) h.stop(fade);
   }
   /* say(key): play the key's clip; one clip at a time. Resolves with true
      when it has ended, false when there was no clip, it could not play
      (autoplay blocked, file not recorded yet) or it was cut by a later say
      or by stop(). say(key, { from, to }) plays one stretch of the clip,
-     in seconds -- one sentence of a line said a sentence at a time. */
+     in seconds -- one sentence of a line said a sentence at a time; the
+     part may also carry fadeIn (s) and onStart(at), told the
+     performance.now() at which the clip is heard (js/audio.js). */
   function say(key, part) {
     var p = _pack();
     /* only a recorded line: a key with no clip yet is silence, not a 404 */
     var url = p && p.urls && p.urls[key];
     stop();
     if (!url || !window.GameAudio) return Promise.resolve(false);
-    var h = _playing = GameAudio.play(url, part ? { from: part.from, to: part.to } : undefined);
+    var h = _playing = GameAudio.play(url, part ? { from: part.from, to: part.to, fadeIn: part.fadeIn, onStart: part.onStart } : undefined);
     return h.done.then(function (ok) {
       if (_playing === h) _playing = null;
       return ok;

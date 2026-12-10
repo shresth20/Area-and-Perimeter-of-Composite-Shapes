@@ -1,0 +1,12 @@
+{
+  "key": "p17Focus",
+  "text": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+  "said": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+  "mood": "tell",
+  "prompt": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+  "spoken": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ɹəmˈɛmbəɹ, ɪn ɐ kəmpˈɑzət ʃˈAp wi fˈOkəs ˈOnli ˌɔn ðə bˈWndəɹi. ðə lˈIn wˌɛɹ ðə ʃˈAps ʤˈYn ɪz ɪnsˈId ðə ʃˈAp, sˌO ɪt ɪz nˌɑt pˈɑɹt ʌv ðə pəɹˈɪməTəɹ."
+}

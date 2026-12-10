@@ -3,13 +3,13 @@
  * --------------------------------------------------------------------------
  * A development control, not part of the lesson. It moves in PAGES, which is
  * what the learner moves in: a page is one stretch of lesson between two
- * presses of Next. A scene can hold one page or six -- the last activity is
+ * page turns. A scene can hold one page or six -- the last activity is
  * a page per name -- so counting scenes would not match what is on screen,
  * and this bar counts pages.
  *
  *   the list   jump straight to any page the lesson has shown
  *   Back       the page before this one, from its first beat
- *   Skip       forward to where the Next button appears
+ *   Skip       forward to the end of this page
  *   Replay     this page again, from its first beat
  *
  * Back, Replay and the list are Pages.runFrom(scene, page): the pages before
@@ -19,8 +19,8 @@
  * it would really have opened on.
  *
  * Skip is the lesson's own Flow.skip(): the rest of THIS page plays itself
- * out in a handful of frames and stops at its hand-over, with Next waiting
- * to be pressed.
+ * out in a handful of frames and stops at its end, which is held for its
+ * usual moment before the page turns itself.
  *
  * How many pages a scene has cannot be known before it is played -- a scene
  * that hands over inside a loop decides it as it goes -- so the list is
@@ -169,12 +169,16 @@
     pick.title = 'Jump to a page';
     pick.setAttribute('aria-label', 'Jump to a page');
     pick.addEventListener('change', function () {
-      var bits = pick.value.split(':');
-      go(+bits[0], +bits[1]);
+      var bits = pick.value.split(':'), s = +bits[0], p = +bits[1];
+      /* The keys go back to the lesson: a list left focused would turn the
+         next arrow key into a jump (to "hello" when no page was showing). */
+      pick.blur();
+      if (bits.length !== 2 || !(s >= 0) || !(p >= 0)) return;   /* no page picked */
+      go(s, p);
     });
 
     var prev  = button('« Back', 'The page before this one (Alt+Left)', back);
-    var skip  = button('Skip »', 'Forward to the Next button (Alt+Right)', fwd);
+    var skip  = button('Skip »', 'Forward to the end of this page (Alt+Right)', fwd);
     var again = button('↺ Replay', 'This page again (Alt+R)',
                        function () { go(at, page); });
 
@@ -239,7 +243,7 @@
       pick.value = at + ':' + page;
 
       /* "page 3/4" once the scene's length is known, "page 3" while it is
-         not -- and never "page 7/6": between the last Next of a scene and
+         not -- and never "page 7/6": between the last page turn of a scene and
          the first beat of the next one, there is no page to be on. */
       var total = pagesIn(at);
       tag.textContent = (at + 1) + '/' + where.scenes + ' · page ' + (page + 1) +

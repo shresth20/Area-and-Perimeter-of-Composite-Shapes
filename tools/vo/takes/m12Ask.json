@@ -1,0 +1,12 @@
+{
+  "key": "m12Ask",
+  "text": "Now, how wide is the border at the bottom?",
+  "said": "Now, how wide is the border at the bottom?",
+  "mood": "ask",
+  "prompt": "Now, how wide is the border at the bottom?",
+  "spoken": "Now, how wide is the border at the bottom?",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˈW, hˌW wˈId ɪz ðə bˈɔɹdəɹ æt ðə bˈɑTəm?"
+}

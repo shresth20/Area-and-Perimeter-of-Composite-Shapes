@@ -1,0 +1,12 @@
+{
+  "key": "m11Wrong9",
+  "text": "Not quite. Take away the left border too: 15 − 3 − 6.",
+  "said": "Not quite. Take away the left border too: 15 minus 3 minus 6.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. Take away the left border too: 15 minus 3 minus 6.",
+  "spoken": "Not quite. Take away the left border too: 15 minus 3 minus 6.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. tˈAk əwˈA ðə lˈɛft bˈɔɹdəɹ tˈu: fˌɪftˈin mˈInəs θɹˈi mˈInəs sˈɪks."
+}

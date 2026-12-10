@@ -1,0 +1,92 @@
+[
+  {
+    "text": "Well",
+    "start": 0.3,
+    "end": 0.613
+  },
+  {
+    "text": "done",
+    "start": 0.613,
+    "end": 1.025
+  },
+  {
+    "text": "The",
+    "start": 1.1,
+    "end": 1.238
+  },
+  {
+    "text": "rectangle",
+    "start": 1.238,
+    "end": 2.138
+  },
+  {
+    "text": "is",
+    "start": 2.138,
+    "end": 2.413
+  },
+  {
+    "text": "5",
+    "start": 2.413,
+    "end": 2.938
+  },
+  {
+    "text": "centimetres",
+    "start": 2.938,
+    "end": 3.7
+  },
+  {
+    "text": "wide",
+    "start": 3.7,
+    "end": 4.3
+  },
+  {
+    "text": "and",
+    "start": 4.375,
+    "end": 4.487
+  },
+  {
+    "text": "the",
+    "start": 4.487,
+    "end": 4.588
+  },
+  {
+    "text": "part",
+    "start": 4.588,
+    "end": 4.95
+  },
+  {
+    "text": "above",
+    "start": 4.95,
+    "end": 5.325
+  },
+  {
+    "text": "the",
+    "start": 5.325,
+    "end": 5.463
+  },
+  {
+    "text": "square",
+    "start": 5.463,
+    "end": 6.062
+  },
+  {
+    "text": "is",
+    "start": 6.062,
+    "end": 6.325
+  },
+  {
+    "text": "4",
+    "start": 6.325,
+    "end": 6.75
+  },
+  {
+    "text": "centimetres",
+    "start": 6.75,
+    "end": 7.487
+  },
+  {
+    "text": "tall",
+    "start": 7.487,
+    "end": 8.475
+  }
+]

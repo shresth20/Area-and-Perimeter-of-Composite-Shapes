@@ -1,0 +1,12 @@
+{
+  "key": "a41Wrong",
+  "text": "Tap the top rectangle first.",
+  "said": "Tap the top rectangle first.",
+  "mood": "wrong",
+  "prompt": "[gently] Tap the top rectangle first.",
+  "spoken": "Tap the top rectangle first.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tˈæp ðə tˈɑp ɹˈɛktˌæŋɡᵊl fˈɜɹst."
+}

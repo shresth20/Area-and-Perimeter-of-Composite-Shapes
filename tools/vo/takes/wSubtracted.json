@@ -1,0 +1,12 @@
+{
+  "key": "wSubtracted",
+  "text": "Not quite. You subtracted. Add the two areas.",
+  "said": "Not quite. You subtracted. Add the two areas.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. You subtracted. Add the two areas.",
+  "spoken": "Not quite. You subtracted. Add the two areas.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. jˌu səbtɹˈæktᵻd. ˈæd ðə tˈu ˈɛɹiəz."
+}

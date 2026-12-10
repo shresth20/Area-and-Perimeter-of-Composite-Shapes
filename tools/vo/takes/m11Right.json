@@ -1,0 +1,12 @@
+{
+  "key": "m11Right",
+  "text": "Correct! 15 − 3 − 6 = 6 cm.",
+  "said": "Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+  "spoken": "Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! fˌɪftˈin mˈInəs θɹˈi mˈInəs sˈɪks ˈikwᵊlz sˈɪks sˈɛntəmˌiTəɹz."
+}

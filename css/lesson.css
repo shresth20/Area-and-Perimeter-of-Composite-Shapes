@@ -11,10 +11,11 @@
    the shape of the figure's 1000 x 440 viewBox, so a point on the figure and
    a percentage of the layer over it agree (pages.js place()).
 
-   Colour theme: the board's own cream and gold. Words in night-sky indigo
-   between gold rules; the section's name on a holly-red pill with a gold
-   rim; shapes in icy blue with a deep blue outline, a second part in pine
-   green; the boundary in orange; asked lengths in holly red.
+   Colour theme: the board's own cream and gold. Words in night-sky indigo;
+   shapes in icy blue with a deep blue outline, a second part in pine green;
+   the boundary, a length being named and an asked length in orange; totals
+   in blue. Red is never used to teach: on the board, colour that means
+   right or wrong is kept for the answers (green, amber).
    ========================================================================== */
 
 @font-face {
@@ -42,6 +43,11 @@
   --pine: #2f8f5b;
 
   --edge: #2c5fa8;
+  /* the same blue, for the outline of a pressable button: such a button
+     keeps --edge for the depth of its 3D lip (motion.js button3d writes it),
+     so a border drawn in var(--edge) there is no colour at all and the
+     outline vanishes */
+  --edge-line: #2c5fa8;
   --ice: rgba(126, 176, 236, .36);
   --blue-part: rgba(96, 156, 232, .5);
   --green-part: rgba(98, 190, 132, .48);
@@ -86,13 +92,15 @@
   pointer-events: none;
 }
 
-/* ---- the section's name on the top edge ----------------------------------- */
+/* ---- the section's name on the top edge -------------------------------------
+   Not shown: the reviewer asked for the pill to go (the header line says
+   where the learner is). The element stays for pages.js; nothing draws it. */
 .tag {
   position: absolute;
   left: 50%;
   top: 3.7cqw;       /* the gold frame's middle; centred by pages.js (GSAP xPercent / yPercent) */
   z-index: 5;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: .6em;
   padding: .24em 1.2em .28em;
@@ -214,8 +222,8 @@
 .tg.is-green-edge .tg__edge { stroke: var(--pine); }
 /* A shape asked about: a thick orange outline. */
 .tg.is-hot .tg__edge { stroke: var(--orange); stroke-width: 7; }
-/* A shape stepped back while another is asked about. */
-.tg.is-away { filter: blur(2px); }
+/* (A shape stepped back while another is asked about, .tg.is-away, is only
+   faded -- comp.js focusPart. No blur: a reviewer's ask.) */
 /* The rest of a shape, shown as a dashed ghost: where a piece fits. */
 .tg.is-ghost .tg__fill { fill: rgba(255, 255, 255, .5); }
 .tg.is-ghost .tg__edge { stroke: #a9a6b8; stroke-width: 3; stroke-dasharray: 10 8; }
@@ -225,8 +233,9 @@
 .tg.is-flash .tg__fill { fill: rgba(39, 174, 99, .42); }
 .tg.is-flash .tg__edge { stroke: var(--right); }
 .tg.is-flash { filter: drop-shadow(0 0 8px rgba(39, 174, 99, .55)); }
-/* A shape glowing softly (both parts lit together). */
-.tg.is-soft .tg__edge { filter: drop-shadow(0 0 6px rgba(224, 163, 28, .9)); }
+/* A shape stood out (both parts lit together): a heavier outline, crisp --
+   no glow round it, which read as a blur. */
+.tg.is-soft .tg__edge { stroke-width: 6.5; }
 /* Being dragged. */
 .tg.is-lifted { filter: drop-shadow(0 8px 10px rgba(40, 40, 90, .3)); cursor: grabbing; }
 .tg.is-grab { cursor: grab; }
@@ -246,13 +255,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
+  transition: stroke-width .3s ease;
 }
 .tg__line.is-bound  { stroke: var(--orange); stroke-width: 7.5; }
 .tg__line.is-bound-wrong { stroke: var(--wrong-face); stroke-width: 7.5; }
 .tg__line.is-cut    { stroke: var(--edge); stroke-width: 4; }
 .tg__line.is-join   { stroke: #9c9aaa; stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
 .tg__line.is-draft  { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 2 10; opacity: 1; }
-.tg__line.is-cut-v  { stroke: var(--red); stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
+.tg__line.is-cut-v  { stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
 .tg__mask { fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; }
 
 /* the hit area round a whole outline, and round a part to tap */
@@ -280,7 +290,7 @@
 .tg__label.is-measure { font-size: 24px; }
 .tg__label.is-small  { font-size: 20px; }
 .tg__label.is-tiny   { font-size: 17px; }
-.tg__label.is-ask    { fill: var(--red); font-size: 32px; }
+.tg__label.is-ask    { fill: var(--orange); font-size: 32px; }
 .tg__label.is-area   { font-size: 22px; stroke: none; }
 .tg__label.is-head   { fill: var(--edge); font-size: 24px; }
 .tg__label.is-orange { fill: var(--orange); }
@@ -288,8 +298,101 @@
 
 .tg__measure { opacity: 0; }
 .tg__measure-tick { fill: none; stroke: rgba(92, 96, 132, .5); stroke-width: 1.6; }
-.tg__measure-line { fill: none; stroke: var(--measure); stroke-width: 2.4; }
-.tg__measure-head { fill: none; stroke: var(--measure); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tg__measure-line { fill: none; stroke: var(--measure); stroke-width: 2.4; transition: stroke-width .3s ease; }
+.tg__measure-head { fill: none; stroke: var(--measure); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width .3s ease; }
+
+/* ---- a length on a side (comp.js side) ----------------------------------------
+   Its words sit just outside the side they measure; there is no dimension
+   line. Named, the side lights up -- an orange line along it -- and the
+   light eases off once the voice moves on. The spotlight (.is-spot) and a
+   pulse light it again. The light is a class, never an inline opacity, so
+   all three ease the same way. */
+.tg__len-line {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity .35s ease-in, stroke-width .3s ease;
+}
+.tg__len.is-lit > .tg__len-line,
+.tg__len.is-spot > .tg__len-line,
+.tg__len-line.is-pulsing {
+  opacity: 1;
+  transition: opacity .2s ease-out, stroke-width .3s ease;
+}
+.tg__len-line.is-pulsing { --pulse-w0: 8; --pulse-w1: 12; }
+/* A gap across a shape (from its edge to the hole in it): dotted, drawn
+   once and kept -- in the lengths' own ink, orange while it is named. Its
+   opacity is the draw's (Beats.drawDotted), so it has no fade of its own. */
+.tg__len.is-gap > .tg__len-line {
+  stroke: var(--measure);
+  stroke-width: 5;
+  stroke-dasharray: 0 11;
+  transition: stroke .3s ease;
+}
+.tg__len.is-gap.is-lit > .tg__len-line,
+.tg__len.is-gap.is-spot > .tg__len-line,
+.tg__len.is-gap > .tg__len-line.is-pulsing { stroke: var(--orange); transition: stroke .2s ease-out; }
+.tg__len.is-gap > .tg__len-line.is-pulsing { --pulse-w0: 5; --pulse-w1: 8; }
+@media (prefers-reduced-motion: reduce) {
+  .tg__len-line,
+  .tg__len.is-lit > .tg__len-line,
+  .tg__len.is-spot > .tg__len-line,
+  .tg__len-line.is-pulsing,
+  .tg__len.is-gap > .tg__len-line { transition: none; }
+}
+
+/* ---- the spotlight (js/pages.js: K.cue, K.sayWith) --------------------------
+   What the voice is naming is lit (.is-spot) while the rest of the board
+   steps back (pages.js takes its fill and stroke down, inline, and hands
+   them back). Lit, a mark holds its colours and stands a little heavier. */
+.tg.is-spot > .tg__edge,
+.tg__edge.is-spot { stroke-width: 5.5; }
+.tg.is-spot.is-ghost > .tg__edge { stroke-width: 3.5; }
+.tg.is-spot.is-zone > .tg__edge { stroke-width: 3.5; }
+.tg.is-hot.is-spot > .tg__edge { stroke-width: 7; }
+.tg__line.is-spot { stroke-width: 7; }
+.tg__line.is-bound.is-spot,
+.tg__line.is-bound-wrong.is-spot { stroke-width: 9.5; }
+.tg__line.is-join.is-spot,
+.tg__line.is-cut.is-spot,
+.tg__line.is-cut-v.is-spot { stroke-width: 5.5; }
+.tg__measure.is-spot .tg__measure-line,
+.tg__measure.is-spot .tg__measure-head { stroke-width: 3.4; }
+/* a pulse on a lit mark breathes out from, and back to, its lit weight */
+.tg.is-spot > .tg__edge.is-pulsing { --pulse-w0: 5.5; --pulse-w1: 9; }
+.tg.is-hot.is-spot > .tg__edge.is-pulsing { --pulse-w0: 7; --pulse-w1: 11; }
+.tg__line.is-spot.is-pulsing { --pulse-w0: 7; --pulse-w1: 10.5; }
+.tg__line.is-bound.is-spot.is-pulsing { --pulse-w0: 9.5; --pulse-w1: 13; }
+
+/* A zone: a region of a shape picked out while it is named -- the
+   rectangle inside the L, a strip of the border. Made by C.zone. */
+.tg.is-zone .tg__edge { stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: butt; }
+.tg__fill.is-warm { fill: rgba(234, 90, 28, .24); }
+.tg.is-warm-edge .tg__edge { stroke: var(--orange); }
+
+/* A card named: a gold ring eases in round it. */
+.idea::after, .sum::after, .plate::after, .caption::after, .card::after {
+  content: '';
+  position: absolute;
+  inset: -.2cqw;
+  border-radius: inherit;
+  box-shadow: 0 0 0 .32cqw rgba(224, 163, 28, .62), 0 0 1.4cqw rgba(224, 163, 28, .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.caption::after { inset: -.4cqw -.8cqw; border-radius: 1cqw; }
+.idea.is-spot::after, .sum.is-spot::after, .plate.is-spot::after,
+.caption.is-spot::after, .card.is-spot::after { opacity: 1; }
+
+/* The words that name it, marked on the header as they are said: orange,
+   or the part's own colour. Colour only -- nothing on the line moves. */
+.prompt__text .wd { transition: color .25s ease; }
+.prompt__text .wd.is-said { color: var(--orange); }
+.prompt__text .wd.is-said[data-ink="blue"] { color: var(--edge); }
+.prompt__text .wd.is-said[data-ink="green"] { color: var(--pine); }
 
 /* A corner asking to be touched. */
 .tg__dot { opacity: 0; }
@@ -330,7 +433,7 @@
   justify-content: flex-start;
   min-height: 4.6cqw;
   padding: .16em 1em .22em;
-  border: .17cqw solid var(--edge);
+  border: .17cqw solid var(--edge-line);
   border-radius: 1.1cqw;
   background: linear-gradient(180deg, #ffffff 0%, #f1eef8 100%);
   box-shadow:
@@ -388,7 +491,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
 .frac-group { display: inline-flex; align-items: center; white-space: nowrap; }
 
 /* ---- cards on the stage ------------------------------------------------------ */
-/* A key idea: peach with an orange rim, the key word in holly red. */
+/* A key idea: peach with an orange rim, the key word in orange. */
 .idea {
   max-width: 38cqw;
   padding: .55em 1.1em .6em;
@@ -404,7 +507,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   opacity: 0;
 }
 .idea--wide { max-width: 60cqw; }
-.idea em { font-style: normal; color: var(--red); }
+.idea em { font-style: normal; color: var(--orange); }
 .idea.is-lit { box-shadow: 0 0 0 .3cqw rgba(224, 163, 28, .55), 0 .5cqw 1.2cqw var(--shadow); }
 
 /* The sum a perimeter is built in, and other working. */
@@ -425,13 +528,12 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   opacity: 0;
 }
 .sum__head { display: flex; align-items: baseline; gap: .35em; }
-.sum__ask { color: var(--red); }
+.sum__ask { color: var(--orange); }
 .sum__row { display: flex; align-items: baseline; gap: .3em; min-height: 1.25em; }
 .sum__row:empty { display: none; }
 .sum__term { color: var(--orange); display: inline-block; }
 .sum__op { color: var(--ink-soft); display: inline-block; }
-.sum__total { color: var(--red); display: inline-block; }
-.sum__total.is-glowing, .sum__term.is-glowing { color: var(--red); }
+.sum__total { color: var(--edge); display: inline-block; }
 
 /* A number on its way into the sum. */
 .flyer {
@@ -465,7 +567,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
 .plate__head { color: var(--ink-soft); font-size: .9em; }
 .plate__row { display: flex; align-items: baseline; gap: .3em; }
 .plate__row[hidden] { display: none; }
-.plate .hot { color: var(--red); display: inline-block; }
+.plate .hot { color: var(--orange); display: inline-block; }
 .plate .num { display: inline-block; }
 
 .caption {
@@ -480,7 +582,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   font-weight: 800;
   font-size: 4.4cqw;
   line-height: 1;
-  color: var(--red);
+  color: var(--edge);
   opacity: 0;
 }
 
@@ -496,7 +598,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   gap: .4em;
   min-width: 5.6em;
   padding: .1em .55em .14em .75em;
-  border: .18cqw solid var(--edge);
+  border: .2cqw solid var(--edge-line);
   border-radius: .5em;
   background: #fff;
   box-shadow: 0 var(--edge) 0 #b7c3e2;
@@ -508,9 +610,14 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   transition: border-color .25s ease, background .25s ease, opacity .25s ease, filter .25s ease, color .25s ease;
 }
 .dropdown__word { flex: 1 1 auto; text-align: center; }
-.dropdown__btn .chev { width: .66em; height: .48em; margin-left: auto; flex: none; color: var(--edge); }
+.dropdown__btn .chev { width: .66em; height: .48em; margin-left: auto; flex: none; color: var(--edge-line); }
 .dropdown__btn:focus-visible { outline: .2cqw solid var(--gold); outline-offset: .2cqw; }
-.dropdown__btn.is-asking { border-color: var(--gold-deep); }
+/* waiting for an answer: a gold outline and a soft gold ring round it, so
+   the white blank stands clear of the cream board */
+.dropdown__btn.is-asking {
+  border-color: var(--gold-deep);
+  box-shadow: 0 var(--edge) 0 #b7c3e2, 0 0 0 .32cqw rgba(224, 163, 28, .34);
+}
 .dropdown__btn.is-right {
   border-color: var(--right-deep);
   background: var(--right-face);
@@ -556,71 +663,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
 .dropdown__tick { width: .9em; height: .9em; display: none; flex: none; }
 .dropdown__btn.is-right .dropdown__tick { display: block; }
 
-/* ---- Continue, Skip and Play again ----------------------------------------- */
-.next-btn {
-  --edge: .42cqw;
-  --sink: 0px;
-  position: absolute;
-  right: 5.6cqw;
-  bottom: 5cqw;
-  z-index: 6;
-  width: 5.4cqw;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: .22cqw solid #fff;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, 0) 46%),
-    linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 52%, #c98a12 100%);
-  box-shadow:
-    0 var(--edge) 0 var(--gold-deep),
-    0 0 1.2cqw rgba(224, 163, 28, .6),
-    0 calc(var(--edge) + .4cqw) 1cqw var(--shadow);
-  cursor: pointer;
-  translate: 0 var(--sink);
-  opacity: 0;
-  transition: filter .18s ease;
-}
-.next-btn[hidden] { display: none; }
-.next-btn:hover { filter: brightness(1.06); }
-.next-btn:focus-visible { outline: .22cqw solid var(--ink); outline-offset: .3cqw; }
-.next-btn svg { width: 60%; height: 60%; filter: drop-shadow(0 .2cqw 0 var(--gold-deep)); }
-
-.skip-btn {
-  position: absolute;
-  right: 5.8cqw;
-  bottom: 5.4cqw;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  padding: .14em .75em .18em .9em;
-  border: .14cqw solid rgba(43, 47, 110, .45);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .8);
-  font-family: var(--font);
-  font-weight: 700;
-  font-size: 1.4cqw;
-  color: var(--ink);
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .18s ease, background .18s ease, border-color .18s ease;
-}
-/* on, a beat after its page starts explaining, so a quick hand-over never
-   makes it flicker */
-.skip-btn.is-on {
-  opacity: 1;
-  pointer-events: auto;
-  transition: opacity .3s ease .6s, background .18s ease, border-color .18s ease;
-}
-.skip-btn[hidden] { display: none; }
-.skip-btn:hover { background: #fff; border-color: var(--ink); }
-.skip-btn:focus-visible { outline: .2cqw solid var(--gold); outline-offset: .2cqw; }
-.skip-btn svg { width: .95em; height: .95em; }
-
+/* ---- Play again -------------------------------------------------------------------- */
 .end-actions {
   position: absolute;
   left: 0;

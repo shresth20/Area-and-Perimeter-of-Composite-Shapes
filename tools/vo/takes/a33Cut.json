@@ -1,0 +1,12 @@
+{
+  "key": "a33Cut",
+  "text": "Let's cut this shape into two simple shapes. Join the glowing points.",
+  "said": "Let's cut this shape into two simple shapes. Join the glowing points.",
+  "mood": "tell",
+  "prompt": "Let's cut this shape into two simple shapes. Join the glowing points.",
+  "spoken": "Let's cut this shape into two simple shapes. Join the glowing points.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "lˈɛts kˈʌt ðɪs ʃˈAp ˈɪntu tˈu sˈɪmpəl ʃˈAps. ʤˈYn ðə ɡlˈOɪŋ pˈYnts."
+}

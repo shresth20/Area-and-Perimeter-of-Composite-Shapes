@@ -1,0 +1,52 @@
+[
+  {
+    "text": "That",
+    "start": 0.25,
+    "end": 0.475
+  },
+  {
+    "text": "is",
+    "start": 0.475,
+    "end": 0.662
+  },
+  {
+    "text": "not",
+    "start": 0.662,
+    "end": 0.938
+  },
+  {
+    "text": "on",
+    "start": 0.938,
+    "end": 1.038
+  },
+  {
+    "text": "the",
+    "start": 1.038,
+    "end": 1.137
+  },
+  {
+    "text": "boundary",
+    "start": 1.137,
+    "end": 1.925
+  },
+  {
+    "text": "Tap",
+    "start": 2.062,
+    "end": 2.413
+  },
+  {
+    "text": "an",
+    "start": 2.413,
+    "end": 2.538
+  },
+  {
+    "text": "outside",
+    "start": 2.538,
+    "end": 3.225
+  },
+  {
+    "text": "edge",
+    "start": 3.225,
+    "end": 4.025
+  }
+]

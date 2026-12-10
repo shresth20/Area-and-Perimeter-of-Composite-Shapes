@@ -1,10 +1,17 @@
 /* ==========================================================================
  * script.js -- the lesson starts
  * --------------------------------------------------------------------------
- * Once the words are loaded the welcome page is shown (js/welcome.js: the
- * title, snow, stars and Play). Play fades it away and the board fades up,
- * and the lesson runs from the warm-up. The chimes and any recorded
- * voice-over are fetched as it begins.
+ * Once the words are loaded the winter scene is up (css/backdrop.css) --
+ * the one background of the whole game, on the welcome page and behind the
+ * board alike. It does not build in; only its clouds drift, its wind blows
+ * and its chimney smokes (js/backdrop.js); its stars (js/sky.js) stand
+ * still. The welcome page (js/welcome.js) brings the title sign and Play in
+ * over it. Play sends them away and the lesson runs over the same,
+ * unchanged scene: its opening scene (js/swifty.js) brings the board in.
+ * The chimes and any recorded voice-over are fetched as it begins.
+ *
+ * index.html?backdrop shows that scene alone, without the welcome page or
+ * the board.
  *
  * Play again (the end screen) runs the lesson again from the warm-up.
  *
@@ -17,23 +24,36 @@
   var lesson = document.getElementById('lesson');
   var begun = false;
 
-  /* The stars in the sky behind the board, in bg.png's own pixels. The board
-     hides most of the sky, so the stars crowd the strip above it and the
-     margins round its frame; the keep-out boxes are the picture's clouds and
-     trees. */
+  /* The stars in the sky behind the board, in the backdrop picture's own
+     pixels (1672 x 941, css/backdrop.css): the finished picture's own stars,
+     where it has them, and a few more along the strip above the board, which
+     is most of the sky the board leaves in sight. They shine behind the
+     clouds, so a drifting cloud passes over them; the keep-out boxes are the
+     Christmas tree and the house. */
   var BOARD_SKY = {
-    w: 1672, h: 941, seed: 1210, minGap: 30,
-    keepOut: [
-      [0, 160, 85, 172], [1490, 1672, 48, 126], [1340, 1570, 205, 285],
-      [1170, 1345, 282, 322], [120, 312, 258, 306], [0, 235, 205, 941],
-      [1470, 1672, 150, 941], [1320, 1672, 330, 941], [100, 175, 318, 941]
-    ],
+    w: 1672, h: 941, seed: 1210, minGap: 34, still: true,
+    keepOut: [[0, 175, 470, 941], [1460, 1672, 500, 941]],
     fixed: [
-      [300, 24, 10, 'big'], [820, 30, 9], [1250, 20, 9], [560, 46, 8],
-      [1480, 34, 8], [60, 40, 8], [1620, 22, 8]
+      [572, 43, 14, 'big'], [1313, 82, 12], [157, 101, 11], [1473, 44, 6],
+      [316, 24, 3, 'dot'], [414, 109, 2.8, 'dot'], [1056, 42, 2.8, 'dot'],
+      [69, 47, 2.4, 'dot'], [1367, 238, 2.4, 'dot'], [150, 294, 2.4, 'dot'],
+      [1594, 101, 2.2, 'dot'], [39, 338, 2.2, 'dot'], [299, 207, 2, 'dot'],
+      [1547, 308, 2, 'dot'], [1633, 444, 2, 'dot'], [1412, 471, 2, 'dot'],
+      [251, 473, 2, 'dot']
     ],
-    fill: [[10, 1662, 6, 58, 34], [10, 1662, 58, 330, 46, 1.2]]
+    fill: [[10, 1662, 6, 60, 10], [10, 1662, 60, 500, 12, 1.3]]
   };
+
+  /* index.html?backdrop shows the winter scene alone, moving -- no welcome
+     page, no board -- to look the backdrop over. */
+  var BACKDROP_ONLY = /[?&]backdrop(?:[=&]|$)/.test(window.location.search);
+
+  /* the scene: its stars shine, its clouds drift, its wind blows, its
+     chimney smokes. Once, at load, for the welcome page and the lesson. */
+  function scenery() {
+    Sky.mount(document.getElementById('sceneSky'), BOARD_SKY);
+    Backdrop.start();
+  }
 
   function preload() {
     var A = window.GameAudio;
@@ -42,8 +62,11 @@
     urls.forEach(function (u) { A.load(u); });
   }
 
-  /* The board fades up, then the lesson. Plain gsap, not Motion: the
-     lesson's first scene resets Motion, which would cut this short. */
+  /* The lesson fades up, then runs. The board itself is not faded here: it
+     stays hidden (css/style.css) until the opening scene brings it in, or
+     js/swifty.js puts it up at once for any other scene -- fading it up here
+     would show an empty board before the opening. Plain gsap, not Motion:
+     the lesson's first scene resets Motion, which would cut this short. */
   function powerOn(done) {
     var M = window.Motion;
     var secs = M && M.reducedMotion() ? 0 : 0.8;
@@ -53,7 +76,6 @@
   function begin() {
     if (begun) return;
     begun = true;
-    Sky.mount(document.getElementById('sceneSky'), BOARD_SKY);
     Pages.init();
     preload();
     powerOn(function () { Pages.run(); });
@@ -72,6 +94,11 @@
 
   I18n.load(function () {
     I18n.applyStatic();
+    scenery();
+    if (BACKDROP_ONLY) {
+      document.documentElement.classList.add('backdrop-only');
+      return;
+    }
     preload();
     scene.setAttribute('inert', '');
     Welcome.show(function () {

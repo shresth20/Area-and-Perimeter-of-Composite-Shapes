@@ -1,0 +1,12 @@
+{
+  "key": "a38Right",
+  "text": "Correct! 45 + 25 = 70 cm².",
+  "said": "Correct! 45 plus 25 equals 70 square centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 45 plus 25 equals 70 square centimetres.",
+  "spoken": "Correct! 45 plus 25 equals 70 square centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! fˈɔɹTi fˈIv plˈʌs twˈɛnti fˈIv ˈikwᵊlz sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz."
+}

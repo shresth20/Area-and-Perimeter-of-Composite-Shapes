@@ -1,0 +1,52 @@
+[
+  {
+    "text": "Not",
+    "start": 0.275,
+    "end": 0.588
+  },
+  {
+    "text": "quite",
+    "start": 0.588,
+    "end": 1.0
+  },
+  {
+    "text": "That",
+    "start": 1.075,
+    "end": 1.35
+  },
+  {
+    "text": "is",
+    "start": 1.35,
+    "end": 1.525
+  },
+  {
+    "text": "the",
+    "start": 1.525,
+    "end": 1.637
+  },
+  {
+    "text": "perimeter",
+    "start": 1.637,
+    "end": 2.5
+  },
+  {
+    "text": "Multiply",
+    "start": 2.65,
+    "end": 3.425
+  },
+  {
+    "text": "side",
+    "start": 3.425,
+    "end": 3.862
+  },
+  {
+    "text": "times",
+    "start": 3.862,
+    "end": 4.35
+  },
+  {
+    "text": "side",
+    "start": 4.35,
+    "end": 5.25
+  }
+]

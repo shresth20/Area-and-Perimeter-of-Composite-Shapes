@@ -107,21 +107,32 @@
        `at`, when given, is the line's own clock instead: one offset in ms
      per word, from `due` -- the moment each word is heard in the line's
      recording -- so the words land as they are said, pauses and all, and
-     the last one goes on as the voice says it. */
-  function revealWords(words, due, perChar, alive, at) {
+     the last one goes on as the voice says it.
+       `ahead`, when given, is told of each word before it is waited for --
+     its index, its span, and the ms until it shows -- so a caller can make
+     room for it first (the opening's bubble opens a row just before the
+     row's first word).
+       `clock`, when given, is the clock `due` is on -- { now(), until(t) }:
+     until(t) resolves once now() reaches t. A line said by the voice runs
+     on the board's line clock, which stands still while the voice waits
+     for the board (js/pages.js), so its words wait with it. */
+  function revealWords(words, due, perChar, alive, at, ahead, clock) {
     var from = 0;
     var i = 0;
     var timed = !!(at && at.length === words.length);
     function when(n) { return timed ? due + at[n] : due + from * perChar; }
+    function now() { return clock ? clock.now() : performance.now(); }
 
     function step() {
       if (i >= words.length) return Promise.resolve(timed ? when(words.length - 1) : due + from * perChar);
       if (alive && !alive()) return Promise.resolve(due);
 
       var w = words[i];
-      var left = when(i) - performance.now();
+      var t = when(i);
+      var left = t - now();
+      if (ahead) ahead(i, w.el, Math.max(0, left));
       i++;
-      var ready = left > 0 ? sleep(left) : Promise.resolve();
+      var ready = left <= 0 ? Promise.resolve() : clock ? clock.until(t) : sleep(left);
 
       return ready.then(function () {
         if (alive && !alive()) return due;
@@ -246,12 +257,16 @@
        the row knows how wide the finished line will make it. Reserving the
        width first lets the bird arrive where it belongs instead of landing
        in the middle of an empty row and being shoved sideways a beat later.
-         Ghost before live, always, for the same reason. */
+         Ghost before live, always, for the same reason.
+         `over` may also carry onWord, told of each word before it shows
+       (see revealWords' `ahead`). */
     function reserve(text, over) {
       var g = ++gen;
       var mine = function () { return g === gen; };
       var perChar = (over && over.perChar) || o.perChar || TYPE_MS;
       var at = (over && over.at) || null;
+      var ahead = (over && over.onWord) || o.onWord || null;
+      var clock = (over && over.clock) || o.clock || null;
       var words;
 
       morphBox(o.box, ghost.textContent.length > 0, function () {
@@ -263,11 +278,12 @@
       /* Pacing starts when this is CALLED, not when the line was laid out --
          so a caller may hold a reserved line for as long as it likes. */
       return function reveal() {
-        return revealWords(words, performance.now(), perChar, mine, at)
+        var t0 = clock ? clock.now() : performance.now();
+        return revealWords(words, t0, perChar, mine, at, ahead, clock)
           .then(function (end) {
             if (!mine()) return;
-            var left = end - performance.now();
-            return (left > 0 ? sleep(left) : Promise.resolve())
+            var left = end - (clock ? clock.now() : performance.now());
+            return (left <= 0 ? Promise.resolve() : clock ? clock.until(end) : sleep(left))
               .then(wordsSettle);
           });
       };

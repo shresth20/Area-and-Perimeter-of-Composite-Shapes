@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Look",
+    "start": 0.275,
+    "end": 0.463
+  },
+  {
+    "text": "at",
+    "start": 0.463,
+    "end": 0.537
+  },
+  {
+    "text": "the",
+    "start": 0.537,
+    "end": 0.637
+  },
+  {
+    "text": "boundary",
+    "start": 0.637,
+    "end": 1.25
+  },
+  {
+    "text": "of",
+    "start": 1.25,
+    "end": 1.337
+  },
+  {
+    "text": "this",
+    "start": 1.337,
+    "end": 1.587
+  },
+  {
+    "text": "composite",
+    "start": 1.587,
+    "end": 2.35
+  },
+  {
+    "text": "shape",
+    "start": 2.35,
+    "end": 3.15
+  }
+]

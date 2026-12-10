@@ -1,0 +1,82 @@
+[
+  {
+    "text": "We",
+    "start": 0.25,
+    "end": 0.45
+  },
+  {
+    "text": "found",
+    "start": 0.45,
+    "end": 0.838
+  },
+  {
+    "text": "the",
+    "start": 0.838,
+    "end": 0.938
+  },
+  {
+    "text": "perimeter",
+    "start": 0.938,
+    "end": 1.7
+  },
+  {
+    "text": "of",
+    "start": 1.7,
+    "end": 1.85
+  },
+  {
+    "text": "this",
+    "start": 1.85,
+    "end": 2.125
+  },
+  {
+    "text": "shape",
+    "start": 2.125,
+    "end": 2.775
+  },
+  {
+    "text": "Now",
+    "start": 2.925,
+    "end": 3.237
+  },
+  {
+    "text": "let's",
+    "start": 3.237,
+    "end": 3.587
+  },
+  {
+    "text": "find",
+    "start": 3.587,
+    "end": 3.888
+  },
+  {
+    "text": "its",
+    "start": 3.888,
+    "end": 4.088
+  },
+  {
+    "text": "area",
+    "start": 4.088,
+    "end": 4.575
+  },
+  {
+    "text": "the",
+    "start": 4.65,
+    "end": 4.8
+  },
+  {
+    "text": "space",
+    "start": 4.8,
+    "end": 5.338
+  },
+  {
+    "text": "inside",
+    "start": 5.338,
+    "end": 6.013
+  },
+  {
+    "text": "it",
+    "start": 6.013,
+    "end": 6.625
+  }
+]

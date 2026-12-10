@@ -1,0 +1,12 @@
+{
+  "key": "a37Wrong20",
+  "text": "Not quite. That is the perimeter. Multiply side × side.",
+  "said": "Not quite. That is the perimeter. Multiply side times side.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. That is the perimeter. Multiply side times side.",
+  "spoken": "Not quite. That is the perimeter. Multiply side times side.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. ðˈæt ɪz ðə pəɹˈɪməTəɹ. mˈʌltəplˌI sˈId tˈImz sˈId."
+}

@@ -1,0 +1,12 @@
+{
+  "key": "a34Wrong",
+  "text": "That is the square. Tap the rectangle.",
+  "said": "That is the square. Tap the rectangle.",
+  "mood": "wrong",
+  "prompt": "[gently] That is the square. Tap the rectangle.",
+  "spoken": "That is the square. Tap the rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðˈæt ɪz ðə skwˈɛɹ. tˈæp ðə ɹˈɛktˌæŋɡᵊl."
+}

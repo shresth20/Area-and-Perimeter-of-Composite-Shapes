@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Correct",
+    "start": 0.275,
+    "end": 0.85
+  },
+  {
+    "text": "45",
+    "start": 0.938,
+    "end": 1.863
+  },
+  {
+    "text": "plus",
+    "start": 1.863,
+    "end": 2.263
+  },
+  {
+    "text": "25",
+    "start": 2.263,
+    "end": 3.175
+  },
+  {
+    "text": "equals",
+    "start": 3.175,
+    "end": 3.712
+  },
+  {
+    "text": "70",
+    "start": 3.712,
+    "end": 4.263
+  },
+  {
+    "text": "square",
+    "start": 4.263,
+    "end": 4.775
+  },
+  {
+    "text": "centimetres",
+    "start": 4.775,
+    "end": 6.075
+  }
+]

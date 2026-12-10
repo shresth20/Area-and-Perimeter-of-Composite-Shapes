@@ -1,0 +1,12 @@
+{
+  "key": "m11Wrong12",
+  "text": "Not quite. Take away the square's 6 cm too: 15 − 3 − 6.",
+  "said": "Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6.",
+  "spoken": "Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. tˈAk əwˈA ðə skwˈɛɹz sˈɪks sˈɛntəmˌiTəɹz tˈu: fˌɪftˈin mˈInəs θɹˈi mˈInəs sˈɪks."
+}

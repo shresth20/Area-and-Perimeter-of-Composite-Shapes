@@ -1,0 +1,12 @@
+{
+  "key": "m6Find",
+  "text": "This composite shape is made of a rectangle and a square. The shape is 9 cm tall and 10 cm long at the bottom. Each side of the square is 5 cm. Find the missing lengths.",
+  "said": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths.",
+  "mood": "tell",
+  "prompt": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths.",
+  "spoken": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðˌɪs kəmpˈɑzət ʃˈAp ɪz mˌAd ʌv ɐ ɹˈɛktˌæŋɡᵊl ænd ɐ skwˈɛɹ. ðə ʃˈAp ɪz nˈIn sˈɛntəmˌiTəɹz tˈɔl ænd tˈɛn sˈɛntəmˌiTəɹz lˈɔŋ æt ðə bˈɑTəm. ˈiʧ sˈId ʌv ðə skwˈɛɹ ɪz fˈIv sˈɛntəmˌiTəɹz. fˈInd ðə mˈɪsɪŋ lˈɛŋθs."
+}

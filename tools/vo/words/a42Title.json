@@ -1,0 +1,37 @@
+[
+  {
+    "text": "Find",
+    "start": 0.25,
+    "end": 0.537
+  },
+  {
+    "text": "the",
+    "start": 0.537,
+    "end": 0.662
+  },
+  {
+    "text": "area",
+    "start": 0.662,
+    "end": 1.1
+  },
+  {
+    "text": "of",
+    "start": 1.1,
+    "end": 1.188
+  },
+  {
+    "text": "the",
+    "start": 1.188,
+    "end": 1.288
+  },
+  {
+    "text": "top",
+    "start": 1.288,
+    "end": 1.688
+  },
+  {
+    "text": "rectangle",
+    "start": 1.688,
+    "end": 2.95
+  }
+]

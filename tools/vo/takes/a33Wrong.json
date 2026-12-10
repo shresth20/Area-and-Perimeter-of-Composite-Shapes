@@ -1,0 +1,12 @@
+{
+  "key": "a33Wrong",
+  "text": "Join the two glowing points.",
+  "said": "Join the two glowing points.",
+  "mood": "wrong",
+  "prompt": "[gently] Join the two glowing points.",
+  "spoken": "Join the two glowing points.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ʤˈYn ðə tˈu ɡlˈOɪŋ pˈYnts."
+}

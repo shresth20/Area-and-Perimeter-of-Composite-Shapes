@@ -1,0 +1,12 @@
+{
+  "key": "s47Title",
+  "text": "Cut either way, the area is the same.",
+  "said": "Cut either way, the area is the same.",
+  "mood": "tell",
+  "prompt": "Cut either way, the area is the same.",
+  "spoken": "Cut either way, the area is the same.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kˈʌt ˈiðəɹ wˈA, ði ˈɛɹiə ɪz ðə sˈAm."
+}

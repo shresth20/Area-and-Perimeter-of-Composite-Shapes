@@ -1,0 +1,12 @@
+{
+  "key": "w2Drag",
+  "text": "Drag the square and join it to the rectangle.",
+  "said": "Drag the square and join it to the rectangle.",
+  "mood": "tell",
+  "prompt": "Drag the square and join it to the rectangle.",
+  "spoken": "Drag the square and join it to the rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "dɹˈæɡ ðə skwˈɛɹ ænd ʤˈYn ɪt tə ðə ɹˈɛktˌæŋɡᵊl."
+}

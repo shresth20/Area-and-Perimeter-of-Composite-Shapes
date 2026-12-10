@@ -1,0 +1,17 @@
+[
+  {
+    "text": "Tap",
+    "start": 0.25,
+    "end": 0.562
+  },
+  {
+    "text": "the",
+    "start": 0.562,
+    "end": 0.65
+  },
+  {
+    "text": "rectangle",
+    "start": 0.65,
+    "end": 1.85
+  }
+]

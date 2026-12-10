@@ -2,8 +2,11 @@
  * s7-summary.js -- both cuts side by side (storyboard 47), and the end
  *   summary  the vertically cut shape slides in on the left, the
  *            horizontally cut one on the right; each sum card below its
- *            shape; "=" between them; both totals glow; the bottom line
+ *            shape; "=" between them; both totals beat; the bottom line
  *   end      the shape with its perimeter and its area; Play again
+ *
+ * Every line is said with its cues (K.sayWith): what it names comes in, or
+ * is lit, as it is heard, and the rest of the board steps back.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -59,7 +62,6 @@
     return K.seq([
       K.wipeBoard,
       function () {
-        K.quiet(K.tag('tagSummary'));
         s.v = cutShape(gSum, LEFT_X, 'v');
         s.h = cutShape(gSum, RIGHT_X, 'h');
         s.capV = K.piece('caption', LEFT_X, 36);
@@ -73,22 +75,45 @@
         s.bottom = K.piece('caption caption--big', 500, 378);
         s.bottom.textContent = T('s47Bottom');
 
-        var vIn = K.onPhrase('s47Both', 'Cut vertically', function () { return anim(B.cardIn(s.pv.el)); });
-        var hIn = K.onPhrase('s47Both', 'Cut horizontally', function () { return anim(B.cardIn(s.ph.el)); });
-        var both = K.onPhrase('s47Both', 'Both make 70', function () {
-          return Promise.all([vIn, hIn]).then(function () {
-            return anim(B.cardIn(s.eq, { ease: 'back.out(2)' }));
-          }).then(function () { return anim(B.glowText([s.pv.total, s.ph.total], 2)); });
-        });
-        var last = K.onPhrase('s47Both', 'The way we cut', function () { return anim(B.fadeIn([s.bottom], 0.6)); });
-        return K.say('s47Both', null, function () {
-          return Promise.all([
-            anim(slideIn(s.v, -70)).then(function () { return anim(B.cardIn(s.capV)); }),
-            Flow.wait(250).then(function () { return anim(slideIn(s.h, 70)); }).then(function () { return anim(B.cardIn(s.capH)); })
-          ]);
-        }).then(function () { return Promise.all([vIn, hIn, both, last]); });
+        /* the two shapes slide in as "both cuts" is said; each cut's sum
+           comes in, lit with its shape, as that cut is named */
+        var inV = null, inH = null;
+        function parts() { return s.v.pp.concat(s.h.pp).map(function (p) { return p.edge; }); }
+        return K.sayWith('s47Both', null, [
+          ['both cuts', function () { return [s.v, s.h, s.capV, s.capH]; }, function () {
+            return Promise.all([
+              anim(slideIn(s.v, -70)).then(function () { return anim(B.cardIn(s.capV)); }),
+              Flow.wait(250).then(function () { return anim(slideIn(s.h, 70)); }).then(function () { return anim(B.cardIn(s.capH)); })
+            ]);
+          }],
+          ['Cut vertically', function () { return [s.v, s.capV, s.pv.el]; }, function () {
+            inV = anim(B.cardIn(s.pv.el));
+            return inV;
+          }],
+          ['Cut horizontally', function () { return [s.h, s.capH, s.ph.el]; }, function () {
+            inH = anim(B.cardIn(s.ph.el));
+            return inH;
+          }],
+          ['Both make 70', function () { return [s.pv.el, s.ph.el, s.eq]; }, function () {
+            return Promise.all([inV, inH]).then(function () {
+              return anim(B.cardIn(s.eq, { ease: 'back.out(2)' }));
+            }).then(function () { return anim(C.beat([s.pv.total, s.ph.total], 2)); });
+          }],
+          ['changes the parts', function () { return [s.v, s.h]; }, function () {
+            return anim(B.partPulse(parts(), 1));
+          }],
+          ['not the total area', function () { return [s.bottom, s.pv.el, s.ph.el, s.eq]; }, function () {
+            return anim(B.fadeIn([s.bottom], 0.6));
+          }]
+        ]);
       },
-      function () { return K.say('s47Title'); },
+      function () {
+        return K.sayWith('s47Title', null, [
+          ['the area is the same', function () { return [s.pv.el, s.ph.el, s.eq, s.bottom]; }, function () {
+            return anim(C.beat([s.pv.total, s.ph.total], 1));
+          }]
+        ]);
+      },
       function () { return K.handOver(); }
     ]);
   }
@@ -110,7 +135,6 @@
     return K.seq([
       K.wipeBoard,
       function () {
-        K.quiet(K.tag('tagDone'));
         s.L = C.L(C.frame(150, 92, 26));
         s.shape = G.poly(gEnd, s.L.pts, { tone: 'is-ice' });
         s.bound = G.line(gEnd, s.L.A, s.L.A, { cls: 'is-bound' });
@@ -120,14 +144,24 @@
         s.p2 = K.piece('plate plate--centre', 690, 218);
         C.markUp(K.h('div', 'plate__row', s.p2), T('plateAreaIs', { n: 70 }), [{ s: T('unitCm2', { n: 70 }), cls: 'hot' }]);
         K.celebrate();
-        return K.say('endWell', 'yes', function () {
-          return K.seq([
-            function () { return anim(B.drawPoly(s.shape, { time: 1 })); },
-            function () { return anim(B.growLine(s.bound, 1.2, 'sine.inOut')); },
-            function () { return anim(B.cardIn(s.p1)); },
-            function () { return anim(B.cardIn(s.p2)); }
-          ]);
-        });
+        /* the shape drawn on "Well done"; its area card lit with it on "the
+           area"; its boundary run round with the perimeter card on
+           "perimeter"; all of it together on "composite shapes" */
+        var drawn = null;
+        return K.sayWith('endWell', 'yes', [
+          ['Well done', [s.shape], function () {
+            drawn = anim(B.drawPoly(s.shape, { time: 1 }));
+            return drawn;
+          }],
+          ['the area', [s.shape, s.p2], function () { return anim(B.cardIn(s.p2)); }],
+          ['perimeter', [s.bound, s.p1], function () {
+            return Promise.all([
+              Promise.resolve(drawn).then(function () { return anim(B.growLine(s.bound, 1.2, 'sine.inOut')); }),
+              anim(B.cardIn(s.p1))
+            ]);
+          }],
+          ['composite shapes', [s.shape, s.bound, s.p1, s.p2]]
+        ]);
       },
       function () {
         K.lessonOver();

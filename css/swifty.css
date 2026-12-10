@@ -1,0 +1,335 @@
+/* ==========================================================================
+   swifty.css -- Swifty: the opening, and his corner of the board
+   --------------------------------------------------------------------------
+   For js/swifty.js and js/mascot.js. Loaded after css/lesson.css: the board
+   header's line is restyled here (not there) into Swifty's speech tablet.
+
+   Everything is sized in board widths (cqw). .intro is a box the board's own
+   size and place, so 1cqw is the same length on the opening as on the board.
+   ========================================================================== */
+
+/* ---- Swifty: one element, painted from his sprite sheets ------------------ */
+.mascot {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* ---- the board waits for the opening to bring it in ----------------------
+   (js/swifty.js puts it up at once for any scene that is not the opening).
+   .is-away is the opening's own hold on it: visibility, which no opacity
+   fade elsewhere can lift, so the board never shows before its turn. */
+.board { opacity: 0; }
+.board.is-away { visibility: hidden; }
+
+/* ======================================================================
+   The opening: the sled film on the snow, Swifty, his hello
+   ====================================================================== */
+.intro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: min(99vw, calc(99vh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  margin-left: calc(min(99vw, calc(99vh * 1672 / 941)) / -2);
+  margin-top: calc(min(99vw, calc(99vh * 1672 / 941)) * 941 / 1672 / -2);
+  container-type: inline-size;
+  font-family: var(--font);
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.intro[hidden] { display: none; }
+
+/* The ground: the window's own box (.intro is the board's; both are centred
+   on the window), so a place in it is a place in the winter scene, whose
+   snow covers the window's lowest quarter at every shape the game runs in.
+   --shot-w: the film's frame's width -- 60% of the window, never more than
+   a 16:9 window's 60% of its height, so a very wide window never makes it
+   tall. --shot-top: its top, so its ground line (274 of its 300 px) is 86%
+   of the way down the window, on the snow; 0.3806 = (274 / 300) x
+   (300 / 720), the ground line's depth per width. --film-mid: the landed
+   Swifty's middle, across the frame (js/swifty.js sets it from the film's
+   table; this is the same, should it not). */
+.intro__ground {
+  --shot-w: min(60vw, 106.7vh);
+  --shot-top: calc(86% - var(--shot-w) * .3806);
+  --film-mid: .3132;
+  position: absolute;
+  left: calc(50% - 50vw);
+  top: calc(50% - 50vh);
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* The film's frame (720 x 300, with the sled at rest), with no card and no
+   night round it: the film is cut out of its navy (tools/build_intro.py),
+   so only the reindeer, the sled and Swifty show, over the scene. It is put
+   with the landed Swifty's middle on the window's middle. */
+.intro__shot {
+  position: absolute;
+  left: calc(50% - var(--shot-w) * var(--film-mid));
+  top: var(--shot-top);
+  width: var(--shot-w);
+  aspect-ratio: 720 / 300;
+}
+/* The film's canvas: the frame's height, the window's whole width, so the
+   sled runs in from past the window's left edge and out past its right one,
+   whole all the way -- never faded, never cut at the frame's edge. */
+.intro__film {
+  position: absolute;
+  left: 0;
+  top: var(--shot-top);
+  width: 100%;
+  height: calc(var(--shot-w) * 300 / 720);
+}
+
+/* Swifty on the opening: his cell over the film's own Swifty, placed in the
+   frame's percentages by js/swifty.js */
+.intro__slot {
+  position: absolute;
+  z-index: 3;
+  aspect-ratio: 1;
+}
+
+/* ======================================================================
+   Swifty's speech: the opening's bubble, and the tablet on the board
+   ====================================================================== */
+.say {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.1cqw 2.2cqw 1.2cqw 2.4cqw;
+  border: .26cqw solid var(--gold);
+  border-radius: 1.8cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8ec 100%);
+  box-shadow:
+    0 .4cqw 0 rgba(168, 116, 15, .3),
+    0 1cqw 2cqw rgba(20, 30, 80, .22);
+  transform-origin: 0% 40%;
+}
+.say[hidden] { display: none; }
+.say__text {
+  margin: 0;
+  font-weight: 800;
+  font-size: 2.7cqw;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.say .type-ghost,
+.say .type { white-space: pre-wrap; text-align: left; }
+.intro__bubble { max-width: 42cqw; }
+
+/* Once js/swifty.js has given the bubble its frame (.has-frame), the frame
+   draws its look instead, so it can hug the rows said so far and grow a row
+   at a time. The border keeps its width, unseen, for the layout. */
+.say.has-frame {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+/* The frame: nine pieces behind the words, on the bubble's border box,
+   --fw x --fh in size (numbers in cqw, written by js/swifty.js). The
+   corners only move. The four edges stretch along their length only, the
+   cream between them both ways; each is drawn bigger than any bubble and
+   scaled down to fit, so it stays crisp, and runs .1cqw under the corners,
+   so no seam shows. The cream: white along the top, warm along the bottom,
+   the gradient between. Its shadows are the bubble's own. */
+.say-frame {
+  --fw: 10;
+  --fh: 6;
+  position: absolute;
+  inset: -.26cqw;
+  z-index: -1;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 .4cqw 0 rgba(168, 116, 15, .3))
+    drop-shadow(0 1cqw 2cqw rgba(20, 30, 80, .22));
+}
+.say-frame > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+}
+.say-frame__fill {
+  width: 50cqw;
+  height: 30cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8ec 100%);
+  transform: translate(.13cqw, 1.7cqw) scale(calc((var(--fw) - .26) / 50), calc((var(--fh) - 3.4) / 30));
+}
+.say-frame__top,
+.say-frame__bottom {
+  width: 50cqw;
+  height: 1.8cqw;
+}
+.say-frame__top {
+  border-top: .26cqw solid var(--gold);
+  background: #ffffff;
+  transform: translateX(1.7cqw) scaleX(calc((var(--fw) - 3.4) / 50));
+}
+.say-frame__bottom {
+  border-bottom: .26cqw solid var(--gold);
+  background: #fff8ec;
+  transform: translate(1.7cqw, calc((var(--fh) - 1.8) * 1cqw)) scaleX(calc((var(--fw) - 3.4) / 50));
+}
+.say-frame__left,
+.say-frame__right {
+  width: .26cqw;
+  height: 30cqw;
+  background: var(--gold);
+}
+.say-frame__left {
+  transform: translateY(1.7cqw) scaleY(calc((var(--fh) - 3.4) / 30));
+}
+.say-frame__right {
+  transform: translate(calc((var(--fw) - .26) * 1cqw), 1.7cqw) scaleY(calc((var(--fh) - 3.4) / 30));
+}
+/* a corner: a quarter of one gold-rimmed round, the rest of it clipped
+   away (a border with bare sides would leave a gold hairline at them) */
+.say-frame__tl,
+.say-frame__tr,
+.say-frame__bl,
+.say-frame__br {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  overflow: hidden;
+}
+.say-frame__tl::before,
+.say-frame__tr::before,
+.say-frame__bl::before,
+.say-frame__br::before {
+  content: '';
+  position: absolute;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  box-sizing: border-box;
+  border: .26cqw solid var(--gold);
+  border-radius: 50%;
+}
+.say-frame__tl::before { left: 0; top: 0; background: #ffffff; }
+.say-frame__tr::before { right: 0; top: 0; background: #ffffff; }
+.say-frame__bl::before { left: 0; bottom: 0; background: #fff8ec; }
+.say-frame__br::before { right: 0; bottom: 0; background: #fff8ec; }
+.say-frame__tr { transform: translateX(calc((var(--fw) - 1.8) * 1cqw)); }
+.say-frame__bl { transform: translateY(calc((var(--fh) - 1.8) * 1cqw)); }
+.say-frame__br { transform: translate(calc((var(--fw) - 1.8) * 1cqw), calc((var(--fh) - 1.8) * 1cqw)); }
+
+/* The tail, on a bubble's left side, pointing at Swifty (js/swifty.js adds
+   it): white inside, the bubble's gold edge round its two free sides. Its
+   right end runs a hair into the bubble, so the white covers the bubble's
+   edge where the two meet. */
+.say-tail {
+  position: absolute;
+  left: -2.42cqw;
+  top: 1.4cqw;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  overflow: visible;
+  pointer-events: none;
+}
+.say-tail__fill { fill: #fff; }
+.say-tail__edge {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .25s ease;
+}
+
+/* ---- Swifty and his tablet: one row, centred along the board's top -------
+   Swifty, then his tablet, the gap between them holding the tablet's tail.
+   The row is only as wide as the two, so the pair sits in the middle of
+   the board whatever the line's length; js/swifty.js glides it there when a
+   new line changes its width. Its own stacking layer (6), so a glide's
+   transform never drops the two under anything. */
+.speaker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5cqw;
+  z-index: 6;
+  width: fit-content;
+  max-width: 70cqw;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75cqw;
+  pointer-events: none;
+}
+
+/* ---- the tablet: the board's header line (lesson.css .prompt), restyled ---
+   It stands to the right of Swifty, its tail at his face. It is
+   shut while it has no line (js/swifty.js sets .is-empty from the line's
+   ghost) and pops in from its tail as a line arrives. Its top is set so
+   that with two rows (the longest line) it and its shadow still end above
+   the stage (13cqw, lesson.css), so it never covers the lengths, blanks
+   and captions along the top of the figure: 4.5 + 1.4 + 5.6 + .3 < 13. It
+   is only as wide as its line (the ghost holds the whole line), up to
+   54cqw. In the row, not placed on the board itself. */
+.prompt {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  flex: 0 1 auto;
+  margin-top: 1.4cqw;
+  pointer-events: auto;
+  width: fit-content;
+  max-width: 54cqw;
+  height: auto;
+  min-height: 0;
+  padding: .55cqw 1.5cqw .6cqw 1.7cqw;
+  justify-content: flex-start;
+  gap: 0;
+  text-align: left;
+  border: .2cqw solid var(--gold);
+  border-radius: 1.2cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #fff8ec 100%);
+  box-shadow:
+    0 .28cqw 0 rgba(168, 116, 15, .28),
+    0 .7cqw 1.4cqw rgba(60, 40, 40, .16);
+  transform-origin: 0% 32%;
+  transition: border-color .25s ease;
+}
+.prompt.is-empty { visibility: hidden; }
+.prompt__rule { display: none; }
+.prompt__text {
+  max-width: 100%;
+  font-size: 1.75cqw;
+  line-height: 1.22;
+  text-align: left;
+}
+.prompt__text .type-wrap { text-align: left; }
+.prompt__text .type-ghost,
+.prompt__text .type { text-align: left; text-wrap: pretty; }
+.prompt .say-tail { left: -1.78cqw; top: .55cqw; width: 1.95cqw; height: 1.95cqw; }
+
+/* a right answer said: the tablet's edge turns green; a wrong one, amber */
+.prompt.is-yes { border-color: var(--right); }
+.prompt.is-yes .say-tail__edge { stroke: var(--right); }
+.prompt.is-no { border-color: var(--wrong); }
+.prompt.is-no .say-tail__edge { stroke: var(--wrong); }
+
+/* ---- Swifty's place: first in the row, his feet above the stage (13cqw) */
+.perch {
+  position: relative;
+  flex: none;
+  width: 8.4cqw;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt,
+  .say-tail__edge { transition: none; }
+}

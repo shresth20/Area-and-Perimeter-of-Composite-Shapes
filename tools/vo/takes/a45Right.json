@@ -1,0 +1,12 @@
+{
+  "key": "a45Right",
+  "text": "Correct! 20 + 50 = 70 cm².",
+  "said": "Correct! 20 plus 50 equals 70 square centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 20 plus 50 equals 70 square centimetres.",
+  "spoken": "Correct! 20 plus 50 equals 70 square centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! twˈɛnti plˈʌs fˈɪfti ˈikwᵊlz sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz."
+}

@@ -1,0 +1,12 @@
+{
+  "key": "w4Remove",
+  "text": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+  "said": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+  "mood": "tell",
+  "prompt": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+  "spoken": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "hˈɪɹ ɪz ɐ bˈɪɡ ɹˈɛktˌæŋɡᵊl. nˈW lˈɛts tˈAk ˈWt ɐ smˈɔləɹ ɹˈɛktˌæŋɡᵊl fɹʌm ðə mˈɪdᵊl."
+}

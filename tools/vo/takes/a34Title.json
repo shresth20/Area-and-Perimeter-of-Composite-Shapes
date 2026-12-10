@@ -1,0 +1,12 @@
+{
+  "key": "a34Title",
+  "text": "Tap the rectangle.",
+  "said": "Tap the rectangle.",
+  "mood": "tell",
+  "prompt": "Tap the rectangle.",
+  "spoken": "Tap the rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tˈæp ðə ɹˈɛktˌæŋɡᵊl."
+}

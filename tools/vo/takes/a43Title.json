@@ -1,0 +1,12 @@
+{
+  "key": "a43Title",
+  "text": "Tap the bottom rectangle.",
+  "said": "Tap the bottom rectangle.",
+  "mood": "tell",
+  "prompt": "Tap the bottom rectangle.",
+  "spoken": "Tap the bottom rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
+}

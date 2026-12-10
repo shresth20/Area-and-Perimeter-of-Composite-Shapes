@@ -1,0 +1,12 @@
+{
+  "key": "a35Right",
+  "text": "Correct! 5 × 9 = 45 cm².",
+  "said": "Correct! 5 times 9 equals 45 square centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 5 times 9 equals 45 square centimetres.",
+  "spoken": "Correct! 5 times 9 equals 45 square centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! fˈIv tˈImz nˈIn ˈikwᵊlz fˈɔɹTi fˈIv skwˈɛɹ sˈɛntəmˌiTəɹz."
+}

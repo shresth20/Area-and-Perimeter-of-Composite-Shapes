@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Not",
+    "start": 0.275,
+    "end": 0.588
+  },
+  {
+    "text": "quite",
+    "start": 0.588,
+    "end": 1.0
+  },
+  {
+    "text": "Subtract",
+    "start": 1.087,
+    "end": 1.65
+  },
+  {
+    "text": "don't",
+    "start": 1.7,
+    "end": 1.988
+  },
+  {
+    "text": "add",
+    "start": 1.988,
+    "end": 2.3
+  },
+  {
+    "text": "10",
+    "start": 2.388,
+    "end": 2.725
+  },
+  {
+    "text": "minus",
+    "start": 2.725,
+    "end": 3.188
+  },
+  {
+    "text": "5",
+    "start": 3.188,
+    "end": 4.05
+  }
+]

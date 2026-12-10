@@ -8,10 +8,18 @@
  *
  *   C.frame(x, y, k)            -> f; f(cx, cy) is a point in figure units
  *   C.L(f)                      the 5 x 9 rectangle with the 5 x 5 square
+ *   C.side(host, a, b, o)       a length: its words beside its side, the
+ *                               side lit while it is named -- C.sideIn,
+ *                               C.sideRest, C.sideLight, C.sideText;
+ *                               o.dotted: a gap across a shape
+ *   C.beat(els, times)          words in a card beating, crisp (no glow)
+ *   C.measuresL(host, s, o)     the L's lengths, made with C.side
+ *   C.zone(host, pts, tone)     a region picked out while it is named;
+ *                               C.zoneIn / zoneOut / flashZones
  *   C.hollow(host, out, in, o)  a shape with a hole in it (evenodd)
  *   C.dim(host, a, b, o)        an inside dimension: arrows both ends, a word
  *   C.areaText(host, at, a, b, n, o)   "5 x 9" over "= 45 cm2" in a part
- *   C.idea(x, y, key, o)        a key-idea card, its *word* in holly red
+ *   C.idea(x, y, key, o)        a key-idea card, its *word* in orange
  *   C.sumCard(x, y, o)          "Perimeter =", the sides added as they come
  *   C.fly(text, from, to)       a number flown from the figure into a card
  *
@@ -59,29 +67,170 @@
     return s;
   }
 
-  /* The five lengths every perimeter and area page shows on it: 5 cm along
-     the top, 4 cm down the step, 5 cm up the square's side, 10 cm along the
-     bottom, 9 cm up the left. Hands back { top, step, side, bottom, left,
-     all() }; measureIn() reveals each. */
-  function measuresL(host, s, o) {
+  /* ---- a length on a side -------------------------------------------------------
+     How every length in the lesson is shown: its words just outside the
+     side they measure -- no dimension line, no arrowheads. While the voice
+     names it, the side itself is lit: an orange line drawn along it. Once
+     it has been named the light eases off and the words stay.
+       o.text; o.out: 'up' | 'down' | 'left' | 'right', the side of the edge
+     the words sit on (default 'up'); o.gap: how far out; o.at, o.anchor:
+     the words set somewhere else; o.ask: a question mark, larger and
+     orange; o.dotted: a gap across a shape (from its edge to a hole)
+     rather than an edge of it -- a dotted line, drawn once and kept.
+       Hands back { g, line, label, a, b, at, home, dotted, parts() }: a g
+     and a label as Geo.measure's, so the spotlight lights it (and its side
+     with it), partPulse breathes its .line, and the label beats take it. */
+  var OUTS = { up: [0, -1, 'middle'], down: [0, 1, 'middle'], left: [-1, 0, 'end'], right: [1, 0, 'start'] };
+  function side(host, a, b, o) {
     o = o || {};
-    var m = {};
-    m.top = G.measure(host, s.A, s.B, { off: -26, text: o.topText || T('unitCm', { n: 5 }), gap: 20, cls: 'is-top' });
-    m.step = G.measure(host, s.B, s.C, { off: -30, text: o.stepText || T('unitCm', { n: 4 }), gap: 12, anchor: 'start' });
-    m.side = G.measure(host, s.D, s.E, { off: -30, text: T('unitCm', { n: 5 }), gap: 12, anchor: 'start' });
-    m.bottom = G.measure(host, s.F, s.E, { off: 30, text: T('unitCm', { n: 10 }), gap: 22 });
-    m.left = G.measure(host, s.A, s.F, { off: 30, text: T('unitCm', { n: 9 }), gap: 12, anchor: 'end' });
-    m.list = [m.top, m.step, m.side, m.bottom, m.left];
-    m.all = function () { return m.list.map(function (x) { return x.g; }); };
-    m.show = function (each) {
-      return Promise.all(m.list.map(function (x, i) {
-        return Flow.wait(i * (each == null ? 120 : each)).then(function () { return anim(B.measureIn(x)); });
-      }));
-    };
-    m.put = function () {
-      m.list.forEach(function (x) { M.set([x.g, x.ticks, x.line, x.heads, x.label], { opacity: 1 }); });
+    var out = OUTS[o.out] || OUTS.up;
+    var level = out[0] === 0;                     /* the words above or below the side */
+    var gap = o.gap != null ? o.gap : level ? 24 : 14;
+    var g = G.el('g', { 'class': 'tg__len' + (o.dotted ? ' is-gap' : '') + (o.cls ? ' ' + o.cls : '') }, host);
+    var ln = G.el('path', { 'class': 'tg__len-line', d: G.seg(a, b) }, g);
+    var home = o.at || G.add(G.mid(a, b), P(out[0] * gap, out[1] * gap));
+    /* a question mark is bigger: set a little further out, clear of the side */
+    var at = o.ask && level && !o.at ? G.add(home, P(0, out[1] * 6)) : home;
+    var m = { g: g, line: ln, label: null, a: a, b: b, home: home, at: at, dotted: !!o.dotted };
+    if (o.text != null) {
+      m.label = G.label(g, o.text, at, { cls: 'is-measure' + (o.ask ? ' is-ask' : ''), anchor: o.anchor || out[2] });
+    }
+    m.parts = function () { return [ln, m.label].filter(Boolean); };
+    /* the middle of its words (a number flies from there), else of its side */
+    m.centre = function () {
+      if (!m.label) return G.mid(a, b);
+      var r = m.label.getBBox();
+      return P(r.x + r.width / 2, r.y + r.height / 2);
     };
     return m;
+  }
+
+  /* The sides lit now. A side's light is a class, eased by css, so the
+     spotlight and a pulse can light it again the same way. */
+  var litSides = [];
+  function light(m, on) {
+    m.g.classList.toggle('is-lit', on);
+    litSides = litSides.filter(function (x) { return x !== m && x.g.isConnected; });
+    if (on) litSides.push(m);
+  }
+  function sound(name, el) {
+    if (global.Sound) global.Sound.cue(name, { el: el });
+  }
+  /* A length named, slowly enough to follow, one thing after another: its
+     side is drawn along in orange from one end to the other (and left
+     lit), the pencil heard along it; once the line is whole, a moment's
+     pause; then a pop, and its number pops in beside it. A dotted gap is
+     drawn dot by dot the same way. o.time: the draw, in seconds -- else
+     the pen's own pace, so a long side takes a little longer than a short
+     one, but never less than DRAW_MIN nor more than DRAW_MAX. */
+  var PEN_PACE = 300;                  /* figure units a second */
+  var DRAW_MIN = 0.8, DRAW_MAX = 1.3;  /* s */
+  var POP_AFTER = 0.22;                /* s from the line drawn to the pop */
+  function drawTime(a, b) {
+    return Math.min(DRAW_MAX, Math.max(DRAW_MIN, G.dist(a, b) / PEN_PACE));
+  }
+  function sideIn(m, o) {
+    o = o || {};
+    var secs = o.time || drawTime(m.a, m.b);
+    var still = M.reducedMotion();     /* drawn at once: the pop is the one sound */
+    var tl = M.timeline({ revert: function () { B.undash([m.line]); } });
+    tl.call(function () { light(m, true); }, null, 0);
+    if (m.dotted) tl.add(B.drawDotted(m.line, secs, 'sine.inOut', still), 0);
+    else {
+      B.stroke(tl, m.line, 0, secs, 'sine.inOut');
+      if (!still) B.pencil(tl, 0, secs, m.line);
+    }
+    if (m.label) tl.add(B.popIn([m.label]), M.gap(secs + POP_AFTER));
+    return tl;
+  }
+  /* a pause, as Skip and reduced motion have it */
+  function rest(secs) { return Flow.wait(M.dur(secs) * 1000); }
+  /* The light off, the words kept: these lengths, or every one still lit. */
+  function sideRest(list) {
+    var those = list ? [].concat(list).filter(Boolean) : litSides.slice();
+    those.forEach(function (m) { light(m, false); });
+  }
+  /* Lengths already written in, lit again (eased in by css): an asked side
+     while its answer is chosen, a length named a second time. */
+  function sideLight(list) {
+    [].concat(list).filter(Boolean).forEach(function (m) { light(m, true); });
+  }
+  /* An asked length answered: the question mark becomes the length, set
+     where every other length sits and popped in the way they were (its
+     side is already lit). */
+  function sideText(m, text) {
+    var t = m.label;
+    t.textContent = text;
+    t.classList.remove('is-ask');
+    t.setAttribute('x', G.round2(m.home.x));
+    t.setAttribute('y', G.round2(m.home.y));
+    t.at = m.at = m.home;
+    return B.popIn([t]);
+  }
+
+  /* The lengths every lengths, perimeter and area page shows on the L:
+     5 cm along the top, 4 cm down the step, 5 cm down the square's side,
+     10 cm along the bottom, 9 cm up the left -- and with o.six, 5 cm along
+     the square's top too, so every side of the boundary has its length.
+     o.topText / o.stepText: those two asked (a question mark). Hands back
+     { top, step, sqTop?, side, bottom, left, list (round the boundary),
+     all(), show(each), put() }. */
+  var SIDE_HOLD = 0.3;      /* s a side walked round stays lit once its number is in */
+  function measuresL(host, s, o) {
+    o = o || {};
+    var cm = function (n) { return T('unitCm', { n: n }); };
+    var m = {};
+    m.top = side(host, s.A, s.B, { text: o.topText || cm(5), out: 'up', ask: !!o.topText });
+    m.step = side(host, s.B, s.C, { text: o.stepText || cm(4), out: 'right', ask: !!o.stepText });
+    if (o.six) m.sqTop = side(host, s.C, s.D, { text: cm(5), out: 'up' });
+    m.side = side(host, s.D, s.E, { text: cm(5), out: 'right' });
+    m.bottom = side(host, s.F, s.E, { text: cm(10), out: 'down' });
+    m.left = side(host, s.A, s.F, { text: cm(9), out: 'left' });
+    m.list = [m.top, m.step, m.sqTop, m.side, m.bottom, m.left].filter(Boolean);
+    m.all = function () { return m.list.map(function (x) { return x.g; }); };
+    /* every length in. With no `each`: one at a time round the boundary,
+       each side drawn, then its number popped in, and left lit a moment
+       (SIDE_HOLD) to be read before the next; with `each` (ms), the words
+       alone, that far apart. */
+    m.show = function (each) {
+      if (each != null) return anim(B.labelsIn(m.list.map(function (x) { return x.label; }), each / 1000));
+      return K.seq(m.list.map(function (x) {
+        return function () {
+          return anim(sideIn(x)).then(function () { return rest(SIDE_HOLD); })
+            .then(function () { sideRest([x]); });
+        };
+      }));
+    };
+    m.put = function () { M.set(m.list.map(function (x) { return x.label; }), { opacity: 1 }); };
+    return m;
+  }
+
+  /* ---- a zone -----------------------------------------------------------------
+     A region of a shape picked out while the voice names it (the rectangle
+     inside the L, a strip of a border): tinted, its outline dashed, made
+     unseen. tone: 'blue' (the default), 'green' or 'orange'. zoneIn fades
+     it up where it stands, zoneOut away; flashZones shows several in turn
+     and takes them away together. */
+  var ZONES = {
+    blue: { tone: 'is-blue' },
+    green: { tone: 'is-green', cls: 'is-green-edge' },
+    orange: { tone: 'is-warm', cls: 'is-warm-edge' }
+  };
+  function zone(host, pts, tone) {
+    var z = ZONES[tone] || ZONES.blue;
+    return G.poly(host, pts, { tone: z.tone, cls: 'is-zone' + (z.cls ? ' ' + z.cls : '') });
+  }
+  function zoneIn(z, seconds) { return anim(B.fadePoly(z, seconds == null ? 0.3 : seconds)); }
+  function zoneOut(z, seconds) {
+    var list = [].concat(z).filter(Boolean).map(function (x) { return x.g || x; });
+    return anim(B.fadeTo(list, 0, seconds == null ? 0.3 : seconds));
+  }
+  function flashZones(zs, hold) {
+    var list = [].concat(zs).filter(Boolean);
+    return K.seq(list.map(function (z, i) {
+      return function () { return i ? Flow.wait(160).then(function () { return zoneIn(z); }) : zoneIn(z); };
+    })).then(function () { return Flow.wait(hold == null ? 700 : hold); })
+      .then(function () { return zoneOut(list); });
   }
 
   /* ---- a shape with a hole ------------------------------------------------ */
@@ -132,7 +281,7 @@
 
   /* ---- cards ------------------------------------------------------------------ */
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  /* A key's words with its *starred* word in holly red. */
+  /* A key's words with its *starred* word in orange. */
   function emph(text) {
     /* a number is never parted from its unit at a line break */
     return esc(text).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(\d) (?=cm)/g, '$1\u00a0');
@@ -192,10 +341,25 @@
       eq.textContent = T('opEquals');
       total = K.h('span', 'sum__total', r);
       total.textContent = T('unitCm', { n: n });
-      return anim(B.rowIn(r)).then(function () { return anim(B.glowText([total], 2)); });
+      return anim(B.rowIn(r)).then(function () { return anim(beat([total], 2)); });
     };
     api.totalEl = function () { return total; };
     return api;
+  }
+
+  /* Words in a card beating: a little bigger, and back -- crisp, with no
+     glow round them (a glow read as a blur). */
+  function beat(els, times) {
+    var list = [].concat(els).filter(Boolean);
+    var tl = M.timeline({ willChange: list, willChangeValue: 'transform',
+                          revert: function () { M.set(list, { clearProps: 'transform' }); } });
+    if (list.length) tl.call(sound, ['sparkle', list[0]], 0);
+    for (var i = 0; i < (times || 1); i++) {
+      var t0 = i * 0.6;
+      tl.to(list, { scale: 1.16, duration: M.dur(0.22), ease: 'power2.out' }, M.gap(t0))
+        .to(list, { scale: 1, duration: M.dur(0.34), ease: M.POP }, M.gap(t0 + 0.22));
+    }
+    return tl;
   }
 
   /* ---- where things are ----------------------------------------------------- */
@@ -222,8 +386,9 @@
   }
 
   /* A number flown from a point on the figure (figure units) into `to` (an
-     element laid out unseen), which is shown as it lands. */
-  function fly(text, from, to, onLand) {
+     element laid out unseen), which is shown as it lands. o.pop: the pop
+     heard as it springs up off the figure (a side's length, just drawn). */
+  function fly(text, from, to, onLand, o) {
     var layer = K.dom().layer;
     var lr = layer.getBoundingClientRect();
     var a = clientOf(from);
@@ -236,6 +401,8 @@
     var dx = tr.left + tr.width / 2 - a.x, dy = tr.top + tr.height / 2 - a.y;
     var tl = M.timeline({ revert: function () { if (e.parentNode) e.parentNode.removeChild(e); } });
     tl.fromTo(e, { scale: 0.6, opacity: 0 }, { scale: 1.15, opacity: 1, duration: M.dur(0.18), ease: 'power2.out' });
+    if (o && o.pop) tl.call(sound, ['pop-in', e], 0);
+    tl.call(sound, ['whoosh', e]);                   /* the number on its way */
     tl.to(e, { x: dx, y: dy, scale: 1, duration: M.dur(0.55), ease: 'power2.inOut' });
     tl.call(function () {
       if (e.parentNode) e.parentNode.removeChild(e);
@@ -392,10 +559,20 @@
      point on the figure a side's length flies from.
        The sides are taken in order, round from side 0. A side tapped turns
      orange and its length flies into the sum; then o.onSide(i, count) is
-     said. A side tapped out of turn flashes amber and o.onOrder() is said;
-     a tap inside the shape, o.onInside(). The hand taps the side that is
+     said. A side tapped out of turn flashes amber and o.onOrder(count) is
+     said -- count 0 when no side is orange yet, so the line can say where
+     to begin rather than where to go on; a tap inside the shape,
+     o.onInside(). The hand taps the side that is
      next whenever nothing has happened for a while. */
   var SIDE_TOL = 24;
+  /* A tapped side's orange line, drawn along it at the pen's pace (no
+     pencil: the tap's own note is its sound). */
+  function drawSide(line, a, b) {
+    M.set(line, { opacity: 1 });
+    var tl = M.timeline({ revert: function () { B.undash([line]); } });
+    B.stroke(tl, line, 0, drawTime(a, b), 'sine.inOut');
+    return tl;
+  }
   function tapSides(o) {
     var d = K.dom();
     var pts = o.pts, n = pts.length;
@@ -434,16 +611,21 @@
       count++;
       var line = G.line(o.group, a(i), b(i), { cls: 'is-bound' });
       lines[i] = line;
-      B.sfx('click');
-      /* the next side can be tapped while this one's length is still flying:
-         the sum lays its terms out in order as they are tapped */
+      /* a marimba note that climbs with each side counted */
+      if (global.Sound) global.Sound.note(count, n, { el: line }); else B.sfx('click');
+      /* the side drawn along at the pen's pace; once it is whole, a pop as
+         its length springs up off the figure and flies into the sum. The
+         next side can be tapped meanwhile: the sum lays its terms out in
+         order as they are tapped */
       var term = o.sum.add(o.lens[i]);
-      var drawn = anim(B.growLine(line, 0.32));
-      var flown = anim(fly(String(o.lens[i]), o.from(i), term)).then(function () { return o.sum.show(term); });
+      var drawn = anim(drawSide(line, a(i), b(i)));
+      var flown = drawn.then(function () { return rest(POP_AFTER); })
+        .then(function () { return anim(fly(String(o.lens[i]), o.from(i), term, null, { pop: true })); })
+        .then(function () { return o.sum.show(term); });
       var last = next >= n;
       var n0 = count;
       quiet(Promise.all([drawn, flown]).then(function () {
-        var said = o.onSide ? o.onSide(i, n0) : null;
+        var said = o.onSide ? o.onSide(i, n0, line) : null;
         if (!last) arm(K.NUDGE_AFTER);
         return said;
       }).then(function () {
@@ -457,7 +639,7 @@
       M.set(flash, { opacity: 1 });
       B.sfx('wrong');
       var gone = anim(B.fadeTo([flash], 0, 0.9)).then(function () { if (flash.parentNode) flash.parentNode.removeChild(flash); });
-      var said = o.onOrder ? o.onOrder() : null;
+      var said = o.onOrder ? o.onOrder(count) : null;
       quiet(Promise.all([gone, said]).then(function () { busy = false; arm(600); }, function () { busy = false; }));
     }
     function inTheMiddle() {
@@ -548,6 +730,7 @@
     function join(from) {
       joined = true;
       live = false;
+      sound('snap', other(from).g);
       drawDraft(from.p, other(from).p);
       d.gate.dispatchEvent(new MouseEvent('click'));
     }
@@ -565,6 +748,7 @@
       var dt = ev.currentTarget === a.hit ? a : b;
       if (ev.cancelable) ev.preventDefault();
       moved();
+      sound('tick', dt.g);
       if (picked && picked !== dt) { join(picked); return; }
       press = { from: dt, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, far: false };
       try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -575,12 +759,15 @@
       if (!press.far) return;
       var q = figOf(ev);
       if (!q) return;
+      /* a pencil under the finger, as fast as the line is drawn */
+      if (global.Sound) global.Sound.drag(ev.clientX, ev.clientY, 'pencil');
       var near = dotAt(q);
       drawDraft(press.from.p, near && near !== press.from ? near.p : q);
     }
     function onUp(ev) {
       if (!press || ev.pointerId !== press.id) return;
       var p = press; press = null;
+      if (global.Sound) global.Sound.dragEnd();
       if (!p.far) { pick(picked === p.from ? null : p.from); return; }
       var end = dotAt(figOf(ev));
       if (end && end !== p.from) { join(p.from); return; }
@@ -588,7 +775,11 @@
       miss();
     }
     function onCancel(ev) {
-      if (press && ev.pointerId === press.id) { press = null; dropDraft(); }
+      if (press && ev.pointerId === press.id) {
+        press = null;
+        if (global.Sound) global.Sound.dragEnd();
+        dropDraft();
+      }
     }
 
     [a, b].forEach(function (dt) {
@@ -715,12 +906,17 @@
 
   /* "What is the area of this shape?" and its answers on the right, asked
      until right. o: title (key), values (numbers, in cm2), right (index),
-     wrongs { index: key }, remind (key), x, y, w. */
+     wrongs { index: key }, remind (key), x, y, w; cues { key: function
+     giving K.sayWith's cues }: a wrong answer's reason, acted out on the
+     figure as it is said. api.els(): the title and the answers, to light. */
   function question(o) {
     var x = o.x == null ? 575 : o.x, y = o.y == null ? 96 : o.y;
     var api = { buttons: [] };
     api.title = K.piece('opts-title', x, y, { anchor: 'topleft' });
     api.title.textContent = T(o.title);
+    api.els = function () {
+      return [api.title, api.buttons.length ? api.buttons[0].parentNode : null].filter(Boolean);
+    };
     api.show = function () {
       var labels = o.values.map(function (n) { return T('unitCm2', { n: n }); });
       var t = anim(B.cardIn(api.title));
@@ -730,7 +926,11 @@
     api.ask = function () {
       return K.askUntilRight(api.buttons, o.right, {
         onWrong: function (i) {
-          return K.say(o.wrongs[i], 'no').then(function () { K.remind(o.remind); });
+          var key = o.wrongs[i];
+          var cues = o.cues && o.cues[key] ? o.cues[key]() : null;
+          var said = cues ? K.sayWith(key, 'no', cues) : K.say(key, 'no');
+          /* the answers come back to life lit, with the board round them */
+          return said.then(function () { K.unspot(); K.remind(o.remind); });
         }
       });
     };
@@ -745,10 +945,14 @@
 
   /* The L for the area pages, in layers so a part never covers a length:
      base (the whole shape) < parts < cutG (the cut line) < words (the areas
-     written in) < marks (the lengths) < dots (the points to join). */
+     written in) < dots (the points to join) < marks (the lengths). The
+     lengths are on top: a point's breathing glow would otherwise cover the
+     words beside it -- "10 cm" sits just under the foot of the vertical cut,
+     "9 cm" just beside the start of the horizontal one. The words take no
+     taps, so a point under them still answers. */
   function areaL(host, f) {
     var s = { L: L(f) };
-    ['base', 'parts', 'cutG', 'words', 'marks', 'dots'].forEach(function (k) { s[k] = G.el('g', null, host); });
+    ['base', 'parts', 'cutG', 'words', 'dots', 'marks'].forEach(function (k) { s[k] = G.el('g', null, host); });
     s.shape = G.poly(s.base, s.L.pts, { tone: 'is-ice' });
     s.m = measuresL(s.marks, s.L);
     s.show = function (quick) {
@@ -773,6 +977,7 @@
       s.cutLine = G.line(s.cutG, p[0], p[1], { cls: 'is-cut' });
       dots.forEach(function (d) { B.dotStill(d); });
       B.sfx('correct');
+      sound('snip', s.cutLine);
       return Promise.all([anim(B.growLine(s.cutLine, 0.24, 'power3.out'))].concat(
         dots.map(function (d) { return anim(B.dotOut(d)); })));
     };
@@ -787,8 +992,8 @@
     return s;
   }
 
-  /* One part asked about: a thick orange outline on it, the other blurred
-     and stepped back. Hands back a function that puts both back. */
+  /* One part asked about: a thick orange outline on it, the other faded
+     back (never blurred). Hands back a function that puts both back. */
   function focusPart(on, off) {
     on.g.parentNode.appendChild(on.g);
     on.g.classList.add('is-hot');
@@ -814,6 +1019,8 @@
 
   global.Comp = {
     frame: frame, L: L, measuresL: measuresL, hollow: hollow, dim: dim, areaText: areaText,
+    side: side, sideIn: sideIn, sideRest: sideRest, sideLight: sideLight, sideText: sideText, beat: beat,
+    zone: zone, zoneIn: zoneIn, zoneOut: zoneOut, flashZones: flashZones,
     emph: emph, idea: idea, sumCard: sumCard, fly: fly, clientOf: clientOf, figOf: figOf,
     dragSnap: dragSnap, tapSides: tapSides, joinPoints: joinPoints, tapPart: tapPart,
     markUp: markUp, cutParts: cutParts, question: question, focusPart: focusPart, centreOf: centreOf, bottomOf: bottomOf, areaL: areaL

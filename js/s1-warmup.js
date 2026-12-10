@@ -4,17 +4,20 @@
  *   (The title and Start are the welcome page now: js/welcome.js.)
  *   join    2  a rectangle and a square; the square is dragged onto its
  *              dashed place beside the rectangle
- *           3  the line between them fades: one composite shape; the
- *              definition card comes up from below
+ *           3  the line between them fades: one composite shape, slid to
+ *              the middle of the board; the two simple shapes it is made
+ *              of are picked out as the definition is said. The header
+ *              holds the definition -- no card repeating it.
  *   remove  4  a smaller rectangle is lifted out of a big one
- *           5  the hollow shape is a composite shape too; its card
+ *           5  the hollow shape is a composite shape too (no card)
+ * Every line is said with its cues (K.sayWith): the thing it names is lit,
+ * and acted out, as it is named.
  * ========================================================================== */
 (function (global) {
   'use strict';
 
   var K = global.Pages.kit, G = global.Geo, B = global.Beats, M = global.Motion, Flow = global.Flow, C = global.Comp;
   var P = G.P;
-  function T(k, r) { return global.T(k, r); }
   function anim(a) { return Flow.anim(a); }
 
   var gWarm = null;
@@ -22,34 +25,36 @@
   /* ======================================================================
    * Slides 2-3 -- a square joined to a rectangle
    * ====================================================================== */
-  var KW = 26;                                   /* units a cm */
+  var KW = 40;            /* units a cm: the joined shape is 400 x 360, the board's height */
+  var HOME = 240;         /* the square waits this far right of its place */
+  var CENTRE = 100;       /* joined, the shape slides this far right: the middle of the board */
   function playJoin() {
     var s = {};
-    var f = C.frame(290, 40, KW);                /* the rectangle's top-left */
-    var Lw = C.L(f);
-    var HOME = 280;                              /* the square waits this far right of its place */
+    var Lw = C.L(C.frame(200, 40, KW));          /* the rectangle's top-left */
     var sqHome = Lw.sq.map(function (p) { return P(p.x + HOME, p.y); });
     return K.seq([
       K.wipeBoard,
 
       /* ---- 2: drag the square and join it to the rectangle ------------------ */
       function () {
-        K.quiet(K.tag('tagWarm'));
         s.rect = G.poly(gWarm, Lw.rect, { tone: 'is-ice' });
         s.ghost = G.poly(gWarm, Lw.sq, { cls: 'is-ghost' });
         s.mover = G.el('g', {}, gWarm);
         s.sq = G.poly(s.mover, sqHome, { tone: 'is-ice' });
-        var rect = K.onPhrase('w2Join', 'a rectangle', function () { return anim(B.drawPoly(s.rect, { time: 1.0 })); });
-        var sq = K.onPhrase('w2Join', 'a square', function () { return anim(B.drawPoly(s.sq, { time: 0.9 })); });
-        var place = K.onPhrase('w2Join', 'join it', function () { return anim(B.showPoly(s.ghost, 0.5)); });
-        return K.say('w2Join').then(function () { return Promise.all([rect, sq, place]); });
+        return K.sayWith('w2Join', null, [
+          ['a rectangle', [s.rect], function () { return anim(B.drawPoly(s.rect, { time: 1.0 })); }],
+          ['a square', [s.rect, s.sq], function () { return anim(B.drawPoly(s.sq, { time: 0.9 })); }],
+          ['join it to the rectangle', [s.rect, s.sq, s.ghost], function () { return anim(B.showPoly(s.ghost, 0.5)); }]
+        ]);
       },
       function () {
         return K.turn(function () {
           return C.dragSnap({
             piece: s.sq, mover: s.mover, ghost: s.ghost, to: { x: -HOME, y: 0 },
             onWrong: function () {
-              return K.say('w2Wrong', 'no').then(function () { K.remind('w2Drag'); });
+              return K.sayWith('w2Wrong', 'no', [
+                ['next to the rectangle', [s.rect, s.sq, s.ghost], function () { return anim(B.partPulse([s.ghost.edge], 2)); }]
+              ]).then(function () { K.unspot(); K.remind('w2Drag'); });
             }
           });
         }).then(function (r) { s.drag = r; });
@@ -58,7 +63,9 @@
         var c = G.centroid(Lw.sq);
         if (!s.drag.auto) K.burstAt(c.x, c.y - 20);
         B.sfx('correct');
-        return K.say('w2Right', 'yes', function () { return anim(B.fadeTo([s.ghost.g], 0, 0.3)); });
+        return K.sayWith('w2Right', 'yes', [
+          ['Well done', [s.rect, s.sq], function () { return anim(B.fadeTo([s.ghost.g], 0, 0.3)); }]
+        ]);
       },
       function () { return K.handOver(); },
 
@@ -66,26 +73,29 @@
       function () {
         s.cmover = G.el('g', {}, gWarm);
         s.comp = G.poly(s.cmover, Lw.pts, { tone: 'is-ice' });
-        /* the same fill, so only the outline changes: the join fades away */
-        var joined = K.onPhrase('w3Composite', 'now joined', function () {
-          M.set([s.comp.fill], { opacity: 1 });
-          M.set([s.rect.fill, s.sq.fill], { opacity: 0 });
-          return Promise.all([
-            anim(B.fadeIn([s.comp.edge], 0.7)),
-            anim(B.fadeTo([s.rect.edge, s.sq.edge], 0, 0.7))
-          ]);
-        });
-        var named = K.onPhrase('w3Composite', 'This is a composite shape', function () {
-          return Promise.all([
-            anim(B.slideGroup(s.cmover, 80, 0, 0.8)),
-            anim(B.holdClass([s.comp.g], 'is-soft', 1.6))
-          ]);
-        });
-        var card = K.onPhrase('w3Composite', 'A composite shape is made', function () {
-          s.card = C.idea(500, 338, 'cardJoin', { wide: true });
-          return anim(B.ruleIn(s.card));
-        });
-        return K.say('w3Composite').then(function () { return Promise.all([joined, named, card]); });
+        /* the two simple shapes it is made of, picked out as they are named */
+        s.zRect = C.zone(s.cmover, Lw.rect, 'blue');
+        s.zSq = C.zone(s.cmover, Lw.sq, 'green');
+        return K.sayWith('w3Composite', null, [
+          ['now joined', [s.comp], function () {
+            /* the same fill, so only the outline changes: the join fades away */
+            M.set([s.comp.fill], { opacity: 1 });
+            M.set([s.rect.fill, s.sq.fill], { opacity: 0 });
+            return Promise.all([
+              anim(B.fadeIn([s.comp.edge], 0.7)),
+              anim(B.fadeTo([s.rect.edge, s.sq.edge], 0, 0.7))
+            ]);
+          }],
+          ['This is a composite shape', [s.comp], function () {
+            return K.seq([
+              function () { return anim(B.slideGroup(s.cmover, CENTRE, 0, 0.8)); },
+              function () { return anim(B.partPulse([s.comp.edge], 1)); }
+            ]);
+          }],
+          ['two or more simple shapes', [s.comp, s.zRect, s.zSq], function () {
+            return C.flashZones([s.zRect, s.zSq], 1000);
+          }]
+        ]);
       },
       function () { return K.handOver(); }
     ]);
@@ -96,30 +106,31 @@
    * ====================================================================== */
   function playRemove() {
     var s = {};
-    var O = [P(320, 34), P(680, 34), P(680, 256), P(320, 256)];
-    var I = [P(368, 82), P(632, 82), P(632, 208), P(368, 208)];
+    /* the big rectangle fills the board's height; the hole sits in its middle */
+    var O = [P(250, 40), P(750, 40), P(750, 400), P(250, 400)];
+    var I = [P(350, 130), P(650, 130), P(650, 310), P(350, 310)];
     return K.seq([
       K.wipeBoard,
 
       /* ---- 4: take out a smaller rectangle ------------------------------------ */
       function () {
-        K.quiet(K.tag('tagWarm'));
         s.big = G.poly(gWarm, O, { tone: 'is-ice' });
         s.white = G.poly(gWarm, I, { tone: 'is-white' });
         s.hollow = C.hollow(gWarm, O, I, { tone: 'is-ice' });
         s.lift = G.el('g', {}, gWarm);
         s.piece = G.poly(s.lift, I, { tone: 'is-ice', cls: 'is-dashed' });
-        var big = K.onPhrase('w4Remove', 'a big rectangle', function () { return anim(B.drawPoly(s.big, { time: 1.2 })); });
-        var out = K.onPhrase('w4Remove', 'a smaller rectangle', function () {
-          return K.seq([
-            function () {
-              M.set(s.piece.fill, { opacity: 0 });
-              return anim(B.drawDotted(s.piece.edge, 0.9));
-            },
-            function () { return anim(B.partPulse([s.piece.edge], 2)); }
-          ]);
-        });
-        return K.say('w4Remove').then(function () { return Promise.all([big, out]); });
+        return K.sayWith('w4Remove', null, [
+          ['a big rectangle', [s.big], function () { return anim(B.drawPoly(s.big, { time: 1.2 })); }],
+          ['a smaller rectangle', [s.big, s.piece], function () {
+            return K.seq([
+              function () {
+                M.set(s.piece.fill, { opacity: 0 });
+                return anim(B.drawDotted(s.piece.edge, 0.9));
+              },
+              function () { return anim(B.partPulse([s.piece.edge], 2)); }
+            ]);
+          }]
+        ]);
       },
       function () {
         /* the piece is lifted out: underneath, the white hole */
@@ -143,14 +154,16 @@
 
       /* ---- 5: this is also a composite shape ---------------------------------- */
       function () {
-        var glow = K.onPhrase('w5Also', 'This is also', function () {
-          return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
-        });
-        var card = K.onPhrase('w5Also', 'can also be made', function () {
-          s.card = C.idea(500, 340, 'cardRemove', { wide: true });
-          return anim(B.ruleIn(s.card));
-        });
-        return K.say('w5Also').then(function () { return Promise.all([glow, card]); });
+        return K.sayWith('w5Also', null, [
+          ['This is also a composite shape', [s.hollow], function () {
+            return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
+          }],
+          ['A smaller rectangle', [s.hollow], function () { return anim(B.partPulse([s.hollow.hole], 2)); }],
+          ['a bigger rectangle', [s.hollow], function () { return anim(B.partPulse([s.hollow.edge], 2)); }],
+          ['removing one shape from another', [s.hollow], function () {
+            return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
+          }]
+        ]);
       },
       function () { return K.handOver(); }
     ]);

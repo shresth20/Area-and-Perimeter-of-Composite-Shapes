@@ -1,0 +1,942 @@
+{
+  "a32Area": {
+    "text": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+    "said": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+    "ms": 6340,
+    "cues": "matched 100%",
+    "take": "a32Area.wav",
+    "sha": "66654e933efe",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a33Cut": {
+    "text": "Let's cut this shape into two simple shapes. Join the glowing points.",
+    "said": "Let's cut this shape into two simple shapes. Join the glowing points.",
+    "ms": 5410,
+    "cues": "matched 100%",
+    "take": "a33Cut.wav",
+    "sha": "c1684b722de6",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a33Title": {
+    "text": "Join the glowing points to cut the shape.",
+    "said": "Join the glowing points to cut the shape.",
+    "ms": 2580,
+    "cues": "matched 100%",
+    "take": "a33Title.wav",
+    "sha": "f5eb61fc890b",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a33Wrong": {
+    "text": "Join the two glowing points.",
+    "said": "Join the two glowing points.",
+    "ms": 1980,
+    "cues": "matched 100%",
+    "take": "a33Wrong.wav",
+    "sha": "165a76b6c3b6",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a34Tap": {
+    "text": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+    "said": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+    "ms": 5390,
+    "cues": "matched 100%",
+    "take": "a34Tap.wav",
+    "sha": "92ec6d712800",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a34Title": {
+    "text": "Tap the rectangle.",
+    "said": "Tap the rectangle.",
+    "ms": 1640,
+    "cues": "matched 100%",
+    "take": "a34Title.wav",
+    "sha": "58e3a2d21a4f",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a34Wrong": {
+    "text": "That is the square. Tap the rectangle.",
+    "said": "That is the square. Tap the rectangle.",
+    "ms": 2880,
+    "cues": "matched 100%",
+    "take": "a34Wrong.wav",
+    "sha": "6436f10013fd",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a35Ask": {
+    "text": "What is the area of this rectangle?",
+    "said": "What is the area of this rectangle?",
+    "ms": 2590,
+    "cues": "matched 100%",
+    "take": "a35Ask.wav",
+    "sha": "4b4b513f3afb",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a35Right": {
+    "text": "Correct! 5 × 9 = 45 cm².",
+    "said": "Correct! 5 times 9 equals 45 square centimetres.",
+    "ms": 5010,
+    "cues": "matched 100%",
+    "take": "a35Right.wav",
+    "sha": "af07153d40f3",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a35Title": {
+    "text": "Find the area of the rectangle.",
+    "said": "Find the area of the rectangle.",
+    "ms": 2270,
+    "cues": "matched 100%",
+    "take": "a35Title.wav",
+    "sha": "ce876b5aa011",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a35Wrong14": {
+    "text": "Not quite. You added 5 + 9. Multiply them.",
+    "said": "Not quite. You added 5 plus 9. Multiply them.",
+    "ms": 4220,
+    "cues": "matched 100%",
+    "take": "a35Wrong14.wav",
+    "sha": "bdc4c0dd8fee",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a36Tap": {
+    "text": "The rectangle is 45 square centimetres. Now tap the square.",
+    "said": "The rectangle is 45 square centimetres. Now tap the square.",
+    "ms": 5710,
+    "cues": "matched 100%",
+    "take": "a36Tap.wav",
+    "sha": "becbda95ef51",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a36Title": {
+    "text": "Tap the square.",
+    "said": "Tap the square.",
+    "ms": 1350,
+    "cues": "matched 100%",
+    "take": "a36Title.wav",
+    "sha": "51037b733287",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a36Wrong": {
+    "text": "You found that one. Tap the square.",
+    "said": "You found that one. Tap the square.",
+    "ms": 2460,
+    "cues": "matched 100%",
+    "take": "a36Wrong.wav",
+    "sha": "515017123e50",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a37Ask": {
+    "text": "What is the area of this square?",
+    "said": "What is the area of this square?",
+    "ms": 2100,
+    "cues": "matched 100%",
+    "take": "a37Ask.wav",
+    "sha": "1b6d09fd43fb",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a37Right": {
+    "text": "Correct! 5 × 5 = 25 cm².",
+    "said": "Correct! 5 times 5 equals 25 square centimetres.",
+    "ms": 4990,
+    "cues": "matched 100%",
+    "take": "a37Right.wav",
+    "sha": "4fac7f98143d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a37Title": {
+    "text": "Find the area of the square.",
+    "said": "Find the area of the square.",
+    "ms": 1910,
+    "cues": "matched 100%",
+    "take": "a37Title.wav",
+    "sha": "6c38a46b3ba9",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a37Wrong10": {
+    "text": "Not quite. You added 5 + 5. Multiply them.",
+    "said": "Not quite. You added 5 plus 5. Multiply them.",
+    "ms": 4150,
+    "cues": "matched 100%",
+    "take": "a37Wrong10.wav",
+    "sha": "4ed1466b6710",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a37Wrong20": {
+    "text": "Not quite. That is the perimeter. Multiply side × side.",
+    "said": "Not quite. That is the perimeter. Multiply side times side.",
+    "ms": 4980,
+    "cues": "matched 100%",
+    "take": "a37Wrong20.wav",
+    "sha": "69cb7538dabe",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a38Ask": {
+    "text": "Now find the area of the whole shape.",
+    "said": "Now find the area of the whole shape.",
+    "ms": 2490,
+    "cues": "matched 100%",
+    "take": "a38Ask.wav",
+    "sha": "c4c9bd173c86",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a38Right": {
+    "text": "Correct! 45 + 25 = 70 cm².",
+    "said": "Correct! 45 plus 25 equals 70 square centimetres.",
+    "ms": 5760,
+    "cues": "matched 100%",
+    "take": "a38Right.wav",
+    "sha": "2c4dc1f8481d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a38Title": {
+    "text": "Find the area of the composite shape.",
+    "said": "Find the area of the composite shape.",
+    "ms": 2510,
+    "cues": "matched 100%",
+    "take": "a38Title.wav",
+    "sha": "9b7aab997319",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a39Total": {
+    "text": "45 plus 25 is 70. The area of the composite shape is 70 square centimetres.",
+    "said": "45 plus 25 is 70. The area of the composite shape is 70 square centimetres.",
+    "ms": 8840,
+    "cues": "matched 100%",
+    "take": "a39Total.wav",
+    "sha": "bff841b02e47",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a40Again": {
+    "text": "Can we cut this shape another way? Join the glowing points.",
+    "said": "Can we cut this shape another way? Join the glowing points.",
+    "ms": 4260,
+    "cues": "matched 100%",
+    "take": "a40Again.wav",
+    "sha": "78a4ba434dee",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a40Title": {
+    "text": "Now join the points to cut it the other way.",
+    "said": "Now join the points to cut it the other way.",
+    "ms": 2830,
+    "cues": "matched 100%",
+    "take": "a40Title.wav",
+    "sha": "cbde697bc997",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a41Tap": {
+    "text": "Now we have two rectangles. Tap the top rectangle.",
+    "said": "Now we have two rectangles. Tap the top rectangle.",
+    "ms": 4250,
+    "cues": "matched 100%",
+    "take": "a41Tap.wav",
+    "sha": "a58f34178876",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a41Title": {
+    "text": "Tap the top rectangle.",
+    "said": "Tap the top rectangle.",
+    "ms": 1930,
+    "cues": "matched 100%",
+    "take": "a41Title.wav",
+    "sha": "3c1f9f8d4f45",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a41Wrong": {
+    "text": "Tap the top rectangle first.",
+    "said": "Tap the top rectangle first.",
+    "ms": 2360,
+    "cues": "matched 100%",
+    "take": "a41Wrong.wav",
+    "sha": "0aa84b0c694c",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a42Ask": {
+    "text": "What is the area of the top rectangle?",
+    "said": "What is the area of the top rectangle?",
+    "ms": 2770,
+    "cues": "matched 100%",
+    "take": "a42Ask.wav",
+    "sha": "f1ccc2343211",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a42Right": {
+    "text": "Correct! 5 × 4 = 20 cm².",
+    "said": "Correct! 5 times 4 equals 20 square centimetres.",
+    "ms": 4420,
+    "cues": "matched 100%",
+    "take": "a42Right.wav",
+    "sha": "4a6da07dfa8d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a42Title": {
+    "text": "Find the area of the top rectangle.",
+    "said": "Find the area of the top rectangle.",
+    "ms": 2690,
+    "cues": "matched 100%",
+    "take": "a42Title.wav",
+    "sha": "747325bea96f",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a42Wrong9": {
+    "text": "Not quite. You added 5 + 4. Multiply them.",
+    "said": "Not quite. You added 5 plus 4. Multiply them.",
+    "ms": 4080,
+    "cues": "matched 100%",
+    "take": "a42Wrong9.wav",
+    "sha": "1fddb5f0393f",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a43Tap": {
+    "text": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+    "said": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+    "ms": 6770,
+    "cues": "matched 100%",
+    "take": "a43Tap.wav",
+    "sha": "11b51f2306c3",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a43Title": {
+    "text": "Tap the bottom rectangle.",
+    "said": "Tap the bottom rectangle.",
+    "ms": 2030,
+    "cues": "matched 100%",
+    "take": "a43Title.wav",
+    "sha": "444622e71cac",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a43Wrong": {
+    "text": "You found that one. Tap the bottom rectangle.",
+    "said": "You found that one. Tap the bottom rectangle.",
+    "ms": 3340,
+    "cues": "matched 100%",
+    "take": "a43Wrong.wav",
+    "sha": "6c42ab5e0aa9",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a44Ask": {
+    "text": "What is the area of the bottom rectangle?",
+    "said": "What is the area of the bottom rectangle?",
+    "ms": 3010,
+    "cues": "matched 100%",
+    "take": "a44Ask.wav",
+    "sha": "0da2bc386079",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a44Right": {
+    "text": "Correct! 10 × 5 = 50 cm².",
+    "said": "Correct! 10 times 5 equals 50 square centimetres.",
+    "ms": 4610,
+    "cues": "matched 100%",
+    "take": "a44Right.wav",
+    "sha": "c11982c00414",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a44Title": {
+    "text": "Find the area of the bottom rectangle.",
+    "said": "Find the area of the bottom rectangle.",
+    "ms": 2850,
+    "cues": "matched 100%",
+    "take": "a44Title.wav",
+    "sha": "0936392a6c6d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a44Wrong15": {
+    "text": "Not quite. You added 10 + 5. Multiply them.",
+    "said": "Not quite. You added 10 plus 5. Multiply them.",
+    "ms": 4170,
+    "cues": "matched 100%",
+    "take": "a44Wrong15.wav",
+    "sha": "9a9f8de26006",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a45Right": {
+    "text": "Correct! 20 + 50 = 70 cm².",
+    "said": "Correct! 20 plus 50 equals 70 square centimetres.",
+    "ms": 4940,
+    "cues": "matched 100%",
+    "take": "a45Right.wav",
+    "sha": "7ec24f55a561",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "a46Same": {
+    "text": "Cut one way, we got 45 plus 25. Cut the other way, we got 20 plus 50. Both give 70 square centimetres. The area stays the same, whichever way we cut.",
+    "said": "Cut one way, we got 45 plus 25. Cut the other way, we got 20 plus 50. Both give 70 square centimetres. The area stays the same, whichever way we cut.",
+    "ms": 14860,
+    "cues": "matched 100%",
+    "take": "a46Same.wav",
+    "sha": "f2a1e41b0ffe",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "endWell": {
+    "text": "Well done! You can now find the area and perimeter of composite shapes.",
+    "said": "Well done! You can now find the area and perimeter of composite shapes.",
+    "ms": 5310,
+    "cues": "matched 100%",
+    "take": "endWell.wav",
+    "sha": "0defea573c0d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "h1Hey": {
+    "text": "Hey there! Today, let's talk about the area and perimeter of composite shapes.",
+    "said": "Hey there! Today, let's talk about the area and perimeter of composite shapes.",
+    "ms": 5780,
+    "cues": "matched 100%",
+    "take": "h1Hey.wav",
+    "sha": "4db18d3c683b",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m10Find": {
+    "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square is 3 cm from the left side and 2 cm from the top. Each side of the square is 6 cm. Find the missing lengths of the border.",
+    "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border.",
+    "ms": 20810,
+    "cues": "matched 100%",
+    "take": "m10Find.wav",
+    "sha": "f9af52333af0",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m11Ask": {
+    "text": "How wide is the border on the right?",
+    "said": "How wide is the border on the right?",
+    "ms": 2320,
+    "cues": "matched 100%",
+    "take": "m11Ask.wav",
+    "sha": "d20e2aaecf1e",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m11Right": {
+    "text": "Correct! 15 − 3 − 6 = 6 cm.",
+    "said": "Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+    "ms": 5010,
+    "cues": "matched 100%",
+    "take": "m11Right.wav",
+    "sha": "5af89bb236f1",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m11Wrong12": {
+    "text": "Not quite. Take away the square's 6 cm too: 15 − 3 − 6.",
+    "said": "Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6.",
+    "ms": 6770,
+    "cues": "matched 100%",
+    "take": "m11Wrong12.wav",
+    "sha": "0133378c35ea",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m11Wrong9": {
+    "text": "Not quite. Take away the left border too: 15 − 3 − 6.",
+    "said": "Not quite. Take away the left border too: 15 minus 3 minus 6.",
+    "ms": 5940,
+    "cues": "matched 100%",
+    "take": "m11Wrong9.wav",
+    "sha": "b1269166bd87",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m12Ask": {
+    "text": "Now, how wide is the border at the bottom?",
+    "said": "Now, how wide is the border at the bottom?",
+    "ms": 2720,
+    "cues": "matched 100%",
+    "take": "m12Ask.wav",
+    "sha": "35e62586cc69",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m12Right": {
+    "text": "Correct! 10 − 2 − 6 = 2 cm.",
+    "said": "Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+    "ms": 4560,
+    "cues": "matched 100%",
+    "take": "m12Right.wav",
+    "sha": "7b7451b57d1f",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m12Wrong4": {
+    "text": "Not quite. Take away the top border too: 10 − 2 − 6.",
+    "said": "Not quite. Take away the top border too: 10 minus 2 minus 6.",
+    "ms": 5570,
+    "cues": "matched 100%",
+    "take": "m12Wrong4.wav",
+    "sha": "3dffa0c0bfea",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m12Wrong8": {
+    "text": "Not quite. Take away the square's 6 cm too: 10 − 2 − 6.",
+    "said": "Not quite. Take away the square's 6 centimetres too: 10 minus 2 minus 6.",
+    "ms": 6430,
+    "cues": "matched 100%",
+    "take": "m12Wrong8.wav",
+    "sha": "033af8d01896",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m13Done": {
+    "text": "Well done! The border is 6 cm wide on the right and 2 cm at the bottom.",
+    "said": "Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom.",
+    "ms": 6600,
+    "cues": "matched 100%",
+    "take": "m13Done.wav",
+    "sha": "cb3fbc691f0a",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m6Find": {
+    "text": "This composite shape is made of a rectangle and a square. The shape is 9 cm tall and 10 cm long at the bottom. Each side of the square is 5 cm. Find the missing lengths.",
+    "said": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths.",
+    "ms": 16310,
+    "cues": "matched 100%",
+    "take": "m6Find.wav",
+    "sha": "b6955081707c",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m7Ask": {
+    "text": "What is the width of the rectangle?",
+    "said": "What is the width of the rectangle?",
+    "ms": 2340,
+    "cues": "matched 100%",
+    "take": "m7Ask.wav",
+    "sha": "75b93cc89a6e",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m7Right": {
+    "text": "Correct! 10 − 5 = 5 cm.",
+    "said": "Correct! 10 minus 5 equals 5 centimetres.",
+    "ms": 3890,
+    "cues": "matched 100%",
+    "take": "m7Right.wav",
+    "sha": "17926c3bd6ff",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m7Wrong10": {
+    "text": "Not quite. 10 cm is the whole bottom. Take away the square's 5 cm.",
+    "said": "Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres.",
+    "ms": 6950,
+    "cues": "matched 100%",
+    "take": "m7Wrong10.wav",
+    "sha": "d3ea82b7c692",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m7Wrong15": {
+    "text": "Not quite. Subtract, don't add: 10 − 5.",
+    "said": "Not quite. Subtract, don't add: 10 minus 5.",
+    "ms": 3790,
+    "cues": "matched 100%",
+    "take": "m7Wrong15.wav",
+    "sha": "27e172e6ed7b",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m8Ask": {
+    "text": "Now, how tall is the part of the rectangle above the square?",
+    "said": "Now, how tall is the part of the rectangle above the square?",
+    "ms": 4350,
+    "cues": "matched 100%",
+    "take": "m8Ask.wav",
+    "sha": "2d387df115b8",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m8Right": {
+    "text": "Correct! 9 − 5 = 4 cm.",
+    "said": "Correct! 9 minus 5 equals 4 centimetres.",
+    "ms": 3780,
+    "cues": "matched 100%",
+    "take": "m8Right.wav",
+    "sha": "2f07f7e76cb5",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m8Wrong14": {
+    "text": "Not quite. Subtract, don't add: 9 − 5.",
+    "said": "Not quite. Subtract, don't add: 9 minus 5.",
+    "ms": 3840,
+    "cues": "matched 100%",
+    "take": "m8Wrong14.wav",
+    "sha": "bcf49b5dcdda",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m8Wrong9": {
+    "text": "Not quite. 9 cm is the whole height. Take away the square's 5 cm.",
+    "said": "Not quite. 9 centimetres is the whole height. Take away the square's 5 centimetres.",
+    "ms": 6810,
+    "cues": "matched 100%",
+    "take": "m8Wrong9.wav",
+    "sha": "b25f4ed6111d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "m9Done": {
+    "text": "Well done! The rectangle is 5 cm wide, and the part above the square is 4 cm tall.",
+    "said": "Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall.",
+    "ms": 8060,
+    "cues": "matched 100%",
+    "take": "m9Done.wav",
+    "sha": "8c0cb3c3a14a",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p14Look": {
+    "text": "Look at the boundary of this composite shape.",
+    "said": "Look at the boundary of this composite shape.",
+    "ms": 2900,
+    "cues": "matched 100%",
+    "take": "p14Look.wav",
+    "sha": "0a5a2cc60d44",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p15Perimeter": {
+    "text": "The total length all around a composite shape is called its perimeter.",
+    "said": "The total length all around a composite shape is called its perimeter.",
+    "ms": 5310,
+    "cues": "matched 100%",
+    "take": "p15Perimeter.wav",
+    "sha": "d4454b0ca3fb",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p17Focus": {
+    "text": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+    "said": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+    "ms": 11810,
+    "cues": "matched 100%",
+    "take": "p17Focus.wav",
+    "sha": "2f27c6806062",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p18Inside": {
+    "text": "That is not on the boundary. Tap an outside edge.",
+    "said": "That is not on the boundary. Tap an outside edge.",
+    "ms": 3840,
+    "cues": "matched 100%",
+    "take": "p18Inside.wav",
+    "sha": "ad67b2773261",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p18Tap": {
+    "text": "Let's find the perimeter. Tap each side of the boundary, one by one.",
+    "said": "Let's find the perimeter. Tap each side of the boundary, one by one.",
+    "ms": 5050,
+    "cues": "matched 100%",
+    "take": "p18Tap.wav",
+    "sha": "5c6d881575a3",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p18Title": {
+    "text": "Tap each side of the boundary.",
+    "said": "Tap each side of the boundary.",
+    "ms": 2110,
+    "cues": "matched 100%",
+    "take": "p18Title.wav",
+    "sha": "89785d368cbc",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p19Five": {
+    "text": "5 cm.",
+    "said": "5 centimetres.",
+    "ms": 1560,
+    "cues": "matched 100%",
+    "take": "p19Five.wav",
+    "sha": "045dc6e9f386",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p20Four": {
+    "text": "4 cm.",
+    "said": "4 centimetres.",
+    "ms": 1520,
+    "cues": "matched 100%",
+    "take": "p20Four.wav",
+    "sha": "5810bd3403ef",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p23Ten": {
+    "text": "10 cm.",
+    "said": "10 centimetres.",
+    "ms": 1550,
+    "cues": "matched 100%",
+    "take": "p23Ten.wav",
+    "sha": "0fc9f7720b76",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p24All": {
+    "text": "9 cm. That's every side. Add them up: 5 + 4 + 5 + 5 + 10 + 9 = 38 cm.",
+    "said": "9 centimetres. That's every side. Add them up: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
+    "ms": 12130,
+    "cues": "matched 100%",
+    "take": "p24All.wav",
+    "sha": "4e4b024db970",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "p25So": {
+    "text": "So, the perimeter of this composite shape is 38 cm.",
+    "said": "So, the perimeter of this composite shape is 38 centimetres.",
+    "ms": 5400,
+    "cues": "matched 100%",
+    "take": "p25So.wav",
+    "sha": "d503b8780878",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "pFirst": {
+    "text": "Start with the side at the very top, then keep going round.",
+    "said": "Start with the side at the very top, then keep going round.",
+    "ms": 4220,
+    "cues": "matched 100%",
+    "take": "pFirst.wav",
+    "sha": "51517a89262c",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "pOrder": {
+    "text": "Keep going round. Tap the side just after the last one you tapped.",
+    "said": "Keep going round. Tap the side just after the last one you tapped.",
+    "ms": 4950,
+    "cues": "matched 100%",
+    "take": "pOrder.wav",
+    "sha": "60783adcb9c3",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q26Inside": {
+    "text": "Tap an outside edge.",
+    "said": "Tap an outside edge.",
+    "ms": 1800,
+    "cues": "matched 100%",
+    "take": "q26Inside.wav",
+    "sha": "dc628c188f19",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q26Plus": {
+    "text": "Here is a plus-shaped figure. Each arm is 4 cm wide and 5 cm long. Tap each side of the boundary to find the perimeter.",
+    "said": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter.",
+    "ms": 12000,
+    "cues": "matched 100%",
+    "take": "q26Plus.wav",
+    "sha": "8433aa86e91b",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q26Title": {
+    "text": "Find the perimeter. Tap each side of the boundary.",
+    "said": "Find the perimeter. Tap each side of the boundary.",
+    "ms": 3620,
+    "cues": "matched 100%",
+    "take": "q26Title.wav",
+    "sha": "3985a6eafa26",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q27Three": {
+    "text": "4 cm, 5 cm, 5 cm.",
+    "said": "4 centimetres, 5 centimetres, 5 centimetres.",
+    "ms": 4110,
+    "cues": "matched 100%",
+    "take": "q27Three.wav",
+    "sha": "c4dc60fb44cd",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q30All": {
+    "text": "4 cm, 5 cm, 5 cm. That's all 12 sides: 4 + 5 + 5 + 4 + 5 + 5 + 4 + 5 + 5 + 4 + 5 + 5 = 56 cm.",
+    "said": "4 centimetres, 5 centimetres, 5 centimetres. That's all 12 sides: 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 equals 56 centimetres.",
+    "ms": 19700,
+    "cues": "matched 100%",
+    "take": "q30All.wav",
+    "sha": "d10d227fa5b2",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "q31So": {
+    "text": "The perimeter of this plus shape is 56 cm.",
+    "said": "The perimeter of this plus shape is 56 centimetres.",
+    "ms": 4510,
+    "cues": "matched 100%",
+    "take": "q31So.wav",
+    "sha": "4fc9ef2e2e3f",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "s47Both": {
+    "text": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
+    "said": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
+    "ms": 18470,
+    "cues": "matched 100%",
+    "take": "s47Both.wav",
+    "sha": "4c80f69fb37e",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "s47Title": {
+    "text": "Cut either way, the area is the same.",
+    "said": "Cut either way, the area is the same.",
+    "ms": 2510,
+    "cues": "matched 100%",
+    "take": "s47Title.wav",
+    "sha": "190d845d34bd",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w2Drag": {
+    "text": "Drag the square and join it to the rectangle.",
+    "said": "Drag the square and join it to the rectangle.",
+    "ms": 3220,
+    "cues": "matched 100%",
+    "take": "w2Drag.wav",
+    "sha": "ebece9828c45",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w2Join": {
+    "text": "Here is a rectangle and a square. Drag the square and join it to the rectangle.",
+    "said": "Here is a rectangle and a square. Drag the square and join it to the rectangle.",
+    "ms": 6440,
+    "cues": "matched 100%",
+    "take": "w2Join.wav",
+    "sha": "5f836a0cc8e2",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w2Right": {
+    "text": "Well done!",
+    "said": "Well done!",
+    "ms": 1150,
+    "cues": "matched 100%",
+    "take": "w2Right.wav",
+    "sha": "0cd76ba8c68c",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w2Wrong": {
+    "text": "Try again. Fit the square next to the rectangle, along the bottom.",
+    "said": "Try again. Fit the square next to the rectangle, along the bottom.",
+    "ms": 4720,
+    "cues": "matched 100%",
+    "take": "w2Wrong.wav",
+    "sha": "66ca0d0996ec",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w3Composite": {
+    "text": "The square and the rectangle are now joined. This is a composite shape. A composite shape is made by joining two or more simple shapes.",
+    "said": "The square and the rectangle are now joined. This is a composite shape. A composite shape is made by joining two or more simple shapes.",
+    "ms": 11260,
+    "cues": "matched 100%",
+    "take": "w3Composite.wav",
+    "sha": "908020ee55f5",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w4Remove": {
+    "text": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+    "said": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+    "ms": 6210,
+    "cues": "matched 100%",
+    "take": "w4Remove.wav",
+    "sha": "4bffa7bcf2f1",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "w5Also": {
+    "text": "This is also a composite shape. A smaller rectangle has been removed from a bigger rectangle. A composite shape can also be made by removing one shape from another.",
+    "said": "This is also a composite shape. A smaller rectangle has been removed from a bigger rectangle. A composite shape can also be made by removing one shape from another.",
+    "ms": 13900,
+    "cues": "matched 100%",
+    "take": "w5Also.wav",
+    "sha": "037f4892cb56",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "wPerimAdd": {
+    "text": "Not quite. That is the perimeter. Add the two areas.",
+    "said": "Not quite. That is the perimeter. Add the two areas.",
+    "ms": 4000,
+    "cues": "matched 100%",
+    "take": "wPerimAdd.wav",
+    "sha": "7ab20ec59527",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "wPerimLB": {
+    "text": "Not quite. That is the perimeter. Multiply length × breadth.",
+    "said": "Not quite. That is the perimeter. Multiply length times breadth.",
+    "ms": 5130,
+    "cues": "matched 100%",
+    "take": "wPerimLB.wav",
+    "sha": "74eb67adf47d",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  },
+  "wSubtracted": {
+    "text": "Not quite. You subtracted. Add the two areas.",
+    "said": "Not quite. You subtracted. Add the two areas.",
+    "ms": 3640,
+    "cues": "matched 100%",
+    "take": "wSubtracted.wav",
+    "sha": "6b1369f052db",
+    "voice_id": "kokoro:am_fenrir",
+    "model_id": "kokoro-82m-v1.0@f3ff357"
+  }
+}

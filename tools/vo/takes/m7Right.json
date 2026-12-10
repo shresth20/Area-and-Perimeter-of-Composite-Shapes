@@ -1,0 +1,12 @@
+{
+  "key": "m7Right",
+  "text": "Correct! 10 − 5 = 5 cm.",
+  "said": "Correct! 10 minus 5 equals 5 centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 10 minus 5 equals 5 centimetres.",
+  "spoken": "Correct! 10 minus 5 equals 5 centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! tˈɛn mˈInəs fˈIv ˈikwᵊlz fˈIv sˈɛntəmˌiTəɹz."
+}

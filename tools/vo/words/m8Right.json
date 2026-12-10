@@ -1,0 +1,37 @@
+[
+  {
+    "text": "Correct",
+    "start": 0.25,
+    "end": 0.7
+  },
+  {
+    "text": "9",
+    "start": 0.787,
+    "end": 1.1
+  },
+  {
+    "text": "minus",
+    "start": 1.1,
+    "end": 1.562
+  },
+  {
+    "text": "5",
+    "start": 1.562,
+    "end": 2.025
+  },
+  {
+    "text": "equals",
+    "start": 2.025,
+    "end": 2.55
+  },
+  {
+    "text": "4",
+    "start": 2.55,
+    "end": 2.913
+  },
+  {
+    "text": "centimetres",
+    "start": 2.913,
+    "end": 4.075
+  }
+]

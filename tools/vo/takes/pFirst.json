@@ -1,0 +1,12 @@
+{
+  "key": "pFirst",
+  "text": "Start with the side at the very top, then keep going round.",
+  "said": "Start with the side at the very top, then keep going round.",
+  "mood": "wrong",
+  "prompt": "[gently] Start with the side at the very top, then keep going round.",
+  "spoken": "Start with the side at the very top, then keep going round.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "stˈɑɹt wɪð ðə sˈId æt ðə vˈɛɹi tˈɑp, ðˈɛn kˈip ɡˈOɪŋ ɹˈWnd."
+}

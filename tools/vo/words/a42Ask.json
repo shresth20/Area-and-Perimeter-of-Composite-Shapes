@@ -1,0 +1,42 @@
+[
+  {
+    "text": "What",
+    "start": 0.25,
+    "end": 0.4
+  },
+  {
+    "text": "is",
+    "start": 0.4,
+    "end": 0.562
+  },
+  {
+    "text": "the",
+    "start": 0.562,
+    "end": 0.738
+  },
+  {
+    "text": "area",
+    "start": 0.738,
+    "end": 1.2
+  },
+  {
+    "text": "of",
+    "start": 1.2,
+    "end": 1.288
+  },
+  {
+    "text": "the",
+    "start": 1.288,
+    "end": 1.387
+  },
+  {
+    "text": "top",
+    "start": 1.387,
+    "end": 1.788
+  },
+  {
+    "text": "rectangle",
+    "start": 1.788,
+    "end": 3.025
+  }
+]

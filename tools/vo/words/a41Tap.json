@@ -1,0 +1,47 @@
+[
+  {
+    "text": "Now",
+    "start": 0.275,
+    "end": 0.55
+  },
+  {
+    "text": "we",
+    "start": 0.55,
+    "end": 0.713
+  },
+  {
+    "text": "have",
+    "start": 0.713,
+    "end": 1.025
+  },
+  {
+    "text": "two",
+    "start": 1.025,
+    "end": 1.337
+  },
+  {
+    "text": "rectangles",
+    "start": 1.337,
+    "end": 2.3
+  },
+  {
+    "text": "Tap",
+    "start": 2.413,
+    "end": 2.8
+  },
+  {
+    "text": "the",
+    "start": 2.8,
+    "end": 2.913
+  },
+  {
+    "text": "top",
+    "start": 2.913,
+    "end": 3.3
+  },
+  {
+    "text": "rectangle",
+    "start": 3.3,
+    "end": 4.55
+  }
+]

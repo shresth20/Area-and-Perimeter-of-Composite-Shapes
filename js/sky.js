@@ -22,6 +22,7 @@
  *   fill      [[x0, x1, y0, y1, count, bias?], ...] regions to scatter
  *             stars over; a bias above 1 crowds them toward the region's top
  *   minGap    least distance between two scattered stars (default 34)
+ *   still     true: one still frame, no twinkle (the board's sky)
  *
  * Time-based (requestAnimationFrame, delta time); canvas only, so nothing
  * here costs layout. prefers-reduced-motion: one still frame, no loop.
@@ -183,7 +184,7 @@
 
     var ctx = canvas.getContext('2d');
     var stars = layout(cfg);
-    var still = reduced();
+    var still = !!cfg.still || reduced();
     var W = 1, H = 1, dpr = 1, raf = 0, last = 0, acc = 0, clock = still ? 1.3 : 0, ro = null;
 
     function paint() {

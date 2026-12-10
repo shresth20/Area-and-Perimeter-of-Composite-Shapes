@@ -1,0 +1,12 @@
+{
+  "key": "a37Right",
+  "text": "Correct! 5 × 5 = 25 cm².",
+  "said": "Correct! 5 times 5 equals 25 square centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 5 times 5 equals 25 square centimetres.",
+  "spoken": "Correct! 5 times 5 equals 25 square centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! fˈIv tˈImz fˈIv ˈikwᵊlz twˈɛnti fˈIv skwˈɛɹ sˈɛntəmˌiTəɹz."
+}

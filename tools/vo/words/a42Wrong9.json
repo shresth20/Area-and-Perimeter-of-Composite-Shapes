@@ -1,0 +1,47 @@
+[
+  {
+    "text": "Not",
+    "start": 0.275,
+    "end": 0.588
+  },
+  {
+    "text": "quite",
+    "start": 0.588,
+    "end": 0.975
+  },
+  {
+    "text": "You",
+    "start": 1.025,
+    "end": 1.188
+  },
+  {
+    "text": "added",
+    "start": 1.188,
+    "end": 1.587
+  },
+  {
+    "text": "5",
+    "start": 1.587,
+    "end": 1.988
+  },
+  {
+    "text": "plus",
+    "start": 1.988,
+    "end": 2.362
+  },
+  {
+    "text": "4",
+    "start": 2.362,
+    "end": 2.8
+  },
+  {
+    "text": "Multiply",
+    "start": 2.913,
+    "end": 3.65
+  },
+  {
+    "text": "them",
+    "start": 3.65,
+    "end": 4.375
+  }
+]

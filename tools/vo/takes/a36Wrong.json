@@ -1,0 +1,12 @@
+{
+  "key": "a36Wrong",
+  "text": "You found that one. Tap the square.",
+  "said": "You found that one. Tap the square.",
+  "mood": "wrong",
+  "prompt": "[gently] You found that one. Tap the square.",
+  "spoken": "You found that one. Tap the square.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "jˌu fˈWnd ðˈæt wˈʌn. tˈæp ðə skwˈɛɹ."
+}

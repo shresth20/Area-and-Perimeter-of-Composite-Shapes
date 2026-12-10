@@ -1,0 +1,12 @@
+{
+  "key": "a42Wrong9",
+  "text": "Not quite. You added 5 + 4. Multiply them.",
+  "said": "Not quite. You added 5 plus 4. Multiply them.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. You added 5 plus 4. Multiply them.",
+  "spoken": "Not quite. You added 5 plus 4. Multiply them.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. jˌu ˈædᵻd fˈIv plˈʌs fˈɔɹ. mˈʌltəplˌI ðˌɛm."
+}

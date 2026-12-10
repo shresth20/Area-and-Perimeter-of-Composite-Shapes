@@ -1,0 +1,67 @@
+[
+  {
+    "text": "Not",
+    "start": 0.3,
+    "end": 0.613
+  },
+  {
+    "text": "quite",
+    "start": 0.613,
+    "end": 1.05
+  },
+  {
+    "text": "Take",
+    "start": 1.137,
+    "end": 1.45
+  },
+  {
+    "text": "away",
+    "start": 1.45,
+    "end": 1.775
+  },
+  {
+    "text": "the",
+    "start": 1.775,
+    "end": 1.913
+  },
+  {
+    "text": "left",
+    "start": 1.913,
+    "end": 2.312
+  },
+  {
+    "text": "border",
+    "start": 2.312,
+    "end": 2.775
+  },
+  {
+    "text": "too",
+    "start": 2.775,
+    "end": 3.225
+  },
+  {
+    "text": "15",
+    "start": 3.375,
+    "end": 3.975
+  },
+  {
+    "text": "minus",
+    "start": 3.975,
+    "end": 4.463
+  },
+  {
+    "text": "3",
+    "start": 4.463,
+    "end": 4.812
+  },
+  {
+    "text": "minus",
+    "start": 4.812,
+    "end": 5.3
+  },
+  {
+    "text": "6",
+    "start": 5.3,
+    "end": 6.2
+  }
+]

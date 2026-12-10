@@ -1,0 +1,72 @@
+[
+  {
+    "text": "Not",
+    "start": 0.3,
+    "end": 0.613
+  },
+  {
+    "text": "quite",
+    "start": 0.613,
+    "end": 1.05
+  },
+  {
+    "text": "Take",
+    "start": 1.137,
+    "end": 1.45
+  },
+  {
+    "text": "away",
+    "start": 1.45,
+    "end": 1.775
+  },
+  {
+    "text": "the",
+    "start": 1.775,
+    "end": 1.887
+  },
+  {
+    "text": "square's",
+    "start": 1.887,
+    "end": 2.5
+  },
+  {
+    "text": "6",
+    "start": 2.5,
+    "end": 2.862
+  },
+  {
+    "text": "centimetres",
+    "start": 2.862,
+    "end": 3.575
+  },
+  {
+    "text": "too",
+    "start": 3.575,
+    "end": 4.05
+  },
+  {
+    "text": "10",
+    "start": 4.188,
+    "end": 4.562
+  },
+  {
+    "text": "minus",
+    "start": 4.562,
+    "end": 5.062
+  },
+  {
+    "text": "2",
+    "start": 5.062,
+    "end": 5.312
+  },
+  {
+    "text": "minus",
+    "start": 5.312,
+    "end": 5.8
+  },
+  {
+    "text": "6",
+    "start": 5.8,
+    "end": 6.725
+  }
+]

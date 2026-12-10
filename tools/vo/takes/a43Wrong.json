@@ -1,0 +1,12 @@
+{
+  "key": "a43Wrong",
+  "text": "You found that one. Tap the bottom rectangle.",
+  "said": "You found that one. Tap the bottom rectangle.",
+  "mood": "wrong",
+  "prompt": "[gently] You found that one. Tap the bottom rectangle.",
+  "spoken": "You found that one. Tap the bottom rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "jˌu fˈWnd ðˈæt wˈʌn. tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
+}

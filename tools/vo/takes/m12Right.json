@@ -1,0 +1,12 @@
+{
+  "key": "m12Right",
+  "text": "Correct! 10 − 2 − 6 = 2 cm.",
+  "said": "Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+  "spoken": "Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! tˈɛn mˈInəs tˈu mˈInəs sˈɪks ˈikwᵊlz tˈu sˈɛntəmˌiTəɹz."
+}

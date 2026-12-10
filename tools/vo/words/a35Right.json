@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Correct",
+    "start": 0.25,
+    "end": 0.8
+  },
+  {
+    "text": "5",
+    "start": 0.887,
+    "end": 1.288
+  },
+  {
+    "text": "times",
+    "start": 1.288,
+    "end": 1.788
+  },
+  {
+    "text": "9",
+    "start": 1.788,
+    "end": 2.225
+  },
+  {
+    "text": "equals",
+    "start": 2.225,
+    "end": 2.75
+  },
+  {
+    "text": "45",
+    "start": 2.75,
+    "end": 3.65
+  },
+  {
+    "text": "square",
+    "start": 3.65,
+    "end": 4.112
+  },
+  {
+    "text": "centimetres",
+    "start": 4.112,
+    "end": 5.325
+  }
+]

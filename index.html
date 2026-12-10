@@ -6,33 +6,64 @@
   <title data-i18n="pageTitle">pageTitle</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/backdrop.css" />
   <link rel="stylesheet" href="css/lesson.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/welcome.css" />
+  <link rel="stylesheet" href="css/swifty.css" />
 </head>
 <body>
-  <!-- the winter scene fills the window; the board (assets/images/board.png)
-       sits centred on it at its own 1672 x 941 shape, and the whole lesson
-       lives inside the board -->
+  <!-- the winter scene fills the window; the board sits centred on it at a
+       1672 x 941 shape (its panel is drawn in css/style.css), and the whole
+       lesson lives inside the board -->
   <main class="scene" id="scene">
-    <!-- the stars in the sky behind the board (js/sky.js) -->
-    <div class="scene__sky" id="sceneSky" aria-hidden="true"></div>
+    <!-- the scene, back to front (css/backdrop.css): the sky's stars
+         (js/sky.js), the clouds that drift, the wind and the chimney's
+         smoke (js/backdrop.js), and the land. The same scene stands behind
+         the welcome page and the lesson; it never builds in. -->
+    <div class="backdrop" id="backdrop" aria-hidden="true">
+      <div class="scene__sky" id="sceneSky"></div>
+      <img class="backdrop__cloud backdrop__cloud--a" src="assets/images/backdrop/cloud-1.webp" alt="" draggable="false" />
+      <img class="backdrop__cloud backdrop__cloud--b" src="assets/images/backdrop/cloud-1.webp" alt="" draggable="false" />
+      <img class="backdrop__cloud backdrop__cloud--c" src="assets/images/backdrop/cloud-2.webp" alt="" draggable="false" />
+      <img class="backdrop__cloud backdrop__cloud--d" src="assets/images/backdrop/cloud-2.webp" alt="" draggable="false" />
+      <canvas class="backdrop__wind" id="backdropWind"></canvas>
+      <img class="backdrop__mountains" src="assets/images/backdrop/mountains.webp" alt="" draggable="false" />
+      <img class="backdrop__edge--left" src="assets/images/backdrop/pines-edge.webp" alt="" draggable="false" />
+      <img class="backdrop__edge--right" src="assets/images/backdrop/pines-edge.webp" alt="" draggable="false" />
+      <img class="backdrop__pines" src="assets/images/backdrop/pines.webp" alt="" draggable="false" />
+      <img class="backdrop__snow" src="assets/images/backdrop/snow.webp" alt="" draggable="false" />
+      <img class="backdrop__tree" src="assets/images/backdrop/tree.webp" alt="" draggable="false" />
+      <canvas class="backdrop__smoke" id="backdropSmoke"></canvas>
+      <img class="backdrop__house" src="assets/images/backdrop/house.webp" alt="" draggable="false" />
+    </div>
     <div class="board" id="board">
+      <!-- the panel itself: a plain cream card in a gold rim (css/style.css) -->
+      <div class="board__panel" aria-hidden="true"></div>
       <div class="lesson" id="lesson">
 
         <!-- the section's name, standing on the board's top edge -->
         <div class="tag" id="tag" aria-live="polite"><span id="tagText"></span></div>
 
-        <!-- what the voice says, a word at a time, between two gold rules -->
-        <div class="prompt" id="prompt">
-          <span class="prompt__rule" aria-hidden="true"></span>
-          <p class="prompt__text" id="promptText">
-            <span class="type-wrap" id="promptType">
-              <span class="type-ghost" aria-hidden="true"></span>
-              <span class="type" aria-live="polite"><span class="txt"></span></span>
-            </span>
-          </p>
-          <span class="prompt__rule" aria-hidden="true"></span>
+        <!-- Swifty and his tablet, one row centred along the board's top
+             (css/swifty.css; js/swifty.js glides it as the line's width changes) -->
+        <div class="speaker" id="speaker">
+          <!-- Swifty's place (js/swifty.js): he stands here for the whole
+               lesson, and says every line in the tablet beside him -->
+          <div class="perch" id="perch" aria-hidden="true"></div>
+
+          <!-- what the voice says, a word at a time: Swifty's speech tablet
+               (css/swifty.css), its tail pointing at him -->
+          <div class="prompt" id="prompt">
+            <span class="prompt__rule" aria-hidden="true"></span>
+            <p class="prompt__text" id="promptText">
+              <span class="type-wrap" id="promptType">
+                <span class="type-ghost" aria-hidden="true"></span>
+                <span class="type" aria-live="polite"><span class="txt"></span></span>
+              </span>
+            </p>
+            <span class="prompt__rule" aria-hidden="true"></span>
+          </div>
         </div>
 
         <!-- the stage: the figure (one SVG, 1000 x 440 units) and the layer
@@ -66,17 +97,6 @@
         <!-- confetti falls in here, inside the board's cream panel -->
         <div class="board-clip" id="boardClip" aria-hidden="true"></div>
 
-        <!-- Skip: shown while a page is explaining, never while it waits -->
-        <button class="skip-btn" id="skipBtn" type="button" hidden>
-          <span data-i18n="btnSkip">btnSkip</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L13 12 L5 19 Z M12 5 L20 12 L12 19 Z" fill="currentColor" /></svg>
-        </button>
-
-        <!-- Continue -->
-        <button class="next-btn" id="nextBtn" type="button" hidden data-i18n-attr="aria-label:a11yNext">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5 L16 12 L8 19.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
-
         <!-- the end -->
         <div class="end-actions" id="endActions" hidden>
           <button class="end-btn" id="replayBtn" type="button">
@@ -89,17 +109,47 @@
         <i class="gate" id="gate" hidden></i>
       </div>
     </div>
+
+    <!-- the opening (js/swifty.js), over the board's place: Swifty's sled
+         film, see-through, running on the scene's own snow; Swifty's hello;
+         then he is gone and the board comes in -->
+    <div class="intro" id="intro" hidden>
+      <!-- the window's box: the film runs the window's width along its snow
+           (the canvas); the film's frame, the sled at rest, stands on it
+           with the landed Swifty in the middle, his sprite's cell over him -->
+      <div class="intro__ground" aria-hidden="true">
+        <canvas class="intro__film" id="introFilm"></canvas>
+        <div class="intro__shot" id="introShot">
+          <div class="intro__slot" id="introSlot"></div>
+        </div>
+      </div>
+      <div class="say intro__bubble" id="introBubble" hidden>
+        <p class="say__text">
+          <span class="type-wrap" id="introType">
+            <span class="type-ghost" aria-hidden="true"></span>
+            <span class="type" aria-live="polite"><span class="txt"></span></span>
+          </span>
+        </p>
+      </div>
+    </div>
   </main>
 
-  <!-- the welcome page: the picture, snow and stars over it, and Play -->
+  <!-- the welcome page: the title sign and Play, over the game's own winter
+       scene (#backdrop above), which is already there and does not build
+       in. Only the sign and Play come in (js/welcome.js). -->
   <section class="welcome" id="welcome" hidden>
-    <div class="welcome__stage" id="welcomeStage">
-      <img class="welcome__bg" src="assets/images/welcome.png" alt="" data-i18n-attr="alt:titleHead" draggable="false" />
-      <canvas class="welcome__fx" id="welcomeFx" aria-hidden="true"></canvas>
-      <button class="welcome__play" id="welcomePlay" type="button" data-i18n-attr="aria-label:a11yPlay">
+    <!-- the title and Play, fitted inside the window so neither is ever cut -->
+    <div class="welcome__front" id="welcomeFront">
+      <h1 class="welcome__title">
+        <img class="welcome__sign" id="welcomeSign" src="assets/images/welcome/sign.webp" alt="" data-i18n-attr="alt:titleHead" draggable="false" />
+      </h1>
+      <div class="welcome__playwrap" id="welcomePlayWrap">
+        <span class="welcome__shadow" aria-hidden="true"></span>
         <span class="welcome__glow" aria-hidden="true"></span>
-        <span class="welcome__pop"><img src="assets/images/play.png" alt="" draggable="false" /></span>
-      </button>
+        <button class="welcome__play" id="welcomePlay" type="button" data-i18n-attr="aria-label:a11yPlay">
+          <span class="welcome__pop"><img src="assets/images/welcome/play.webp" alt="" draggable="false" /></span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -111,6 +161,7 @@
   <script src="js/audio.js"></script>
   <script src="js/motion.js"></script>
   <script src="js/flow.js"></script>
+  <script src="js/sound.js"></script>
   <script src="js/mathtext.js"></script>
   <script src="js/typer.js"></script>
   <script src="js/geo.js"></script>
@@ -118,6 +169,11 @@
   <script src="js/widgets.js"></script>
   <script src="js/pages.js"></script>
   <script src="js/comp.js"></script>
+  <!-- Swifty: his sprite player, his sled film's frames, and the opening
+       scene with his corner (before the sections: the opening plays first) -->
+  <script src="js/mascot.js"></script>
+  <script src="js/intro-film.js"></script>
+  <script src="js/swifty.js"></script>
   <script src="js/s1-warmup.js"></script>
   <script src="js/s2-lengths.js"></script>
   <script src="js/s3-perimeter.js"></script>
@@ -126,6 +182,7 @@
   <script src="js/s6-cut2.js"></script>
   <script src="js/s7-summary.js"></script>
   <script src="js/sky.js"></script>
+  <script src="js/backdrop.js"></script>
   <script src="js/welcome.js"></script>
   <script src="js/script.js"></script>
   <!-- TEMPORARY dev bar (window's bottom-right: page list, Back, Skip, Replay).

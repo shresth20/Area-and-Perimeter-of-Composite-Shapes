@@ -1,0 +1,37 @@
+[
+  {
+    "text": "What",
+    "start": 0.25,
+    "end": 0.425
+  },
+  {
+    "text": "is",
+    "start": 0.425,
+    "end": 0.588
+  },
+  {
+    "text": "the",
+    "start": 0.588,
+    "end": 0.762
+  },
+  {
+    "text": "area",
+    "start": 0.762,
+    "end": 1.225
+  },
+  {
+    "text": "of",
+    "start": 1.225,
+    "end": 1.312
+  },
+  {
+    "text": "this",
+    "start": 1.312,
+    "end": 1.562
+  },
+  {
+    "text": "rectangle",
+    "start": 1.562,
+    "end": 2.85
+  }
+]

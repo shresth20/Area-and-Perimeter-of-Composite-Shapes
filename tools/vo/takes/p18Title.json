@@ -1,0 +1,12 @@
+{
+  "key": "p18Title",
+  "text": "Tap each side of the boundary.",
+  "said": "Tap each side of the boundary.",
+  "mood": "tell",
+  "prompt": "Tap each side of the boundary.",
+  "spoken": "Tap each side of the boundary.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tˈæp ˈiʧ sˈId ʌv ðə bˈWndəɹi."
+}

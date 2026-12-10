@@ -110,11 +110,11 @@
        caller knows. Those pass `auto`: the wait is taken as answered and the
        caller fills in what the person would have done, so the chain runs on
        with the board in the state the beats after it describe.
-         The other is a thing only a person can do: the hand-over at the end
-       of a scene, and an activity with something to place. There the skip
-       ENDS -- fast off, full speed again -- and the beat is put in front of
-       the learner properly. That is what makes Skip stop ON the Next button
-       instead of running through it. */
+         The other is a thing only a person can do: an activity with
+       something to place. There the skip ENDS -- fast off, full speed
+       again -- and the beat is put in front of the learner properly, so a
+       skip never does the learner's part for them. (The end of a page is
+       not a wait on a person: the page turns itself, pages.js handOver.) */
     if (fast) {
       if (o.auto) return Promise.resolve(null);
       resume();

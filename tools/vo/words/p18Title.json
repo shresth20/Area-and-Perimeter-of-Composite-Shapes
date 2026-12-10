@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Tap",
+    "start": 0.25,
+    "end": 0.588
+  },
+  {
+    "text": "each",
+    "start": 0.588,
+    "end": 0.863
+  },
+  {
+    "text": "side",
+    "start": 0.863,
+    "end": 1.163
+  },
+  {
+    "text": "of",
+    "start": 1.163,
+    "end": 1.238
+  },
+  {
+    "text": "the",
+    "start": 1.238,
+    "end": 1.325
+  },
+  {
+    "text": "boundary",
+    "start": 1.325,
+    "end": 2.375
+  }
+]

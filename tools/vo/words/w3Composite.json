@@ -1,0 +1,127 @@
+[
+  {
+    "text": "The",
+    "start": 0.275,
+    "end": 0.4
+  },
+  {
+    "text": "square",
+    "start": 0.4,
+    "end": 1.062
+  },
+  {
+    "text": "and",
+    "start": 1.062,
+    "end": 1.188
+  },
+  {
+    "text": "the",
+    "start": 1.188,
+    "end": 1.312
+  },
+  {
+    "text": "rectangle",
+    "start": 1.312,
+    "end": 2.275
+  },
+  {
+    "text": "are",
+    "start": 2.275,
+    "end": 2.487
+  },
+  {
+    "text": "now",
+    "start": 2.487,
+    "end": 2.8
+  },
+  {
+    "text": "joined",
+    "start": 2.8,
+    "end": 3.575
+  },
+  {
+    "text": "This",
+    "start": 3.712,
+    "end": 4.05
+  },
+  {
+    "text": "is",
+    "start": 4.05,
+    "end": 4.275
+  },
+  {
+    "text": "a",
+    "start": 4.275,
+    "end": 4.388
+  },
+  {
+    "text": "composite",
+    "start": 4.388,
+    "end": 5.3
+  },
+  {
+    "text": "shape",
+    "start": 5.3,
+    "end": 5.975
+  },
+  {
+    "text": "A",
+    "start": 6.112,
+    "end": 6.237
+  },
+  {
+    "text": "composite",
+    "start": 6.237,
+    "end": 7.075
+  },
+  {
+    "text": "shape",
+    "start": 7.075,
+    "end": 7.475
+  },
+  {
+    "text": "is",
+    "start": 7.475,
+    "end": 7.688
+  },
+  {
+    "text": "made",
+    "start": 7.688,
+    "end": 8.037
+  },
+  {
+    "text": "by",
+    "start": 8.037,
+    "end": 8.3
+  },
+  {
+    "text": "joining",
+    "start": 8.3,
+    "end": 8.887
+  },
+  {
+    "text": "two",
+    "start": 8.887,
+    "end": 9.438
+  },
+  {
+    "text": "or",
+    "start": 9.438,
+    "end": 9.662
+  },
+  {
+    "text": "more",
+    "start": 9.662,
+    "end": 10.0
+  },
+  {
+    "text": "simple",
+    "start": 10.0,
+    "end": 10.525
+  },
+  {
+    "text": "shapes",
+    "start": 10.525,
+    "end": 11.575
+  }
+]

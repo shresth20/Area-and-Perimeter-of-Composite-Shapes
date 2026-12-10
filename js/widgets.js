@@ -24,6 +24,22 @@
 
   function T(key, r) { return global.T ? global.T(key, r) : key; }
   function round2(n) { return Math.round(n * 100) / 100; }
+  /* a sound by what happened (js/sound.js decides whether it may sound) */
+  function cue(name, el, o) {
+    if (!global.Sound) return;
+    var opts = { el: el };
+    if (o) Object.keys(o).forEach(function (k) { opts[k] = o[k]; });
+    global.Sound.cue(name, opts);
+  }
+  /* The hand's "here!", once as it first shows -- never on every loop. */
+  function hintOnce(tl, at, el) {
+    var said = false;
+    tl.call(function () {
+      if (said) return;
+      said = true;
+      cue('hint', el);
+    }, null, at);
+  }
   function gate() { return document.getElementById('gate'); }
   function quiet(p) { if (p && p.catch) p.catch(function () {}); return p; }
   function h(tag, cls, parent) {
@@ -125,6 +141,7 @@
     tl.__motionEndless = true;
     tl.call(function () { p.s = 1; q.k = 0.7; q.a = 0; move(); wave(); }, null, 0);
     tl.to(L.hand, { opacity: 0.92, duration: 0.3, ease: 'power2.out' }, 0);
+    hintOnce(tl, 0.35, el);
     [0.35, 1.05].forEach(function (t0) {
       tl.to(p, { s: 1.22, duration: 0.22, ease: 'power2.out', onUpdate: move }, t0)
         .to(p, { s: 1, duration: 0.36, ease: 'power2.inOut', onUpdate: move }, t0 + 0.22);
@@ -153,6 +170,7 @@
     tl.__motionEndless = true;
     tl.call(function () { p.t = 0; p.g = 14; move(); }, null, 0);
     tl.to(L.hand, { opacity: 0.92, duration: 0.3, ease: 'power2.out' }, 0);
+    hintOnce(tl, 0.2, L.hand);
     tl.to(p, { g: 1.5, duration: 0.24, ease: 'power2.in', onUpdate: move }, 0.2);
     tl.to(p, { t: 1, duration: o.seconds || 1.3, ease: 'power1.inOut', onUpdate: move }, 0.5);
     tl.to(p, { g: 14, duration: 0.24, ease: 'power2.out', onUpdate: move }, 0.5 + (o.seconds || 1.3) + 0.05);
@@ -214,6 +232,14 @@
       .to(wrap, { x: ex, y: ey, duration: M.dur(1.0), ease: 'power2.inOut' })
       .to(card, { scale: 1, duration: M.dur(0.2), ease: 'back.out(2)' })
       .to(wrap, { opacity: 0, duration: M.dur(0.3), ease: 'power2.in' }, '+=' + M.dur(0.25));
+    /* "here!" once, as the card is first picked up -- not again on the
+       repeat, and not when a halt jumps past it (the learner is moving) */
+    var said = false;
+    tl.call(function () {
+      if (said || tl.totalProgress() >= 1) return;
+      said = true;
+      cue('hint', tray);
+    }, null, M.dur(0.3));
     tl.repeat(1).repeatDelay(M.dur(0.4));
     tray.addEventListener('pointerdown', halt, true);
     return halt;
@@ -333,9 +359,12 @@
       items.forEach(function (li) { li.classList.remove('is-focus'); });
       focus = -1;
     }
+    /* opened: the options fanned out like cards; shut: a light tick */
+    function openSound(on) { cue(on ? 'flip' : 'tick', btn); }
     function toggle() {
       if (!live || busy || done) return;
       setOpen(!open);
+      openSound(open);
     }
     function choose(key, text) {
       if (!live || busy || done) return;
@@ -368,10 +397,11 @@
     }
     function onKey(ev) {
       if (!live || busy || done) return;
-      if (ev.key === 'Escape') { setOpen(false); return; }
+      if (ev.key === 'Escape') { if (open) openSound(false); setOpen(false); return; }
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
         ev.preventDefault();
-        if (!open) setOpen(true);
+        if (!open) { setOpen(true); openSound(true); }
+        else cue('tick', btn, { volume: 0.6 });         /* from one option to the next */
         focus = (focus + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
         items.forEach(function (li, i) { li.classList.toggle('is-focus', i === focus); });
         return;
@@ -381,7 +411,7 @@
         items[focus].click();
       }
     }
-    function onDocDown(ev) { if (open && !root.contains(ev.target)) setOpen(false); }
+    function onDocDown(ev) { if (open && !root.contains(ev.target)) { setOpen(false); openSound(false); } }
     btn.addEventListener('click', toggle);
     btn.addEventListener('keydown', onKey);
     fill(o.options.slice());
@@ -396,7 +426,7 @@
         document.addEventListener('pointerdown', onDocDown, true);
         /* the storyboard's dropdowns open by themselves when their turn comes */
         if (o.openOnAsk && !Flow.isFast()) quiet(Flow.wait(o.openDelay == null ? 260 : o.openDelay).then(function () {
-          if (live && !busy && !done && !open) setOpen(true);
+          if (live && !busy && !done && !open) { setOpen(true); openSound(true); }
         }));
         if (Flow.isFast()) {
           var r = o.options.filter(function (x) { return x.key === o.right; })[0];

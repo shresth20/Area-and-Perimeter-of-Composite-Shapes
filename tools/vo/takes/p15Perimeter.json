@@ -1,0 +1,12 @@
+{
+  "key": "p15Perimeter",
+  "text": "The total length all around a composite shape is called its perimeter.",
+  "said": "The total length all around a composite shape is called its perimeter.",
+  "mood": "tell",
+  "prompt": "The total length all around a composite shape is called its perimeter.",
+  "spoken": "The total length all around a composite shape is called its perimeter.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðə tˈOTᵊl lˈɛŋθ ˈɔl əɹˈWnd ɐ kəmpˈɑzət ʃˈAp ɪz kˈɔld ɪts pəɹˈɪməTəɹ."
+}

@@ -1,0 +1,12 @@
+{
+  "key": "p14Look",
+  "text": "Look at the boundary of this composite shape.",
+  "said": "Look at the boundary of this composite shape.",
+  "mood": "tell",
+  "prompt": "Look at the boundary of this composite shape.",
+  "spoken": "Look at the boundary of this composite shape.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "lˈʊk æt ðə bˈWndəɹi ʌv ðɪs kəmpˈɑzət ʃˈAp."
+}

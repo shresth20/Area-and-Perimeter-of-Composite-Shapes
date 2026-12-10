@@ -1,0 +1,16 @@
+# Swifty's voice (tools/build_vo_takes.py): Kokoro-82M on this computer.
+# Build-time only -- the game never needs any of this. Python 3.10-3.12.
+# The versions the clips of 2026-12-10 were made with; the model itself is
+# pinned in build_vo_takes.py (REVISION).
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.15.0
+transformers==5.27.0
+huggingface-hub==2.6.0
+spacy==3.8.21
+num2words==0.5.14
+phonemizer-fork==3.3.2
+espeakng-loader==0.2.4
+numpy==2.5.5
+soundfile==0.14.0
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

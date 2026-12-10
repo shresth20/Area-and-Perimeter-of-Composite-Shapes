@@ -1,0 +1,12 @@
+{
+  "key": "a44Right",
+  "text": "Correct! 10 × 5 = 50 cm².",
+  "said": "Correct! 10 times 5 equals 50 square centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! 10 times 5 equals 50 square centimetres.",
+  "spoken": "Correct! 10 times 5 equals 50 square centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! tˈɛn tˈImz fˈIv ˈikwᵊlz fˈɪfti skwˈɛɹ sˈɛntəmˌiTəɹz."
+}

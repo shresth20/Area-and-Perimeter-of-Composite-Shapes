@@ -1,0 +1,12 @@
+{
+  "key": "m10Find",
+  "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square is 3 cm from the left side and 2 cm from the top. Each side of the square is 6 cm. Find the missing lengths of the border.",
+  "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border.",
+  "mood": "tell",
+  "prompt": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border.",
+  "spoken": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ɐ skwˈɛɹ ɪz kˈʌt ˈWt ʌv ðɪs ɹˈɛktˌæŋɡᵊl. ðə ɹˈɛktˌæŋɡᵊl ɪz fˌɪftˈin sˈɛntəmˌiTəɹz lˈɔŋ ænd tˈɛn sˈɛntəmˌiTəɹz tˈɔl. ðə skwˈɛɹ ɪz θɹˈi sˈɛntəmˌiTəɹz fɹʌm ðə lˈɛft sˈId ænd tˈu sˈɛntəmˌiTəɹz fɹʌm ðə tˈɑp. ˈiʧ sˈId ʌv ðə skwˈɛɹ ɪz sˈɪks sˈɛntəmˌiTəɹz. fˈInd ðə mˈɪsɪŋ lˈɛŋθs ʌv ðə bˈɔɹdəɹ."
+}

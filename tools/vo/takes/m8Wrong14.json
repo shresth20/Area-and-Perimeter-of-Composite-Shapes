@@ -1,0 +1,12 @@
+{
+  "key": "m8Wrong14",
+  "text": "Not quite. Subtract, don't add: 9 − 5.",
+  "said": "Not quite. Subtract, don't add: 9 minus 5.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. Subtract, don't add: 9 minus 5.",
+  "spoken": "Not quite. Subtract, don't add: 9 minus 5.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. səbtɹˈækt, dˈOnt ˈæd: nˈIn mˈInəs fˈIv."
+}

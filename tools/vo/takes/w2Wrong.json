@@ -1,0 +1,12 @@
+{
+  "key": "w2Wrong",
+  "text": "Try again. Fit the square next to the rectangle, along the bottom.",
+  "said": "Try again. Fit the square next to the rectangle, along the bottom.",
+  "mood": "wrong",
+  "prompt": "[gently] Try again. Fit the square next to the rectangle, along the bottom.",
+  "spoken": "Try again. Fit the square next to the rectangle, along the bottom.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tɹˈI əɡˈɛn. fˈɪt ðə skwˈɛɹ nˈɛkst tə ðə ɹˈɛktˌæŋɡᵊl, əlˈɔŋ ðə bˈɑTəm."
+}

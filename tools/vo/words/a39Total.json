@@ -1,0 +1,77 @@
+[
+  {
+    "text": "45",
+    "start": 0.275,
+    "end": 1.262
+  },
+  {
+    "text": "plus",
+    "start": 1.262,
+    "end": 1.663
+  },
+  {
+    "text": "25",
+    "start": 1.663,
+    "end": 2.65
+  },
+  {
+    "text": "is",
+    "start": 2.65,
+    "end": 2.875
+  },
+  {
+    "text": "70",
+    "start": 2.875,
+    "end": 3.8
+  },
+  {
+    "text": "The",
+    "start": 3.938,
+    "end": 4.175
+  },
+  {
+    "text": "area",
+    "start": 4.175,
+    "end": 4.675
+  },
+  {
+    "text": "of",
+    "start": 4.675,
+    "end": 4.787
+  },
+  {
+    "text": "the",
+    "start": 4.787,
+    "end": 4.888
+  },
+  {
+    "text": "composite",
+    "start": 4.888,
+    "end": 5.8
+  },
+  {
+    "text": "shape",
+    "start": 5.8,
+    "end": 6.25
+  },
+  {
+    "text": "is",
+    "start": 6.25,
+    "end": 6.525
+  },
+  {
+    "text": "70",
+    "start": 6.525,
+    "end": 7.25
+  },
+  {
+    "text": "square",
+    "start": 7.25,
+    "end": 7.775
+  },
+  {
+    "text": "centimetres",
+    "start": 7.775,
+    "end": 9.175
+  }
+]

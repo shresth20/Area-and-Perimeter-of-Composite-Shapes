@@ -11,16 +11,16 @@
 .type { position: absolute; inset: 0; text-align: left; white-space: nowrap; }
 .wd { opacity: 0; }
 .wd.in { animation: wd-in .46s cubic-bezier(.2, .7, .3, 1) both; }
+/* a plain fade, crisp all the way: no blur on the words (a reviewer's ask) */
 @keyframes wd-in {
-  from { opacity: 0; filter: blur(4px); }
-  to   { opacity: 1; filter: blur(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 /* ---- a line breathing while it is named -----------------------------------
-   --pulse-times is written by Beats.partPulse. The line swells under a
-   bloom of its own ink. */
+   --pulse-times is written by Beats.partPulse. The line swells, crisp: no
+   bloom round it (a reviewer's ask -- the glow read as a blur). */
 .is-pulsing {
-  filter: url(#partGlow);
   animation: line-breathe 1.05s ease-in-out var(--pulse-times, 3);
   --pulse-w0: 5.5;
   --pulse-w1: 9;
@@ -108,5 +108,8 @@
   .is-pulsing { stroke-width: var(--pulse-w1); }
   .tg__dot.is-calling .tg__dot-halo { animation: none; opacity: .6; transform: scale(1); }
   .dropdown__btn.is-asking { animation: none; box-shadow: 0 0 1cqw .1cqw rgba(247, 201, 72, .6); }
-  .tg__fill, .tg__edge, .prompt__text, .choice, .chip, .tg__box, .skip-btn, .skip-btn.is-on { transition: none; }
+  .tg__fill, .tg__edge, .prompt__text, .choice, .chip, .tg__box { transition: none; }
+  /* the spotlight (lesson.css): its weights, rings and marked words land at once */
+  .tg__line, .tg__measure-line, .tg__measure-head, .prompt__text .wd,
+  .idea::after, .sum::after, .plate::after, .caption::after, .card::after { transition: none; }
 }

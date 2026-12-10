@@ -1,9 +1,11 @@
 /* ==========================================================================
    style.css -- the window and the board
    --------------------------------------------------------------------------
-   The winter night (assets/images/bg.png) covers the window. The board
-   (assets/images/board.png, 1672 x 941, its gold frame and holly drawn in)
-   is laid centred over it at its own shape, as large as the window allows.
+   The winter scene (css/backdrop.css, moved by js/backdrop.js) covers the
+   window. The board, a 1672 x 941 box, is laid centred over it, as large as
+   the window allows. Its panel (.board__panel, below) is drawn here: a plain
+   cream card in a gold rim, with nothing on it but faded Christmas trees
+   on low hills along its foot, so the lesson has the panel to itself.
    Everything the lesson shows lives inside the board and is sized in its
    container units (1cqw = 1% of the board's width): css/lesson.css.
    ========================================================================== */
@@ -20,24 +22,15 @@ html, body {
   background: #2a3a8f;
 }
 
+/* the scene's own layers, its stars among them, are css/backdrop.css's */
 .scene {
   position: fixed;
   inset: 0;
-  background: #2a3a8f url("../assets/images/bg.png") center / cover no-repeat;
+  background: #2a3a8f;
 }
 
-/* The stars of the sky behind the board (js/sky.js). Laid exactly over bg.png
-   -- the same "cover" fit, so a star keeps its place in the picture -- and
-   under the board, which hides all but the sky round its frame. */
-.scene__sky {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max(100vw, calc(100vh * 1672 / 941));
-  aspect-ratio: 1672 / 941;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
+/* the canvas js/sky.js puts in a sky (the scene's and the welcome page's)
+   fills it */
 .sky__canvas {
   position: absolute;
   left: 0;
@@ -46,8 +39,8 @@ html, body {
   height: 100%;
 }
 
-/* The board, at the picture's own 1672 : 941, centred. The picture keeps a
-   thin glow round its frame, so it can take the whole window. */
+/* The board, 1672 : 941, centred. Its rim stands a little in from its
+   edges, so it can take the whole window. */
 .board {
   position: absolute;
   left: 50%;
@@ -56,8 +49,49 @@ html, body {
   aspect-ratio: 1672 / 941;
   margin-left: calc(min(99vw, calc(99vh * 1672 / 941)) / -2);
   margin-top: calc(min(99vw, calc(99vh * 1672 / 941)) * 941 / 1672 / -2);
-  background: url("../assets/images/board.png") 0 0 / 100% 100% no-repeat;
   container-type: inline-size;
+  /* hidden while the welcome page is up; the opening scene brings it in
+     (js/swifty.js, which also puts it up at once for any other scene) */
+  opacity: 0;
+}
+
+/* The panel. The board is 100 x 56.28cqw; the rim's outside runs 2.8 ->
+   97.1cqw across and 2.75 -> 53.83cqw down, and its cream inside from 4.1
+   to 95.8cqw across and 4.03 to 52.55cqw down -- the place css/lesson.css
+   lays the lesson in (and .board-clip, the confetti's box, sits within).
+   The rim is lit from above; a bright bead runs round it (::after); a white
+   line and a soft shade sit just inside it. The one decoration is along the
+   cream's foot, under everything the lesson puts there: the old board's
+   faded Christmas trees, two at each end, behind low snow hills
+   (assets/images/panel/trees.webp, cut out by tools/build_panel_art.py --
+   the cream's full width, so it lands where the old board had them). */
+.board__panel {
+  position: absolute;
+  left: 2.8cqw;
+  top: 2.75cqw;
+  right: 2.9cqw;
+  bottom: 2.45cqw;
+  border: 1.28cqw solid transparent;
+  border-radius: 3.8cqw;
+  background:
+    url("../assets/images/panel/trees.webp") left bottom / 100% auto no-repeat padding-box,
+    linear-gradient(180deg, #fffdf9 0%, #fff8ef 58%, #fdf1e4 100%) padding-box,
+    linear-gradient(180deg, #ffe47c 0%, #fcc53b 24%, #f6a71d 62%, #e5840f 100%) border-box;
+  box-shadow:
+    0 0 0 .14cqw #c06a08,
+    0 .8cqw 2cqw rgba(12, 22, 88, .34),
+    inset 0 0 0 .18cqw #fffaf1,
+    inset 0 .45cqw 1.1cqw rgba(201, 132, 48, .16);
+  pointer-events: none;
+}
+.board__panel::after {
+  content: "";
+  position: absolute;
+  inset: -.95cqw;
+  border: .2cqw solid rgba(255, 250, 218, .82);
+  border-bottom-color: rgba(255, 238, 176, .42);
+  border-radius: 3.47cqw;
+  pointer-events: none;
 }
 
 /* the lesson is made for a horizontal screen */

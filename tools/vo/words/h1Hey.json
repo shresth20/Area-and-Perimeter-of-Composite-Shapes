@@ -1,0 +1,67 @@
+[
+  {
+    "text": "Hey",
+    "start": 0.275,
+    "end": 0.562
+  },
+  {
+    "text": "there",
+    "start": 0.562,
+    "end": 0.95
+  },
+  {
+    "text": "Today",
+    "start": 1.038,
+    "end": 1.525
+  },
+  {
+    "text": "let's",
+    "start": 1.613,
+    "end": 1.962
+  },
+  {
+    "text": "talk",
+    "start": 1.962,
+    "end": 2.312
+  },
+  {
+    "text": "about",
+    "start": 2.312,
+    "end": 2.587
+  },
+  {
+    "text": "the",
+    "start": 2.587,
+    "end": 2.775
+  },
+  {
+    "text": "area",
+    "start": 2.775,
+    "end": 3.312
+  },
+  {
+    "text": "and",
+    "start": 3.312,
+    "end": 3.462
+  },
+  {
+    "text": "perimeter",
+    "start": 3.462,
+    "end": 4.2
+  },
+  {
+    "text": "of",
+    "start": 4.2,
+    "end": 4.362
+  },
+  {
+    "text": "composite",
+    "start": 4.362,
+    "end": 5.15
+  },
+  {
+    "text": "shapes",
+    "start": 5.15,
+    "end": 6.075
+  }
+]

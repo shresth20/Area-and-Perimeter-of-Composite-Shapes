@@ -1,0 +1,12 @@
+{
+  "key": "a34Tap",
+  "text": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+  "said": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+  "mood": "tell",
+  "prompt": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+  "spoken": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˈW wi hæv tˈu ʃˈAps, ɐ ɹˈɛktˌæŋɡᵊl ænd ɐ skwˈɛɹ. tˈæp ðə ɹˈɛktˌæŋɡᵊl."
+}

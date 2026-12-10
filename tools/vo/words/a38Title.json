@@ -1,0 +1,37 @@
+[
+  {
+    "text": "Find",
+    "start": 0.25,
+    "end": 0.512
+  },
+  {
+    "text": "the",
+    "start": 0.512,
+    "end": 0.637
+  },
+  {
+    "text": "area",
+    "start": 0.637,
+    "end": 1.075
+  },
+  {
+    "text": "of",
+    "start": 1.075,
+    "end": 1.163
+  },
+  {
+    "text": "the",
+    "start": 1.163,
+    "end": 1.25
+  },
+  {
+    "text": "composite",
+    "start": 1.25,
+    "end": 1.975
+  },
+  {
+    "text": "shape",
+    "start": 1.975,
+    "end": 2.775
+  }
+]

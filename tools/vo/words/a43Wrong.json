@@ -1,0 +1,42 @@
+[
+  {
+    "text": "You",
+    "start": 0.25,
+    "end": 0.388
+  },
+  {
+    "text": "found",
+    "start": 0.388,
+    "end": 0.713
+  },
+  {
+    "text": "that",
+    "start": 0.713,
+    "end": 0.925
+  },
+  {
+    "text": "one",
+    "start": 0.925,
+    "end": 1.275
+  },
+  {
+    "text": "Tap",
+    "start": 1.363,
+    "end": 1.725
+  },
+  {
+    "text": "the",
+    "start": 1.725,
+    "end": 1.837
+  },
+  {
+    "text": "bottom",
+    "start": 1.837,
+    "end": 2.362
+  },
+  {
+    "text": "rectangle",
+    "start": 2.362,
+    "end": 3.625
+  }
+]

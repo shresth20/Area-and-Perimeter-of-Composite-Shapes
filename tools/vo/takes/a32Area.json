@@ -1,0 +1,12 @@
+{
+  "key": "a32Area",
+  "text": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+  "said": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+  "mood": "tell",
+  "prompt": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+  "spoken": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "wˌi fˈWnd ðə pəɹˈɪməTəɹ ʌv ðɪs ʃˈAp. nˈW lˈɛts fˈInd ɪts ˈɛɹiə, ðə spˈAs ɪnsˈId ɪt."
+}

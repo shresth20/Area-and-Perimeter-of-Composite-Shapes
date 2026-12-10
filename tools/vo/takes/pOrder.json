@@ -1,0 +1,12 @@
+{
+  "key": "pOrder",
+  "text": "Keep going round. Tap the side just after the last one you tapped.",
+  "said": "Keep going round. Tap the side just after the last one you tapped.",
+  "mood": "wrong",
+  "prompt": "[gently] Keep going round. Tap the side just after the last one you tapped.",
+  "spoken": "Keep going round. Tap the side just after the last one you tapped.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kˈip ɡˈOɪŋ ɹˈWnd. tˈæp ðə sˈId ʤˈʌst ˈæftəɹ ðə lˈæst wˈʌn ju tˈæpt."
+}

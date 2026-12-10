@@ -1,0 +1,12 @@
+{
+  "key": "p18Inside",
+  "text": "That is not on the boundary. Tap an outside edge.",
+  "said": "That is not on the boundary. Tap an outside edge.",
+  "mood": "wrong",
+  "prompt": "[gently] That is not on the boundary. Tap an outside edge.",
+  "spoken": "That is not on the boundary. Tap an outside edge.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðˈæt ɪz nˌɑt ˌɔn ðə bˈWndəɹi. tˈæp ɐn ˌWtsˈId ˈɛʤ."
+}

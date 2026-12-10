@@ -1,0 +1,12 @@
+{
+  "key": "endWell",
+  "text": "Well done! You can now find the area and perimeter of composite shapes.",
+  "said": "Well done! You can now find the area and perimeter of composite shapes.",
+  "mood": "right",
+  "prompt": "[cheerfully] Well done! You can now find the area and perimeter of composite shapes.",
+  "spoken": "Well done! You can now find the area and perimeter of composite shapes.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "wˈɛl dˈʌn! jˌu kæn nˈW fˈInd ði ˈɛɹiə ænd pəɹˈɪməTəɹ ʌv kəmpˈɑzət ʃˈAps."
+}

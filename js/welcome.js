@@ -1,187 +1,158 @@
 /* ==========================================================================
  * welcome.js -- the welcome page
  * --------------------------------------------------------------------------
- * Welcome.show(onPlay) puts the page up; a tap on Play fades it away and
- * calls onPlay as the fade begins, so the lesson comes up through it.
+ * Welcome.show(onPlay) puts the title sign and Play up over the game's own
+ * winter scene (css/backdrop.css, js/backdrop.js), so the background is the
+ * same picture on the welcome page and in the lesson. The background is
+ * already there and never builds or moves in: only its clouds, wind and
+ * chimney smoke stir (js/backdrop.js). Only the UI comes in.
+ * A tap on Play sends the sign up and away, sinks Play and calls onPlay as
+ * they go, so the board comes up over the same, unchanged scene.
  *
- * Two things move on the page, both on ONE canvas over the picture and both
- * time-based (requestAnimationFrame, delta time):
+ * THE INTRO, one gsap timeline (transform and opacity only):
+ *   the title sign drops in from above and swings level; Play rises from
+ *   below. Then Play breathes until it is tapped. Every distance is measured
+ *   once, before the timeline is built, from where the piece sits to just
+ *   past the window's edge.
  *
- *   SNOW   flakes of three depths. Near ones are big, quick and soft, far
- *          ones small, slow and faint; each sways as it falls. Positions are
- *          kept as fractions of the picture, so a resize needs no re-seeding.
- *   STARS  the night sky's twinkling stars (js/sky.js, shared with the
- *          board's own sky), over the open sky above and beside the title.
+ *   A tap (or Enter, Space, Esc) during the intro skips to its end. Play
+ *   stays disabled until it has landed, and the click that ends a skipping
+ *   tap is ignored, so one tap never does both.
  *
- * The Play button pops in and breathes (gsap, transform and opacity only).
+ * prefers-reduced-motion: no intro, no loops; the sign and Play are simply
+ * there.
+ * Clean-up: hide() kills every timeline and removes the page.
  *
- * prefers-reduced-motion: one still frame of snow and stars, no loops.
- * Clean-up: hide() stops the loop and the observer, kills the timelines and
- * removes the page.
- *
- * Load order: after js/vendor/gsap.min.js and js/sky.js, before js/script.js.
+ * Load order: after js/vendor/gsap.min.js and js/motion.js, before
+ * js/script.js.
  * ========================================================================== */
 (function (global) {
   'use strict';
 
-  var TAU = Math.PI * 2;
+  var EDGE_GAP = 24;          /* px past the window's edge a piece starts from */
 
-  /* the picture is 1670 x 942; every place below is in its own pixels */
-  var PIC_W = 1670;
-  var PIC_H = 942;
+  var OUT = 'power3.out';     /* arriving: lands and settles */
+  var IN = 'power2.in';       /* leaving: gathers speed on its way out */
+  var SETTLE = 'back.out(1.2)';  /* a nudge past the mark, no bounce (Motion.POP) */
 
-  var SNOW_COUNT = 150;
-  var DPR_CAP = 1.5;
-
-  /* ---- the sky's stars: where they may be, and the ones with a place of their own */
-  var SKY = {
-    w: PIC_W, h: PIC_H, seed: 20261210, minGap: 34,
-    keepOut: [                                            /* x0, x1, y0, y1 */
-      [255, 1435, 160, 445],                              /* the title */
-      [0, 150, 85, 170],                                  /* the clouds ... */
-      [1490, 1670, 45, 130],
-      [100, 310, 250, 300],
-      [1390, 1570, 245, 300],
-      [0, 120, 195, 942],                                 /* the trees */
-      [1590, 1670, 140, 942]
-    ],
-    fixed: [                                              /* the stars of the first picture */
-      [562, 22, 15, 'big'], [655, 43, 11], [295, 68, 10], [126, 48, 9], [232, 92, 8],
-      [397, 107, 9], [270, 153, 8], [183, 160, 8], [1036, 138, 9], [1287, 86, 9],
-      [1400, 65, 8]
-    ],
-    fill: [[10, 1660, 8, 288, 72, 1.35]]                  /* thicker at the top */
-  };
+  var SIGN_AT = 0.15, SIGN_FOR = 0.8;
+  var PLAY_AT = 0.75, PLAY_FOR = 0.7;
+  var GLOW_AT = 1.05;         /* Play's glow and shadow (0.4 s), done as it lands */
+  var SIGN_TILT = -4;         /* degrees; the sign swings level as it lands */
 
   var el = {};
-  var ctx = null;
-  var W = 0, H = 0, dpr = 1;
-  var flakes = [], stars = [];
-  var flakeSprite = null;
-  var raf = 0, last = 0, clock = 0;
-  var still = false;
-  var ro = null;
-  var tl = null, pulse = null, glow = null;
-  var shown = false, gone = false;
+  var intro = null, outro = null, loops = [];
+  var shown = false, ready = false, gone = false, still = false;
+  var swallow = false;        /* the click that ends a skipping tap is not a press */
 
-  function rand(a, b) { return a + Math.random() * (b - a); }
   function reduced() { return !!(global.Motion && global.Motion.reducedMotion()); }
 
-  /* ---- the cast ------------------------------------------------------------- */
+  /* ---- the intro ----------------------------------------------------------------- */
 
-  function seedSnow() {
-    flakes = [];
-    for (var i = 0; i < SNOW_COUNT; i++) {
-      var depth = Math.pow(Math.random(), 1.6);          /* most are far */
-      flakes.push({
-        x: Math.random(),
-        y: Math.random(),
-        d: depth,
-        r: 1.3 + 4.4 * depth,                            /* px at the picture's own size */
-        v: 26 + 70 * depth,                              /* px per second, likewise */
-        a: 0.35 + 0.6 * depth,
-        sway: 6 + 22 * depth,                            /* px */
-        freq: rand(0.4, 1.1),
-        ph: rand(0, TAU)
-      });
-    }
+  /* how far a piece must move to start just past the window's edge, measured
+     where it sits now (before any transform), in screen px */
+  function startFrom(node, from) {
+    var r = node.getBoundingClientRect();
+    var vh = el.root.clientHeight;
+    return from === 'top' ? { y: -(r.bottom + EDGE_GAP) } : { y: vh - r.top + EDGE_GAP };
   }
 
-  /* ---- sizing ---------------------------------------------------------------- */
+  function buildIntro() {
+    /* measure first, then build: nothing is read mid-flight */
+    var sign = startFrom(el.sign, 'top');
+    /* tilted, one bottom corner hangs lower: start that much higher */
+    sign.y -= el.sign.getBoundingClientRect().width / 2 * Math.abs(Math.sin(SIGN_TILT * Math.PI / 180));
+    var play = startFrom(el.playWrap, 'bottom');
 
-  function size() {
-    /* the stage only ever moves by translate, so its layout box is its size */
-    W = Math.max(1, Math.round(el.stage.clientWidth));
-    H = Math.max(1, Math.round(el.stage.clientHeight));
-    dpr = Math.min(global.devicePixelRatio || 1, DPR_CAP);
-    el.canvas.width = Math.round(W * dpr);
-    el.canvas.height = Math.round(H * dpr);
-    if (still && ctx) paint(0);
+    el.sign.style.willChange = 'transform';
+    el.playWrap.style.willChange = 'transform';
+    return gsap.timeline({ paused: true, onComplete: arrive })
+      .from(el.sign, {
+        y: sign.y, rotation: SIGN_TILT, transformOrigin: '50% 0%',
+        duration: SIGN_FOR, ease: SETTLE, immediateRender: true
+      }, SIGN_AT)
+      .from(el.playWrap, {
+        y: play.y, scale: 0.6, duration: PLAY_FOR, ease: SETTLE, immediateRender: true
+      }, PLAY_AT)
+      .from([el.glow, el.shadow], { opacity: 0, duration: 0.4, ease: OUT, immediateRender: true }, GLOW_AT);
   }
 
-  /* ---- drawing --------------------------------------------------------------- */
-
-  function drawSnow(dt) {
-    var k = W / PIC_W;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      if (dt) {
-        f.y += (f.v * k * dt) / H;
-        if (f.y > 1.03) { f.y = -0.03; f.x = Math.random(); }
-      }
-      var px = (f.x + 0.012 * f.d) * W + Math.sin(clock * f.freq + f.ph) * f.sway * k;
-      var py = f.y * H;
-      var s = f.r * k * 2;
-      ctx.globalAlpha = f.a;
-      ctx.drawImage(flakeSprite, px - s, py - s, s * 2, s * 2);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function paint(dt) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    Sky.draw(ctx, W, H, clock, stars, PIC_W);
-    drawSnow(dt);
-  }
-
-  /* ---- the loop -------------------------------------------------------------- */
-
-  function tick(now) {
-    raf = global.requestAnimationFrame(tick);
-    var dt = Math.min(0.05, (now - last) / 1000);        /* a long pause is one short step */
-    last = now;
-    clock += dt;
-    paint(dt);
-  }
-
-  /* ---- the button -------------------------------------------------------------- */
-
-  function buttonIn() {
-    var pop = el.play.querySelector('.welcome__pop');
-    if (reduced()) { gsap.set(el.glow, { opacity: 0.7 }); return; }
-    el.play.style.willChange = 'transform';
-    gsap.set(pop, { scale: 0, opacity: 0, transformOrigin: '50% 50%' });
-    tl = gsap.timeline({ delay: 0.25 });
-    tl.to(pop, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(1.8)' });
-    tl.add(function () {
-      pulse = gsap.to(pop, { scale: 1.06, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-      glow = gsap.to(el.glow, { opacity: 1, scale: 1.22, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  /* wait (briefly) until the sign and Play can be drawn */
+  function whenDrawn(cb) {
+    var imgs = Array.prototype.slice.call(el.root.querySelectorAll('img'));
+    var left = imgs.length, done = false;
+    function finish() { if (!done) { done = true; cb(); } }
+    function one() { if (--left <= 0) finish(); }
+    if (!left) { finish(); return; }
+    imgs.forEach(function (im) {
+      if (im.decode) im.decode().then(one, one);
+      else if (im.complete) one();
+      else { im.addEventListener('load', one); im.addEventListener('error', one); }
     });
+    global.setTimeout(finish, 2500);                    /* never hold the page back long */
   }
 
-  /* ---- coming and going ------------------------------------------------------- */
+  function skipIntro(e) {
+    if (ready || gone || !intro) return;
+    if (e.type === 'keydown') {
+      if (['Enter', ' ', 'Escape'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+    } else {
+      swallow = true;                                   /* this tap's own click is not a press */
+    }
+    intro.progress(1);                                  /* lands everything ... */
+    arrive();                                           /* ... and wakes Play (once) */
+  }
+
+  /* a new tap or key after the intro is a real one */
+  function freshTap() { if (ready) swallow = false; }
+
+  /* everything is in: Play wakes and breathes */
+  function arrive() {
+    if (ready) return;
+    ready = true;
+    el.root.removeEventListener('pointerdown', skipIntro);
+    global.removeEventListener('keydown', skipIntro);
+    el.sign.style.willChange = '';
+    el.playWrap.style.willChange = '';
+    el.play.disabled = false;
+    if (still) { gsap.set(el.glow, { opacity: 0.7 }); return; }
+
+    el.pop.style.willChange = 'transform';
+    loops.push(gsap.to(el.pop, { scale: 1.05, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+    loops.push(gsap.to(el.glow, { opacity: 1, scale: 1.15, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  }
+
+  /* ---- coming and going ----------------------------------------------------------- */
 
   function show(onPlay) {
     if (shown) return;
     shown = true;
     el.root = document.getElementById('welcome');
-    el.stage = document.getElementById('welcomeStage');
-    el.canvas = document.getElementById('welcomeFx');
+    el.sign = document.getElementById('welcomeSign');
+    el.playWrap = document.getElementById('welcomePlayWrap');
     el.play = document.getElementById('welcomePlay');
-    el.glow = el.play.querySelector('.welcome__glow');
-    ctx = el.canvas.getContext('2d');
+    el.pop = el.play.querySelector('.welcome__pop');
+    el.glow = el.playWrap.querySelector('.welcome__glow');
+    el.shadow = el.playWrap.querySelector('.welcome__shadow');
+    el.play.disabled = true;
     el.root.hidden = false;
-
-    flakeSprite = Sky.softDot();
-    seedSnow();
-    stars = Sky.layout(SKY);
     still = reduced();
-    size();
-    if (global.ResizeObserver) { ro = new ResizeObserver(size); ro.observe(el.stage); }
-    else global.addEventListener('resize', size);
 
     if (still) {
-      clock = 1.3;
-      paint(0);
+      arrive();
     } else {
-      last = performance.now();
-      raf = global.requestAnimationFrame(tick);
+      intro = buildIntro();
+      el.root.addEventListener('pointerdown', skipIntro);
+      global.addEventListener('keydown', skipIntro);
+      whenDrawn(function () { if (intro && !gone) intro.play(); });
     }
-    buttonIn();
 
+    el.root.addEventListener('pointerdown', freshTap, true);
+    global.addEventListener('keydown', freshTap, true);
     el.play.addEventListener('click', function () {
-      if (gone) return;
+      if (!ready || gone) return;
+      if (swallow) { swallow = false; return; }
       gone = true;
       el.play.disabled = true;
       if (global.Beats) global.Beats.sfx('click');
@@ -190,29 +161,31 @@
     });
   }
 
-  /* the page fades away (ease-in: it is leaving) with a small press first */
+  /* a small press, then the sign lifts away and Play sinks (ease-in: it is
+     all leaving); the scene behind stays exactly as it is */
   function leave() {
-    var pop = el.play.querySelector('.welcome__pop');
-    if (tl) tl.kill();
-    if (pulse) pulse.kill();
-    if (glow) glow.kill();
-    if (reduced()) { hide(); return; }
-    gsap.timeline({ onComplete: hide })
-      .to(pop, { scale: 0.9, duration: 0.12, ease: 'power2.out' })
-      .to(el.root, { opacity: 0, duration: 0.6, ease: 'power2.in' }, '>');
+    loops.forEach(function (t) { t.kill(); });
+    loops = [];
+    if (still) { hide(); return; }
+    var lift = startFrom(el.sign, 'top').y;
+    outro = gsap.timeline({ onComplete: hide })
+      .to(el.pop, { scale: 0.9, duration: 0.12, ease: 'power2.out' })
+      .to(el.sign, { y: lift, duration: 0.55, ease: IN }, '>')
+      .to(el.playWrap, { scale: 0.6, opacity: 0, duration: 0.35, ease: IN }, '<');
   }
 
   function hide() {
-    if (raf) global.cancelAnimationFrame(raf);
-    raf = 0;
-    if (ro) ro.disconnect();
-    else global.removeEventListener('resize', size);
-    ro = null;
-    gsap.killTweensOf([el.root, el.glow, el.play.querySelector('.welcome__pop')]);
-    el.play.style.willChange = '';
+    el.root.removeEventListener('pointerdown', skipIntro);
+    el.root.removeEventListener('pointerdown', freshTap, true);
+    global.removeEventListener('keydown', freshTap, true);
+    global.removeEventListener('keydown', skipIntro);
+    [intro, outro].concat(loops).forEach(function (t) { if (t) t.kill(); });
+    intro = outro = null;
+    loops = [];
+    var moved = [el.root, el.sign, el.playWrap, el.pop, el.glow, el.shadow];
+    gsap.killTweensOf(moved);
+    moved.forEach(function (n) { n.style.willChange = ''; });
     el.root.hidden = true;
-    ctx = null;
-    flakes = []; stars = [];
   }
 
   global.Welcome = { show: show, hide: hide };

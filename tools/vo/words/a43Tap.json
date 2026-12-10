@@ -1,0 +1,62 @@
+[
+  {
+    "text": "The",
+    "start": 0.25,
+    "end": 0.375
+  },
+  {
+    "text": "top",
+    "start": 0.375,
+    "end": 0.812
+  },
+  {
+    "text": "rectangle",
+    "start": 0.812,
+    "end": 1.725
+  },
+  {
+    "text": "is",
+    "start": 1.725,
+    "end": 1.975
+  },
+  {
+    "text": "20",
+    "start": 1.975,
+    "end": 2.487
+  },
+  {
+    "text": "square",
+    "start": 2.487,
+    "end": 3.025
+  },
+  {
+    "text": "centimetres",
+    "start": 3.025,
+    "end": 4.15
+  },
+  {
+    "text": "Now",
+    "start": 4.3,
+    "end": 4.7
+  },
+  {
+    "text": "tap",
+    "start": 4.7,
+    "end": 5.1
+  },
+  {
+    "text": "the",
+    "start": 5.1,
+    "end": 5.237
+  },
+  {
+    "text": "bottom",
+    "start": 5.237,
+    "end": 5.763
+  },
+  {
+    "text": "rectangle",
+    "start": 5.763,
+    "end": 7.075
+  }
+]

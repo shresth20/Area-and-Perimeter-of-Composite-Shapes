@@ -1,0 +1,12 @@
+{
+  "key": "q26Inside",
+  "text": "Tap an outside edge.",
+  "said": "Tap an outside edge.",
+  "mood": "wrong",
+  "prompt": "[gently] Tap an outside edge.",
+  "spoken": "Tap an outside edge.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "tˈæp ɐn ˌWtsˈId ˈɛʤ."
+}

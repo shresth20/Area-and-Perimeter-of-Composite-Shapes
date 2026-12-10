@@ -10,6 +10,11 @@
  *   37  its area? 25 / 20 / 10 cm2
  *   38  "5 x 5 = 25 cm2" in it: the whole shape? 70 / 20 / 38 cm2
  *   39  the two areas fly into the card: 45 + 25 = 70 cm2
+ *
+ * Every line is said with its cues (K.sayWith): what it names comes in, or
+ * is lit, as it is heard, and the rest of the board steps back. The
+ * rectangle is blue and the square green, on the figure and in the words
+ * marked on the header.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -38,6 +43,8 @@
     s.sweep = fill;
     var tl = M.timeline();
     tl.fromTo(r, { scaleX: 0, svgOrigin: x0 + ' ' + y0 }, { scaleX: 1, svgOrigin: x0 + ' ' + y0, duration: M.dur(1.5), ease: 'power1.inOut' });
+    /* a soft brush stroke under the 1.5 s fill (silent under Skip) */
+    tl.call(function () { if (global.Sound) global.Sound.cue('brush', { el: fill.g }); }, null, 0);
     return tl;
   }
 
@@ -47,6 +54,24 @@
     return { words: words, shown: anim(B.labelsIn(words, 0.2)) };
   }
 
+  /* ---- what a line lights ------------------------------------------------- */
+  /* A question's title and answers (laid out as soon as it is shown). */
+  function asked(q) {
+    var b = K.choices();
+    return q ? [q.title, b.length ? b[0].parentNode : null] : [];
+  }
+  /* Lengths breathing once as they are named. */
+  function lens(ms) {
+    return anim(B.partPulse(ms.map(function (m) { return m.line || m; }), 1));
+  }
+  /* A part's outline breathing once. */
+  function rim(part) { return anim(B.partPulse([part.edge], 1)); }
+  /* A wrong answer's reason, acted out as it is said; then the whole board
+     back, and the instruction on the header again. */
+  function wrong(key, cues, remindKey) {
+    return K.sayWith(key, 'no', cues).then(function () { K.unspot(); K.remind(remindKey); });
+  }
+
   function play() {
     var s, L;
     return K.seq([
@@ -54,24 +79,23 @@
       function () {
         s = C.areaL(g, C.frame(FRAME[0], FRAME[1], FRAME[2]));
         L = s.L;
-        K.quiet(K.tag('tagArea'));
         s.bound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
         s.bound.setAttribute('d', G.pathOf(L.pts));
-        return Promise.all([s.show(true), anim(B.fadeIn([s.bound], 0.45))]);
       },
 
       /* ---- 32: the space inside ------------------------------------------------------ */
       function () {
-        var card = K.onPhrase('a32Area', 'the space inside', function () {
-          s.card = C.idea(720, 200, 'cardArea', { w: 330 });
-          return anim(B.cardIn(s.card));
-        });
-        return K.say('a32Area', null, function () {
-          return K.seq([
-            function () { return anim(B.fadeTo([s.bound], 0, 0.7)); },
-            function () { return anim(sweep(s)); }
-          ]);
-        }).then(function () { return card; });
+        return K.sayWith('a32Area', null, [
+          ['the perimeter', [s.bound], function () { return anim(B.growLine(s.bound, 0.8)); }],
+          ['this shape', function () { return [s.shape, s.bound, s.marks]; }, function () { return s.show(true); }],
+          ['its area', function () { return [s.shape, s.sweep]; }, function () {
+            return anim(B.fadeTo([s.bound], 0, 0.45)).then(function () { return anim(sweep(s)); });
+          }],
+          ['the space inside', function () { return [s.shape, s.sweep, s.card]; }, function () {
+            s.card = C.idea(720, 200, 'cardArea', { w: 330 });
+            return anim(B.cardIn(s.card));
+          }]
+        ]);
       },
       function () { return K.handOver(); },
 
@@ -79,15 +103,19 @@
       function () {
         if (s.bound.parentNode) s.bound.parentNode.removeChild(s.bound);
         var out = anim(B.cardOut([s.card]));
-        var pts = K.onPhrase('a33Cut', 'Join the glowing', function () {
-          return s.points(L.C, L.J).then(function (d) { s.pair = d; });
-        });
-        return K.say('a33Cut').then(function () { return Promise.all([out, pts]); });
+        return K.sayWith('a33Cut', null, [
+          ['cut this shape', function () { return [s.shape, s.sweep]; }],
+          ['Join the glowing', [s.dots], function () {
+            return s.points(L.C, L.J).then(function (d) { s.pair = d; });
+          }]
+        ]).then(function () { return out; });
       },
       function () {
         return K.turn(function () {
           return C.joinPoints(s.pair[0].g.parentNode, s.pair[0], s.pair[1], {
-            onWrong: function () { return K.say('a33Wrong', 'no').then(function () { K.remind('a33Title'); }); }
+            onWrong: function () {
+              return wrong('a33Wrong', [['the two glowing points', [s.dots]]], 'a33Title');
+            }
           });
         });
       },
@@ -95,14 +123,23 @@
 
       /* ---- 34: tap the rectangle ------------------------------------------------------ */
       function () {
-        var split = K.onPhrase('a34Tap', 'Now we have', function () { return s.split('v'); });
-        return K.say('a34Tap').then(function () { return split; });
+        return K.sayWith('a34Tap', null, [
+          ['Now we have', function () { return s.pp.concat([s.cutLine]); }, function () { return s.split('v'); }],
+          ['a rectangle', function () { return [s.pp[0]]; }, function () { return rim(s.pp[0]); }, { ink: 'blue' }],
+          ['a square', function () { return [s.pp[1]]; }, function () { return rim(s.pp[1]); }, { ink: 'green' }],
+          ['Tap the rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }]
+        ]);
       },
       function () {
         return K.turn(function () {
           return C.tapPart({
             right: s.pp[0], wrong: s.pp[1],
-            onWrong: function () { return K.say('a34Wrong', 'no').then(function () { K.remind('a34Title'); }); }
+            onWrong: function () {
+              return wrong('a34Wrong', [
+                ['the square', [s.pp[1]], null, { ink: 'green' }],
+                ['Tap the rectangle', [s.pp[0]], null, { ink: 'blue' }]
+              ], 'a34Title');
+            }
           });
         });
       },
@@ -110,34 +147,60 @@
       /* ---- 35: the rectangle's area ---------------------------------------------------- */
       function () {
         s.back = C.focusPart(s.pp[0], s.pp[1]);
-        s.q = C.question({ title: 'qShape', values: [45, 28, 14], right: 0,
-                           wrongs: { 1: 'wPerimLB', 2: 'a35Wrong14' }, remind: 'a35Title' });
-        return K.say('a35Ask', null, function () { return s.q.show(); });
+        s.q = C.question({
+          title: 'qShape', values: [45, 28, 14], right: 0,
+          wrongs: { 1: 'wPerimLB', 2: 'a35Wrong14' }, remind: 'a35Title',
+          cues: {
+            wPerimLB: function () {
+              return [
+                ['That is the perimeter', [s.pp[0]], function () { return rim(s.pp[0]); }],
+                ['length × breadth', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]
+              ];
+            },
+            a35Wrong14: function () {
+              return [['5 + 9', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]];
+            }
+          }
+        });
+        return K.sayWith('a35Ask', null, [
+          ['this rectangle', function () { return [s.pp[0], s.m.top, s.m.left].concat(asked(s.q)); }, null, { ink: 'blue' }]
+        ], function () { return s.q.show(); });
       },
       function () { return s.q.ask(); },
       function () {
         var c = s.pp[0].centre();
         K.burstAt(c.x, c.y);
-        return K.say('a35Right', 'yes', function () { return s.back(); });
+        return K.sayWith('a35Right', 'yes', [
+          ['5 × 9', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }],
+          ['= 45 cm²', function () { return [s.pp[0]].concat(s.rectWords); }, function () {
+            var a = areaIn(s, s.pp[0], 5, 9, 45);
+            s.rectWords = a.words;
+            return a.shown;
+          }, { ink: 'blue' }]
+        ], function () { return s.back(); });
       },
       function () { return K.handOver(); },
 
       /* ---- 36: "5 x 9 = 45 cm2"; tap the square ---------------------------------------- */
       function () {
-        var shown = null;
-        var written = K.onPhrase('a36Tap', 'The rectangle', function () {
-          var a = areaIn(s, s.pp[0], 5, 9, 45);
-          s.rectWords = a.words;
-          shown = a.shown;
-          return shown;
-        });
-        return K.say('a36Tap', null, function () { return s.q.away(); }).then(function () { return written; });
+        return K.sayWith('a36Tap', null, [
+          ['The rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }],
+          ['45 square centimetres', function () { return [s.pp[0]].concat(s.rectWords); }, function () {
+            return anim(B.markPulse(s.rectWords, 1));
+          }, { ink: 'blue' }],
+          ['tap the square', [s.pp[1]], function () { return rim(s.pp[1]); }, { ink: 'green' }]
+        ], function () { return s.q.away(); });
       },
       function () {
         return K.turn(function () {
           return C.tapPart({
             right: s.pp[1], wrong: s.pp[0],
-            onWrong: function () { return K.say('a36Wrong', 'no').then(function () { K.remind('a36Title'); }); }
+            onWrong: function () {
+              return wrong('a36Wrong', [
+                ['that one', [s.pp[0]], null, { ink: 'blue' }],
+                ['Tap the square', [s.pp[1]], null, { ink: 'green' }]
+              ], 'a36Title');
+            }
           });
         });
       },
@@ -145,38 +208,87 @@
       /* ---- 37: the square's area -------------------------------------------------------- */
       function () {
         s.back = C.focusPart(s.pp[1], s.pp[0]);
-        s.q = C.question({ title: 'qShape', values: [25, 20, 10], right: 0,
-                           wrongs: { 1: 'a37Wrong20', 2: 'a37Wrong10' }, remind: 'a37Title' });
-        return K.say('a37Ask', null, function () { return s.q.show(); });
+        s.q = C.question({
+          title: 'qShape', values: [25, 20, 10], right: 0,
+          wrongs: { 1: 'a37Wrong20', 2: 'a37Wrong10' }, remind: 'a37Title',
+          cues: {
+            a37Wrong20: function () {
+              return [
+                ['That is the perimeter', [s.pp[1]], function () { return rim(s.pp[1]); }],
+                ['side × side', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]
+              ];
+            },
+            a37Wrong10: function () {
+              return [['5 + 5', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]];
+            }
+          }
+        });
+        return K.sayWith('a37Ask', null, [
+          ['this square', function () { return [s.pp[1], s.m.side].concat(asked(s.q)); }, null, { ink: 'green' }]
+        ], function () { return s.q.show(); });
       },
       function () { return s.q.ask(); },
       function () {
         var c = s.pp[1].centre();
         K.burstAt(c.x, c.y);
-        return K.say('a37Right', 'yes', function () { return s.back(); });
+        return K.sayWith('a37Right', 'yes', [
+          ['5 × 5', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }],
+          ['= 25 cm²', function () { return [s.pp[1]].concat(s.sqWords); }, function () {
+            var a = areaIn(s, s.pp[1], 5, 5, 25);
+            s.sqWords = a.words;
+            return a.shown;
+          }, { ink: 'green' }]
+        ], function () { return s.back(); });
       },
       function () { return K.handOver(); },
 
       /* ---- 38: the whole shape ---------------------------------------------------------- */
       function () {
-        return K.say('a38Ask', null, function () {
-          return K.seq([
-            function () { return s.q.away(); },
-            function () {
-              var a = areaIn(s, s.pp[1], 5, 5, 25);
-              s.sqWords = a.words;
-              s.pp.forEach(function (p) { p.g.classList.add('is-soft'); });
-              s.q = C.question({ title: 'qWhole', values: [70, 20, 38], right: 0,
-                                 wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd' }, remind: 'a38Title' });
-              return Promise.all([a.shown, s.q.show()]);
-            }
-          ]);
+        function totals() { return [s.rectWords[1], s.sqWords[1]]; }
+        return K.sayWith('a38Ask', null, [
+          ['the whole shape', function () { return s.pp.concat([s.words, s.cutLine]).concat(asked(s.q)); }, function () {
+            s.pp.forEach(function (p) { p.g.classList.add('is-soft'); });
+          }]
+        ], function () {
+          return s.q.away().then(function () {
+            s.q = C.question({
+              title: 'qWhole', values: [70, 20, 38], right: 0,
+              wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd' }, remind: 'a38Title',
+              cues: {
+                wSubtracted: function () {
+                  return [['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                    return anim(B.markPulse(totals(), 1));
+                  }]];
+                },
+                wPerimAdd: function () {
+                  return [
+                    ['That is the perimeter', function () { return [s.wBound]; }, function () {
+                      if (!s.wBound) {
+                        s.wBound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
+                        s.wBound.setAttribute('d', G.pathOf(L.pts));
+                      }
+                      return anim(B.fadeIn([s.wBound], 0.3));
+                    }],
+                    ['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                      return Promise.all([anim(B.fadeTo([s.wBound], 0, 0.3)), anim(B.markPulse(totals(), 1))]);
+                    }]
+                  ];
+                }
+              }
+            });
+            return s.q.show();
+          });
         });
       },
       function () { return s.q.ask(); },
       function () {
         K.burstAt(L.C.x, L.C.y + 40);
-        return K.say('a38Right', 'yes');
+        return K.sayWith('a38Right', 'yes', [
+          ['45 + 25', function () { return s.pp.concat([s.rectWords[1], s.sqWords[1]]); }, function () {
+            return anim(B.markPulse([s.rectWords[1], s.sqWords[1]], 1));
+          }],
+          ['= 70 cm²', function () { return s.pp.concat([s.words]).concat(asked(s.q)); }]
+        ]);
       },
       function () { return K.handOver(); },
 
@@ -192,25 +304,30 @@
         var total = C.markUp(r2, T('exprEqCm2', { n: 70 }), [{ s: T('unitCm2', { n: 70 }), cls: 'hot' }]);
         M.set(nums, { opacity: 0 });
         M.set(r2, { opacity: 0 });
-        /* the card, then the two areas flown into it, then (once they are in
-           and the line has reached "is 70") the total */
-        var flown = K.seq([
-          function () { return anim(B.cardIn(plate)); },
-          function () {
-            return anim(C.fly('45', s.rectWords[1].at, nums[0], function () { M.set(nums[0], { opacity: 1 }); }));
-          },
-          function () {
-            return anim(C.fly('25', s.sqWords[1].at, nums[1], function () { M.set(nums[1], { opacity: 1 }); }));
-          }
+        /* the card and the rectangle's 45 flown into it as "45" is said,
+           the square's 25 on "plus 25", the total on "is 70" */
+        var f45 = null, f25 = null;
+        return K.sayWith('a39Total', null, [
+          ['45', function () { return [s.pp[0], s.rectWords[1], plate]; }, function () {
+            f45 = anim(B.cardIn(plate)).then(function () {
+              return anim(C.fly('45', s.rectWords[1].at, nums[0], function () { M.set(nums[0], { opacity: 1 }); }));
+            });
+            return f45;
+          }, { ink: 'blue' }],
+          ['plus 25', function () { return [s.pp[1], s.sqWords[1], plate]; }, function () {
+            f25 = Promise.resolve(f45).then(function () {
+              return anim(C.fly('25', s.sqWords[1].at, nums[1], function () { M.set(nums[1], { opacity: 1 }); }));
+            });
+            return f25;
+          }, { ink: 'green' }],
+          ['is 70', [plate], function () {
+            return Promise.all([f45, f25]).then(function () { return anim(B.rowIn(r2)); })
+                          .then(function () { return anim(C.beat(total, 2)); });
+          }],
+          ['The area of the composite', function () { return s.pp.concat([plate]); }, function () {
+            return anim(B.partPulse([s.pp[0].edge, s.pp[1].edge], 1));
+          }]
         ]);
-        var ends = K.onPhrase('a39Total', 'is 70', function () {
-          return flown.then(function () { return anim(B.rowIn(r2)); })
-                      .then(function () { return anim(B.glowText(total, 2)); });
-        });
-        var pulse = K.onPhrase('a39Total', 'The area of the composite', function () {
-          return anim(B.partPulse([s.pp[0].edge, s.pp[1].edge], 1));
-        });
-        return K.say('a39Total').then(function () { return Promise.all([flown, ends, pulse]); });
       },
       function () { K.celebrate(); return K.handOver(); }
     ]);
