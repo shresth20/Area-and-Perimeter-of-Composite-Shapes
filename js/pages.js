@@ -13,7 +13,7 @@
  *
  * The sections (js/s1-*.js ...) register through Pages.addSection and speak
  * through the kit handed to them (Pages.kit): the header line, the beats
- * timed to a phrase in it, the page that turns itself, the activities, the
+ * timed to a phrase in it, the Next button that ends a page, the activities, the
  * board's housekeeping.
  *
  * The spotlight: as a line names a thing, that thing is lit, the rest of the
@@ -61,7 +61,7 @@
       prompt: prompt, promptText: $('promptText'),
       rules: Array.prototype.slice.call(prompt.querySelectorAll('.prompt__rule')),
       stage: $('stage'), figure: $('figure'), layer: $('layer'), burst: $('figBurst'),
-      tray: $('tray'), gate: $('gate'),
+      tray: $('tray'), gate: $('gate'), nextBtn: $('nextBtn'),
       endActions: $('endActions'), replayBtn: $('replayBtn')
     };
   }
@@ -843,15 +843,43 @@
   function lessonOver() { lessonLive = false; }
 
   /* ======================================================================
-   * The end of a page
+   * The end of a page: Next
    * ======================================================================
-     There is no Next button to press: a page turns itself. Once its last
-     line has been said and its last mark drawn, the whole board comes back
-     from the spotlight and is held, finished, for AUTO_TURN to be looked
-     at; then the lesson moves on. */
+     Every page -- each explanation and each activity -- ends on the Next
+     button. Once its last line has been said and its last mark drawn, the
+     whole board comes back from the spotlight, Next pops in at the panel's
+     foot (and breathes once it is in), and the lesson waits for it to be
+     pressed. A dev-bar Skip runs on to here and stops: Flow.once waits for
+     a real press. autoTurn, below, is the page that turns itself, for
+     anything that ever wants one. */
   function handOver() {
     unspot();
-    return autoTurn();
+    var btn = dom.nextBtn;
+    note(at, page);
+    announce();
+    if (seek > 0) {
+      seek--;
+      turned();
+      if (!seek) Flow.resume();
+      return Promise.resolve();
+    }
+    yourTurn();
+    Flow.resume();
+    gateOpen();
+    M.button3d(btn, { edge: 5 });
+    var waiting = true;
+    btn.classList.remove('is-waiting');
+    var pop = Beats.controlIn(btn);
+    quiet(Flow.anim(pop).then(function () { if (waiting) btn.classList.add('is-waiting'); }));
+    return Flow.once(btn).then(function () {
+      waiting = false;
+      btn.classList.remove('is-waiting');
+      if (pop && pop.progress) pop.progress(1);
+      Beats.sfx('click');
+      if (global.GameAudio && global.GameAudio.wake) global.GameAudio.wake();
+      turned();
+      return Flow.anim(Beats.controlOut(btn));
+    }).then(function () { gateClose(); }, function (e) { waiting = false; gateClose(); throw e; });
   }
   function autoTurn(ms) {
     note(at, page);
@@ -1289,13 +1317,15 @@
     dom.tag.classList.remove('is-on');
     dom.tagText.textContent = '';
     dom.endActions.setAttribute('hidden', '');
+    dom.nextBtn.setAttribute('hidden', '');
+    dom.nextBtn.classList.remove('is-waiting');
     clearPrompt();
     resetFigure();
     resetLayer();
     resetTray();
     var conf = dom.clip.querySelector('.confetti');
     if (conf) conf.parentNode.removeChild(conf);
-    M.set([dom.tag, dom.prompt, dom.promptText, dom.replayBtn, dom.figure, dom.layer],
+    M.set([dom.tag, dom.prompt, dom.promptText, dom.replayBtn, dom.nextBtn, dom.figure, dom.layer],
           { clearProps: 'opacity,transform,filter' });
     anchor(dom.tag, ANCHORS.centre);
   }

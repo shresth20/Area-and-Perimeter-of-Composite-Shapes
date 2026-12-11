@@ -114,7 +114,7 @@
        something to place. There the skip ENDS -- fast off, full speed
        again -- and the beat is put in front of the learner properly, so a
        skip never does the learner's part for them. (The end of a page is
-       not a wait on a person: the page turns itself, pages.js handOver.) */
+       such a wait too: its Next button, pages.js handOver.) */
     if (fast) {
       if (o.auto) return Promise.resolve(null);
       resume();

@@ -91,7 +91,7 @@
   /* ---- marks ------------------------------------------------------------------ */
 
   /* A straight mark: a base, a height, an extension. o.cls: 'is-base',
-     'is-height' (dotted), 'is-ext' (dashed), 'is-diag', ... */
+     'is-height' (dashed), 'is-ext' (dashed), 'is-diag', ... */
   function line(host, a, b, o) {
     o = o || {};
     var p = el('path', { 'class': 'tg__line' + (o.cls ? ' ' + o.cls : ''), d: seg(a, b) }, host);

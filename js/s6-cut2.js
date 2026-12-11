@@ -229,7 +229,7 @@
       /* ---- 46: the same area, whichever way we cut ---------------------------------------- */
       function () {
         var out = s.q.away();
-        var card = K.piece('plate', 720, 212);
+        var card = K.piece('plate', C.COL_X, 212);
         var v = K.h('div', 'plate__head', card);
         v.textContent = T('lblCutVColon');
         var vRow = sumRow(card, 45, 25, 70);

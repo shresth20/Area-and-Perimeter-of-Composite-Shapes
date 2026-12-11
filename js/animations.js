@@ -98,10 +98,10 @@
     return tl;
   }
 
-  /* ---- a dotted or dashed line, drawn ---------------------------------------
-     A dotted line cannot be drawn with the dash trick -- the trick IS a dash
+  /* ---- a dashed line, drawn ---------------------------------------------------
+     A dashed line cannot be drawn with the dash trick -- the trick IS a dash
      pattern -- so it is drawn through a mask: a solid, wider path over the
-     same line is stroked out from its start, and the dots show wherever it
+     same line is stroked out from its start, and the dashes show wherever it
      has reached. The mask lives in the picture's own defs, in the line's
      user space, so it follows the line if its group is moved. */
   var masks = 0;
@@ -130,7 +130,7 @@
   }
   /* silent: no pencil tapping along it (it appears at once under reduced
      motion, and what lands after it is the one sound) */
-  function drawDotted(line, seconds, ease, silent) {
+  function drawDashed(line, seconds, ease, silent) {
     M.set(line, { opacity: 1 });
     var reveal = maskFor(line);
     var tl = M.timeline({ revert: function () { undash([reveal]); } });
@@ -730,7 +730,7 @@
     sfx: sfx, pop: pop, ringing: ringing,
     /* every clip, for the loader to fetch before the lesson starts */
     sounds: function () { return S ? S.urls() : []; },
-    stroke: stroke, undash: undash, pathLength: pathLength, growLine: growLine, drawDotted: drawDotted, pencil: pencil,
+    stroke: stroke, undash: undash, pathLength: pathLength, growLine: growLine, drawDashed: drawDashed, pencil: pencil,
     drawPoly: drawPoly, showPoly: showPoly, fadePoly: fadePoly, putPoly: putPoly,
     squareIn: squareIn, arcsIn: arcsIn, markPulse: markPulse, arrowIn: arrowIn, tagLabel: tagLabel, measureIn: measureIn,
     labelsIn: labelsIn, popIn: popIn, fadeIn: fadeIn, fadeTo: fadeTo, marksOut: marksOut,

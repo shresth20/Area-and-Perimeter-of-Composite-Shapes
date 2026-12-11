@@ -26,6 +26,7 @@
   aspect-ratio: 1672 / 941;
   width: min(100vw, calc(100vh * 1672 / 941));
   transform: translate(-50%, -50%);
+  container-type: inline-size;      /* 1cqw = 1% of it: the title's sizes */
 }
 
 .welcome__sign,
@@ -39,13 +40,65 @@
   -webkit-user-drag: none;
 }
 
-/* ---- the title sign ----------------------------------------------------------- */
-
-.welcome__title { margin: 0; }
+/* ---- the title sign -----------------------------------------------------------
+   One piece that drops in (js/welcome.js): the board, drawn as shapes
+   (assets/images/welcome/sign.svg), and the title over its wood as live
+   text in the game's font, so both stay sharp at any size. The title's own
+   text only holds the place (and is what screen readers read); it is drawn
+   as two layers of the same words from data-text, which i18n fills from the
+   same key: behind (::before), a dark red-brown outline with a solid step
+   under it; in front (::after), the cream face, lit at the top and warm at
+   the foot of every row (its gradient repeats once per line). */
 .welcome__sign {
   --x: 236; --y: 70; --w: 1200; --h: 451;
+  margin: 0;
   display: block;
   pointer-events: none;
+}
+.welcome__board {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.welcome__name {
+  --line: 1.06em;
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 80%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 5.5cqw;
+  line-height: var(--line);
+  letter-spacing: .006em;
+  text-align: center;
+  text-wrap: balance;
+  color: transparent;
+  user-select: none;
+}
+.welcome__name::before,
+.welcome__name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.welcome__name::before {
+  color: #7c1e0c;
+  -webkit-text-stroke: .95cqw #7c1e0c;
+  filter:
+    drop-shadow(0 .42cqw 0 #561205)
+    drop-shadow(0 .7cqw .45cqw rgba(60, 12, 0, .3));
+}
+.welcome__name::after {
+  color: transparent;
+  background: linear-gradient(180deg, #fffefa 0%, #fff6dc 42%, #ffe2a3 78%, #ffd07a 100%) 0 0 / 100% var(--line) repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 /* ---- Play ---------------------------------------------------------------------
@@ -75,13 +128,12 @@
   display: block;
   pointer-events: none;
 }
-/* play.webp is the ring with a few pixels of its own shading round it */
+/* play.svg: the ring, the disc and the play mark, drawn as shapes */
 .welcome__pop img {
   position: absolute;
-  left: -1%;
-  top: -1%;
-  width: 102%;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   user-select: none;
   -webkit-user-drag: none;
 }

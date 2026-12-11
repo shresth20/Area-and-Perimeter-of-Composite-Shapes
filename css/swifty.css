@@ -45,18 +45,23 @@
 .intro[hidden] { display: none; }
 
 /* The ground: the window's own box (.intro is the board's; both are centred
-   on the window), so a place in it is a place in the winter scene, whose
-   snow covers the window's lowest quarter at every shape the game runs in.
+   on the window), so a place in it is a place in the winter scene.
    --shot-w: the film's frame's width -- 60% of the window, never more than
    a 16:9 window's 60% of its height, so a very wide window never makes it
-   tall. --shot-top: its top, so its ground line (274 of its 300 px) is 86%
-   of the way down the window, on the snow; 0.3806 = (274 / 300) x
-   (300 / 720), the ground line's depth per width. --film-mid: the landed
-   Swifty's middle, across the frame (js/swifty.js sets it from the film's
-   table; this is the same, should it not). */
+   tall. --ground: the film's ground line, 80.5% of the way down the winter
+   scene (--bd-h: its height, cover-fitted and centred as css/backdrop.css
+   has it) -- on its snow, just in front of the row of pines, so Swifty and
+   the bubble over him stand near the window's middle -- and never below
+   90% of the window. --shot-top: the frame's top, so its ground line (274
+   of its 300 px) is on --ground; 0.3806 = (274 / 300) x (300 / 720), the
+   ground line's depth per width. --film-mid: the landed Swifty's middle,
+   across the frame (js/swifty.js sets it from the film's table; this is
+   the same, should it not). */
 .intro__ground {
   --shot-w: min(60vw, 106.7vh);
-  --shot-top: calc(86% - var(--shot-w) * .3806);
+  --bd-h: max(100vh, calc(100vw * 941 / 1672));
+  --ground: min(90vh, calc(50vh + var(--bd-h) * .305));
+  --shot-top: calc(var(--ground) - var(--shot-w) * .3806);
   --film-mid: .3132;
   position: absolute;
   left: calc(50% - 50vw);
@@ -124,31 +129,42 @@
 }
 .say .type-ghost,
 .say .type { white-space: pre-wrap; text-align: left; }
-.intro__bubble { max-width: 42cqw; }
+/* the opening's bubble stands over Swifty (js/swifty.js placeBubble), so it
+   pops in from its foot's middle, where its tail is */
+.intro__bubble { max-width: 42cqw; transform-origin: 50% 100%; }
 
 /* Once js/swifty.js has given the bubble its frame (.has-frame), the frame
    draws its look instead, so it can hug the rows said so far and grow a row
    at a time. The border keeps its width, unseen, for the layout. */
 .say.has-frame {
+  --bw: 10;
+  --bh: 6;
+  --fw: 10;
+  --fh: 6;
   border-color: transparent;
   background: none;
   box-shadow: none;
 }
+/* the words lowered into the frame: the rows begun sit in it, at the
+   bubble's foot, and glide up as a new row opens over them */
+.say.has-frame .say__text {
+  transform: translateY(calc((var(--bh) - var(--fh)) * 1cqw));
+}
 
-/* The frame: nine pieces behind the words, on the bubble's border box,
-   --fw x --fh in size (numbers in cqw, written by js/swifty.js). The
+/* The frame: nine pieces behind the words, --fw x --fh in size (numbers in
+   cqw, written on the bubble by js/swifty.js), at the foot of the bubble's
+   border box (--bw x --bh, the whole sentence) and centred across it. The
    corners only move. The four edges stretch along their length only, the
    cream between them both ways; each is drawn bigger than any bubble and
    scaled down to fit, so it stays crisp, and runs .1cqw under the corners,
    so no seam shows. The cream: white along the top, warm along the bottom,
    the gradient between. Its shadows are the bubble's own. */
 .say-frame {
-  --fw: 10;
-  --fh: 6;
   position: absolute;
   inset: -.26cqw;
   z-index: -1;
   pointer-events: none;
+  transform: translate(calc((var(--bw) - var(--fw)) * .5cqw), calc((var(--bh) - var(--fh)) * 1cqw));
   filter:
     drop-shadow(0 .4cqw 0 rgba(168, 116, 15, .3))
     drop-shadow(0 1cqw 2cqw rgba(20, 30, 80, .22));
@@ -237,6 +253,14 @@
   pointer-events: none;
 }
 .say-tail__fill { fill: #fff; }
+/* under a bubble its tail meets the bubble's warm foot, so it is that cream */
+.say-tail--down .say-tail__fill { fill: #fff8ec; }
+/* the opening's tail: under the bubble's middle, its tip (14/40 across it)
+   on the middle, pointing down at Swifty's hat */
+.intro__bubble .say-tail--down {
+  left: calc(50% - 2.6cqw * .35);
+  top: calc(100% - .2cqw);
+}
 .say-tail__edge {
   fill: none;
   stroke: var(--gold);
@@ -313,6 +337,7 @@
 .prompt__text .type-ghost,
 .prompt__text .type { text-align: left; text-wrap: pretty; }
 .prompt .say-tail { left: -1.78cqw; top: .55cqw; width: 1.95cqw; height: 1.95cqw; }
+.prompt .say-tail--down { display: none; }
 
 /* a right answer said: the tablet's edge turns green; a wrong one, amber */
 .prompt.is-yes { border-color: var(--right); }
@@ -327,6 +352,36 @@
   width: 8.4cqw;
   aspect-ratio: 1;
   pointer-events: none;
+}
+
+/* ---- the end: Swifty in the middle of the panel, big, his tablet over him
+   (js/swifty.js finale; js/s7-summary.js puts Play again under his feet).
+   The row becomes a centred column: the tablet first, its tail turned
+   down at his hat, then Swifty. The tail's tip is 2.1cqw under the tablet;
+   his hat is the gap plus 9% of his 19cqw cell under it, so the two never
+   touch. Laid out to sit in the cream's middle with Play again under it. */
+.lesson.is-finale .speaker {
+  top: 14cqw;
+  flex-direction: column;
+  align-items: center;
+  gap: .9cqw;
+  max-width: 80cqw;
+}
+.lesson.is-finale .prompt {
+  order: 0;
+  margin-top: 0;
+  max-width: 64cqw;
+  transform-origin: 50% 100%;
+}
+.lesson.is-finale .prompt__text { font-size: 2.05cqw; }
+.lesson.is-finale .perch { order: 1; width: 19cqw; }
+.lesson.is-finale .prompt .say-tail--left { display: none; }
+.lesson.is-finale .prompt .say-tail--down {
+  display: block;
+  left: calc(50% - 2.2cqw * .35);
+  top: calc(100% - .14cqw);
+  width: 2.2cqw;
+  height: 2.2cqw;
 }
 
 @media (prefers-reduced-motion: reduce) {

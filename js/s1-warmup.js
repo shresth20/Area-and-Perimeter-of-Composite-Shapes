@@ -125,7 +125,7 @@
             return K.seq([
               function () {
                 M.set(s.piece.fill, { opacity: 0 });
-                return anim(B.drawDotted(s.piece.edge, 0.9));
+                return anim(B.drawDashed(s.piece.edge, 0.9));
               },
               function () { return anim(B.partPulse([s.piece.edge], 2)); }
             ]);

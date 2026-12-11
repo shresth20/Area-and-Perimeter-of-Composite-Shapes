@@ -11,7 +11,7 @@
  *                   8  the part of the rectangle above the square (9 - 5)
  *                   9  well done
  *   border          10 a square cut out of a 15 x 10 rectangle: 15, 10, the
- *                      3 cm and 2 cm gaps (dotted), the square's 6 cm
+ *                      3 cm and 2 cm gaps (dashed), the square's 6 cm
  *                   11 the border on the right (15 - 3 - 6)
  *                   12 the border at the bottom (10 - 2 - 6)
  *                   13 well done
@@ -222,21 +222,21 @@
         s.hollow = C.hollow(g, O, I, { tone: 'is-ice' });
         s.piece = G.poly(g, I, { tone: 'is-ice', cls: 'is-dashed' });
         /* its lengths: the outside's two sides, the two gaps from the edge to
-           the hole (dotted), the square's side -- and the two gaps asked */
+           the hole (dashed), the square's side -- and the two gaps asked */
         s.m15 = C.side(g, O[0], O[1], { text: cm(15), out: 'up' });
         s.m10 = C.side(g, O[0], O[3], { text: cm(10), out: 'left' });
-        s.m3 = C.side(g, P(O[0].x, midY), P(I[0].x, midY), { text: cm(3), out: 'up', dotted: true, gap: 20 });
-        s.m2 = C.side(g, P(midX, O[0].y), P(midX, I[0].y), { text: cm(2), out: 'right', dotted: true });
+        s.m3 = C.side(g, P(O[0].x, midY), P(I[0].x, midY), { text: cm(3), out: 'up', dashed: true, gap: 20 });
+        s.m2 = C.side(g, P(midX, O[0].y), P(midX, I[0].y), { text: cm(2), out: 'right', dashed: true });
         s.m6 = C.side(g, I[0], I[1], { text: cm(6), out: 'down' });
         s.m6v = C.side(g, I[0], I[3]);              /* the square's side going down: lit, never labelled */
-        s.qR = C.side(g, P(I[1].x, midY), P(O[1].x, midY), { text: T('qMark'), out: 'up', ask: true, dotted: true, gap: 20 });
-        s.qB = C.side(g, P(midX, I[2].y), P(midX, O[2].y), { text: T('qMark'), out: 'right', ask: true, dotted: true });
+        s.qR = C.side(g, P(I[1].x, midY), P(O[1].x, midY), { text: T('qMark'), out: 'up', ask: true, dashed: true, gap: 20 });
+        s.qB = C.side(g, P(midX, I[2].y), P(midX, O[2].y), { text: T('qMark'), out: 'right', ask: true, dashed: true });
         var hollow = function () { return [s.hollow, s.big, s.piece]; };
         return K.sayWith('m10Find', null, [
           ['A square is cut out', hollow, function () {
             return K.seq([
               function () { return anim(B.drawPoly(s.big, { time: 1.1 })); },
-              function () { M.set(s.piece.fill, { opacity: 1 }); return anim(B.drawDotted(s.piece.edge, 0.8)); },
+              function () { M.set(s.piece.fill, { opacity: 1 }); return anim(B.drawDashed(s.piece.edge, 0.8)); },
               function () {
                 M.set([s.white.fill, s.hollow.fill, s.hollow.edge, s.hollow.hole], { opacity: 1 });
                 M.set([s.big.fill, s.big.edge], { opacity: 0 });

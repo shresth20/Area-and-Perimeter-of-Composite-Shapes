@@ -22,6 +22,10 @@ Cleaning, for every piece:
 The sky and the stars are not cut: the sky is a CSS gradient sampled from
 the finished picture, and the stars are drawn and twinkled by js/sky.js.
 
+The cuts come out at the sheet's own small size, which looks soft on a
+large or Retina screen: after cutting, run tools/upscale_art.py once over
+assets/images/backdrop/*.webp (the committed layers have been, at 3x).
+
 Its output is committed, so the game never needs it to play.
 """
 import os

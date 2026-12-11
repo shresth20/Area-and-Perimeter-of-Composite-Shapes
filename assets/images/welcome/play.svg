@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<!-- The welcome page's Play button, drawn as shapes so it stays sharp at any
+     size: a gold ring, a glossy green disc, and a cream play mark with a
+     soft step under it. css/welcome.css lays it in .welcome__pop. -->
+<defs>
+  <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff09a"/><stop offset=".35" stop-color="#fcca3f"/>
+    <stop offset=".75" stop-color="#f0a11d"/><stop offset="1" stop-color="#c9790c"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b8700b"/><stop offset="1" stop-color="#ffd25a"/>
+  </linearGradient>
+  <radialGradient id="disc" cx=".5" cy=".36" r=".68">
+    <stop offset="0" stop-color="#7fe35c"/><stop offset=".45" stop-color="#33a92e"/>
+    <stop offset=".85" stop-color="#1a7d22"/><stop offset="1" stop-color="#11621a"/>
+  </radialGradient>
+  <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#fff1d0"/><stop offset="1" stop-color="#ffdca0"/>
+  </linearGradient>
+</defs>
+<!-- the gold ring, its dark edge, and its light along the top -->
+<circle cx="110" cy="110" r="105" fill="url(#ring)" stroke="#94560a" stroke-width="3.5"/>
+<path d="M30 92 A82 82 0 0 1 190 92" fill="none" stroke="#fff7c8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<!-- the ring's inner bevel, then the green disc in it -->
+<circle cx="110" cy="110" r="86" fill="url(#rim)"/>
+<circle cx="110" cy="110" r="80" fill="url(#disc)" stroke="#0e5516" stroke-width="2.5"/>
+<!-- the gloss across the disc's top, and a glint -->
+<path d="M50 96 C52 58 82 40 110 40 C138 40 168 58 170 96 C150 84 132 80 110 80 C88 80 70 84 50 96 Z" fill="url(#gloss)"/>
+<circle cx="72" cy="70" r="7" fill="#fff" opacity=".85"/>
+<circle cx="88" cy="58" r="3.5" fill="#fff" opacity=".7"/>
+<!-- the play mark: a rounded triangle, its step under it -->
+<path d="M93 77 L93 147 L151 112 Z" transform="translate(0 6)" fill="#0b4a12" stroke="#0b4a12" stroke-width="18" stroke-linejoin="round" opacity=".45"/>
+<path d="M93 77 L93 147 L151 112 Z" fill="url(#cream)" stroke="url(#cream)" stroke-width="18" stroke-linejoin="round"/>
+</svg>

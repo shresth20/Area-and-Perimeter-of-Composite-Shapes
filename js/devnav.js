@@ -19,8 +19,8 @@
  * it would really have opened on.
  *
  * Skip is the lesson's own Flow.skip(): the rest of THIS page plays itself
- * out in a handful of frames and stops at its end, which is held for its
- * usual moment before the page turns itself.
+ * out in a handful of frames and stops at its end: its Next button, which
+ * waits for a real press.
  *
  * How many pages a scene has cannot be known before it is played -- a scene
  * that hands over inside a loop decides it as it goes -- so the list is

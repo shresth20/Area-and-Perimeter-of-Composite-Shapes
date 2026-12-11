@@ -11,7 +11,7 @@
  *   C.side(host, a, b, o)       a length: its words beside its side, the
  *                               side lit while it is named -- C.sideIn,
  *                               C.sideRest, C.sideLight, C.sideText;
- *                               o.dotted: a gap across a shape
+ *                               o.dashed: a gap across a shape
  *   C.beat(els, times)          words in a card beating, crisp (no glow)
  *   C.measuresL(host, s, o)     the L's lengths, made with C.side
  *   C.zone(host, pts, tone)     a region picked out while it is named;
@@ -38,6 +38,13 @@
   var G = global.Geo, B = global.Beats, M = global.Motion, Flow = global.Flow, W = global.W;
   var K = global.Pages.kit;
   var P = G.P;
+
+  /* The column on the board's right, beside a shape that stands on the left
+     (the L of the area pages ends, with its lengths, near x = 515): its
+     centre and its width, in figure units. A key-idea card, a question's
+     title and its answers, and the plates of working are all centred on it
+     and as wide as it, so they line up on both sides. */
+  var COL_X = 755, COL_W = 420;
   function T(k, r) { return global.T(k, r); }
   function anim(a) { return Flow.anim(a); }
   function quiet(p) { if (p && p.catch) p.catch(function () {}); return p; }
@@ -75,9 +82,9 @@
        o.text; o.out: 'up' | 'down' | 'left' | 'right', the side of the edge
      the words sit on (default 'up'); o.gap: how far out; o.at, o.anchor:
      the words set somewhere else; o.ask: a question mark, larger and
-     orange; o.dotted: a gap across a shape (from its edge to a hole)
-     rather than an edge of it -- a dotted line, drawn once and kept.
-       Hands back { g, line, label, a, b, at, home, dotted, parts() }: a g
+     orange; o.dashed: a gap across a shape (from its edge to a hole)
+     rather than an edge of it -- a dashed line, drawn once and kept.
+       Hands back { g, line, label, a, b, at, home, dashed, parts() }: a g
      and a label as Geo.measure's, so the spotlight lights it (and its side
      with it), partPulse breathes its .line, and the label beats take it. */
   var OUTS = { up: [0, -1, 'middle'], down: [0, 1, 'middle'], left: [-1, 0, 'end'], right: [1, 0, 'start'] };
@@ -86,12 +93,12 @@
     var out = OUTS[o.out] || OUTS.up;
     var level = out[0] === 0;                     /* the words above or below the side */
     var gap = o.gap != null ? o.gap : level ? 24 : 14;
-    var g = G.el('g', { 'class': 'tg__len' + (o.dotted ? ' is-gap' : '') + (o.cls ? ' ' + o.cls : '') }, host);
+    var g = G.el('g', { 'class': 'tg__len' + (o.dashed ? ' is-gap' : '') + (o.cls ? ' ' + o.cls : '') }, host);
     var ln = G.el('path', { 'class': 'tg__len-line', d: G.seg(a, b) }, g);
     var home = o.at || G.add(G.mid(a, b), P(out[0] * gap, out[1] * gap));
     /* a question mark is bigger: set a little further out, clear of the side */
     var at = o.ask && level && !o.at ? G.add(home, P(0, out[1] * 6)) : home;
-    var m = { g: g, line: ln, label: null, a: a, b: b, home: home, at: at, dotted: !!o.dotted };
+    var m = { g: g, line: ln, label: null, a: a, b: b, home: home, at: at, dashed: !!o.dashed };
     if (o.text != null) {
       m.label = G.label(g, o.text, at, { cls: 'is-measure' + (o.ask ? ' is-ask' : ''), anchor: o.anchor || out[2] });
     }
@@ -119,7 +126,7 @@
   /* A length named, slowly enough to follow, one thing after another: its
      side is drawn along in orange from one end to the other (and left
      lit), the pencil heard along it; once the line is whole, a moment's
-     pause; then a pop, and its number pops in beside it. A dotted gap is
+     pause; then a pop, and its number pops in beside it. A dashed gap is
      drawn dot by dot the same way. o.time: the draw, in seconds -- else
      the pen's own pace, so a long side takes a little longer than a short
      one, but never less than DRAW_MIN nor more than DRAW_MAX. */
@@ -135,7 +142,7 @@
     var still = M.reducedMotion();     /* drawn at once: the pop is the one sound */
     var tl = M.timeline({ revert: function () { B.undash([m.line]); } });
     tl.call(function () { light(m, true); }, null, 0);
-    if (m.dotted) tl.add(B.drawDotted(m.line, secs, 'sine.inOut', still), 0);
+    if (m.dashed) tl.add(B.drawDashed(m.line, secs, 'sine.inOut', still), 0);
     else {
       B.stroke(tl, m.line, 0, secs, 'sine.inOut');
       if (!still) B.pencil(tl, 0, secs, m.line);
@@ -909,18 +916,27 @@
      wrongs { index: key }, remind (key), x, y, w; cues { key: function
      giving K.sayWith's cues }: a wrong answer's reason, acted out on the
      figure as it is said. api.els(): the title and the answers, to light. */
+  /* The title and the answers share one column (COL_X, COL_W unless o.x,
+     o.w say otherwise): the title centred over it, the answers each the
+     column's full width, their words centred, so nothing sticks out on
+     either side. The answers start just under the title, however many rows
+     it takes. */
+  var Q_GAP = 22;          /* figure units from the title's foot to the first answer */
   function question(o) {
-    var x = o.x == null ? 575 : o.x, y = o.y == null ? 96 : o.y;
+    var x = o.x == null ? COL_X : o.x, y = o.y == null ? 96 : o.y;
+    var w = o.w == null ? COL_W : o.w;
     var api = { buttons: [] };
-    api.title = K.piece('opts-title', x, y, { anchor: 'topleft' });
+    api.title = K.piece('opts-title', x, y, { anchor: 'top', w: w });
     api.title.textContent = T(o.title);
     api.els = function () {
       return [api.title, api.buttons.length ? api.buttons[0].parentNode : null].filter(Boolean);
     };
     api.show = function () {
       var labels = o.values.map(function (n) { return T('unitCm2', { n: n }); });
+      var layer = K.dom().layer;
+      var tall = layer.clientHeight ? api.title.offsetHeight / layer.clientHeight * K.VB_H : 52 - Q_GAP;
       var t = anim(B.cardIn(api.title));
-      return Promise.all([t, K.offerChoices(labels, { x: x, y: y + 52, w: o.w == null ? 290 : o.w })])
+      return Promise.all([t, K.offerChoices(labels, { x: x - w / 2, y: y + tall + Q_GAP, w: w })])
         .then(function (r) { api.buttons = r[1]; });
     };
     api.ask = function () {
@@ -1023,6 +1039,7 @@
     zone: zone, zoneIn: zoneIn, zoneOut: zoneOut, flashZones: flashZones,
     emph: emph, idea: idea, sumCard: sumCard, fly: fly, clientOf: clientOf, figOf: figOf,
     dragSnap: dragSnap, tapSides: tapSides, joinPoints: joinPoints, tapPart: tapPart,
-    markUp: markUp, cutParts: cutParts, question: question, focusPart: focusPart, centreOf: centreOf, bottomOf: bottomOf, areaL: areaL
+    markUp: markUp, cutParts: cutParts, question: question, focusPart: focusPart, centreOf: centreOf, bottomOf: bottomOf, areaL: areaL,
+    COL_X: COL_X, COL_W: COL_W
   };
 })(window);

@@ -87,7 +87,6 @@
             <g id="figArea"></g>
             <g id="figCut2"></g>
             <g id="figSum"></g>
-            <g id="figEnd"></g>
             <g id="figBurst"></g>
           </svg>
           <div class="layer" id="layer"></div>
@@ -96,6 +95,13 @@
 
         <!-- confetti falls in here, inside the board's cream panel -->
         <div class="board-clip" id="boardClip" aria-hidden="true"></div>
+
+        <!-- Next: every page ends by waiting for it (js/pages.js handOver),
+             at the panel's foot on the right -->
+        <button class="next-btn" id="nextBtn" type="button" hidden>
+          <span data-i18n="btnNext">btnNext</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.8 L16.2 12 L9 19.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
 
         <!-- the end -->
         <div class="end-actions" id="endActions" hidden>
@@ -140,14 +146,18 @@
   <section class="welcome" id="welcome" hidden>
     <!-- the title and Play, fitted inside the window so neither is ever cut -->
     <div class="welcome__front" id="welcomeFront">
-      <h1 class="welcome__title">
-        <img class="welcome__sign" id="welcomeSign" src="assets/images/welcome/sign.webp" alt="" data-i18n-attr="alt:titleHead" draggable="false" />
+      <!-- the title sign: its board drawn as shapes (sign.svg, sharp at any
+           size) and the title itself live text over the wood, from
+           locales.json; data-text feeds its outline layer (css/welcome.css) -->
+      <h1 class="welcome__sign" id="welcomeSign">
+        <img class="welcome__board" src="assets/images/welcome/sign.svg" alt="" draggable="false" />
+        <span class="welcome__name" data-i18n="titleHead" data-i18n-attr="data-text:titleHead">titleHead</span>
       </h1>
       <div class="welcome__playwrap" id="welcomePlayWrap">
         <span class="welcome__shadow" aria-hidden="true"></span>
         <span class="welcome__glow" aria-hidden="true"></span>
         <button class="welcome__play" id="welcomePlay" type="button" data-i18n-attr="aria-label:a11yPlay">
-          <span class="welcome__pop"><img src="assets/images/welcome/play.webp" alt="" draggable="false" /></span>
+          <span class="welcome__pop"><img src="assets/images/welcome/play.svg" alt="" draggable="false" /></span>
         </button>
       </div>
     </div>

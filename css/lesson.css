@@ -261,7 +261,7 @@
 .tg__line.is-bound-wrong { stroke: var(--wrong-face); stroke-width: 7.5; }
 .tg__line.is-cut    { stroke: var(--edge); stroke-width: 4; }
 .tg__line.is-join   { stroke: #9c9aaa; stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
-.tg__line.is-draft  { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 2 10; opacity: 1; }
+.tg__line.is-draft  { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 12 8; stroke-linecap: butt; opacity: 1; }
 .tg__line.is-cut-v  { stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
 .tg__mask { fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; }
 
@@ -322,13 +322,15 @@
   transition: opacity .2s ease-out, stroke-width .3s ease;
 }
 .tg__len-line.is-pulsing { --pulse-w0: 8; --pulse-w1: 12; }
-/* A gap across a shape (from its edge to the hole in it): dotted, drawn
-   once and kept -- in the lengths' own ink, orange while it is named. Its
-   opacity is the draw's (Beats.drawDotted), so it has no fade of its own. */
+/* A gap across a shape (from its edge to the hole in it): dashed (never
+   dotted: every broken line in the game is dashed), drawn once and kept --
+   in the lengths' own ink, orange while it is named. Its opacity is the
+   draw's (Beats.drawDashed), so it has no fade of its own. */
 .tg__len.is-gap > .tg__len-line {
   stroke: var(--measure);
   stroke-width: 5;
-  stroke-dasharray: 0 11;
+  stroke-dasharray: 12 8;
+  stroke-linecap: butt;
   transition: stroke .3s ease;
 }
 .tg__len.is-gap.is-lit > .tg__len-line,
@@ -420,7 +422,8 @@
   font-size: 2.05cqw;
   line-height: 1.2;
   color: var(--ink);
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
   opacity: 0;
 }
 .choice {
@@ -430,7 +433,7 @@
   appearance: none;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   min-height: 4.6cqw;
   padding: .16em 1em .22em;
   border: .17cqw solid var(--edge-line);
@@ -503,6 +506,7 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
   font-size: 2.15cqw;
   line-height: 1.25;
   text-align: center;
+  text-wrap: balance;
   color: var(--ink);
   opacity: 0;
 }
@@ -662,6 +666,54 @@ sup { font-size: .62em; line-height: 0; vertical-align: .62em; }
 .dropdown__item.is-focus { background: #fde9c0; color: var(--ink); }
 .dropdown__tick { width: .9em; height: .9em; display: none; flex: none; }
 .dropdown__btn.is-right .dropdown__tick { display: block; }
+
+/* ---- Next -------------------------------------------------------------------------
+   Every page ends on it (js/pages.js handOver). A blue 3D pill at the
+   panel's foot on the right, clear of the stage's content; blue, because
+   green and amber are kept for right and wrong. It pops in (Beats.controlIn),
+   then breathes on the separate `scale` property, so the breathing never
+   fights the pop's transform; never under reduced motion. */
+.next-btn {
+  --edge: .38cqw;
+  --sink: 0px;
+  position: absolute;
+  right: 6.4cqw;
+  bottom: 5.3cqw;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  padding: .22em .72em .28em 1.1em;
+  border: .2cqw solid #fff;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #5b97e6 0%, #3a72c4 52%, #2a5ca8 100%);
+  box-shadow:
+    0 var(--edge) 0 #1d4582,
+    0 calc(var(--edge) + .35cqw) 1cqw rgba(20, 40, 100, .28);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 2.1cqw;
+  line-height: 1.15;
+  color: #fff;
+  cursor: pointer;
+  translate: 0 var(--sink);
+  opacity: 0;
+  transition: filter .18s ease;
+}
+.next-btn[hidden] { display: none; }
+.next-btn:hover { filter: brightness(1.08); }
+.next-btn:focus-visible { outline: .22cqw solid var(--gold); outline-offset: .3cqw; }
+.next-btn svg { width: .95em; height: .95em; margin-top: .05em; }
+.next-btn.is-waiting { animation: next-breathe 1.8s ease-in-out infinite; }
+@keyframes next-breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-btn.is-waiting { animation: none; }
+}
 
 /* ---- Play again -------------------------------------------------------------------- */
 .end-actions {

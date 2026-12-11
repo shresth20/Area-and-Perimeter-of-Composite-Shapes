@@ -10,8 +10,8 @@
  *      middle; the sled runs on and out past the window's right edge
  *   2  as he lands, the sprite-sheet Swifty takes the film's Swifty's place,
  *      on the same spot at the same size, at once -- no cross-fade
- *   3  he waves and says hello in a speech bubble beside him, a sentence at
- *      a time
+ *   3  he waves and says hello in a speech bubble over him, its tail
+ *      pointing down at his hat, a sentence at a time
  *   4  he is gone: a little gather, and he shrinks away
  *   5  the board (the panel) comes in, and he pops up in its top-left corner
  *
@@ -21,6 +21,11 @@
  *   (#prompt), restyled in css/swifty.css, its tail pointing at him. He talks
  *   while a line is said, is happy at a right answer ('yes'), confused at a
  *   wrong one ('no'), celebrates with the confetti, and blinks in between.
+ *
+ * THE END -- Swifty.finale(), from js/s7-summary.js: he glides from his
+ *   corner to the middle of the panel and grows there, his tablet over him
+ *   (its tail turned down at his hat), and Play again comes in under his
+ *   feet. Any other scene puts him back in his corner at once.
  *
  * pages.js is hooked from outside, never edited:
  *   - Pages.kit.say / voiceOver / celebrate are wrapped for his moods;
@@ -257,20 +262,30 @@
    * The speech bubble and the speech tablet
    * ====================================================================== */
   var SVG = 'http://www.w3.org/2000/svg';
-  /* The tail on a bubble's left side, pointing at Swifty: white inside, the
-     bubble's gold edge round its two free sides. */
-  function addTail(box) {
-    if (box.querySelector('.say-tail')) return;
+  /* A bubble's tail, pointing at Swifty: white inside, the bubble's gold
+     edge round its two free sides. 'left' (the default): on the bubble's
+     left side, for Swifty beside it. 'down': under the bubble, its tip
+     14/40 of the way across, for Swifty below it -- the left one turned a
+     quarter round and mirrored, so the two are the same shape. */
+  var TAILS = {
+    left: ['M41 4 C31 11 15 20 2 26 C15 27 29 30 41 34 Z',
+           'M38 5.5 C29 12 15 20 2 26 C15 27 28 30 38 32.5'],
+    down: ['M36 -1 C29 9 20 25 14 38 C13 25 10 11 6 -1 Z',
+           'M34.5 2 C28 11 20 25 14 38 C13 25 10 12 7.5 2']
+  };
+  function addTail(box, dir) {
+    dir = dir || 'left';
+    if (box.querySelector('.say-tail--' + dir)) return;
     var svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('class', 'say-tail');
+    svg.setAttribute('class', 'say-tail say-tail--' + dir);
     svg.setAttribute('viewBox', '0 0 40 40');
     svg.setAttribute('aria-hidden', 'true');
     var fill = document.createElementNS(SVG, 'path');
     fill.setAttribute('class', 'say-tail__fill');
-    fill.setAttribute('d', 'M41 4 C31 11 15 20 2 26 C15 27 29 30 41 34 Z');
+    fill.setAttribute('d', TAILS[dir][0]);
     var edge = document.createElementNS(SVG, 'path');
     edge.setAttribute('class', 'say-tail__edge');
-    edge.setAttribute('d', 'M38 5.5 C29 12 15 20 2 26 C15 27 28 30 38 32.5');
+    edge.setAttribute('d', TAILS[dir][1]);
     svg.appendChild(fill);
     svg.appendChild(edge);
     box.insertBefore(svg, box.firstChild);
@@ -296,22 +311,28 @@
     if (!dom) return;
     if (bubbleSay) bubbleSay.clear();
     shape.gen++;
-    if (dom.frame && global.gsap) global.gsap.killTweensOf(dom.frame);
+    if (global.gsap) global.gsap.killTweensOf(dom.bubble, '--fw,--fh');
     dom.bubble.hidden = true;
     M.set([dom.bubble, dom.bubbleType], { clearProps: 'opacity,transform,filter' });
   }
 
   /* ---- the bubble's frame ----------------------------------------------------
-     The bubble hugs the words said so far: as wide as the sentence in it,
-     as tall as the rows begun. It grows a row at a time, downward (its top,
-     and the tail at Swifty's face, stay put), just before each row's first
-     word comes; from one sentence to the next it eases to the new one's
-     shape. Its look -- the gold edge, the round corners, the cream, the
-     shadows -- is a frame of nine pieces behind the words (css/swifty.css):
-     the corners only move, the edges and the cream only stretch, so it
-     changes size by transforms alone and its corners never stretch. Its
-     size is two numbers on it, --fw and --fh, in board widths, so a resize
-     keeps it. */
+     The bubble stands over Swifty, its tail pointing down at his hat. It
+     hugs the words said so far: as wide as the sentence in it, as tall as
+     the rows begun. It grows a row at a time, UPWARD (its foot, and the
+     tail at Swifty's hat, stay put; the rows already in glide up to make
+     room), just before each row's first word comes; from one sentence to
+     the next it eases to the new one's shape, about the same middle. Its
+     look -- the gold edge, the round corners, the cream, the shadows -- is
+     a frame of nine pieces behind the words (css/swifty.css): the corners
+     only move, the edges and the cream only stretch, so it changes size by
+     transforms alone and its corners never stretch.
+       The bubble's box is laid out the whole sentence's size and stood on
+     its foot's middle (placeBubble). Four numbers on it, in board widths,
+     so a resize keeps them: --bw, --bh, the box (the whole sentence), set
+     at once; --fw, --fh, the frame (the rows begun), eased. The frame sits
+     at the box's foot, centred; the words are lowered by --bh - --fh, so
+     the rows begun are the ones in the frame. */
   var FRAME_PARTS = ['fill', 'top', 'bottom', 'left', 'right', 'tl', 'tr', 'bl', 'br'];
   var MORPH_S = 0.36;     /* s: from one sentence's shape to the next's */
   var GROW_S = 0.3;       /* s: a row opening */
@@ -337,14 +358,18 @@
     return f;
   }
 
-  /* The frame to a size, in cqw: eased there, or put there at once. */
+  /* The frame to a size, in cqw: eased there, or put there at once. The
+     numbers live on the bubble, so its frame and its words both read them;
+     only these two are ever stopped here, never the bubble's own pop. */
   function frameTo(w, h, secs, ease) {
-    var f = frameEl();
+    frameEl();
+    var b = dom.bubble;
     if (!secs) {
-      M.set(f, { '--fw': w, '--fh': h, overwrite: true });
+      if (global.gsap) global.gsap.killTweensOf(b, '--fw,--fh');
+      M.set(b, { '--fw': w, '--fh': h });
       return null;
     }
-    return M.to(f, { '--fw': w, '--fh': h, duration: M.dur(secs), ease: ease, overwrite: 'auto' });
+    return M.to(b, { '--fw': w, '--fh': h, duration: M.dur(secs), ease: ease, overwrite: 'auto' });
   }
 
   /* fn, run with the bubble laid out but unseen if it is shut: a shut
@@ -376,6 +401,7 @@
     shape.h = tops.map(function (t) { return (b.offsetHeight - (last - t)) / unit; });
     shape.row = row;
     shape.shown = 0;
+    M.set(b, { '--bw': shape.w, '--bh': b.offsetHeight / unit });
   }
 
   /* Typer's word hook: word i is due in `wait` ms. If it starts a row not
@@ -390,19 +416,25 @@
     }));
   }
 
-  /* The bubble beside Swifty, wherever the film has left him: just past his
-     wing, its tail at his face, and never past the window's foot (`tall`:
-     the bubble's height in px, once tallest has measured it). Set in board
-     widths, as the bubble's own sizes are. */
+  /* The bubble over Swifty, wherever the film has left him: its foot's
+     middle straight above his middle, its tail's tip just over his hat,
+     and never past the window's top (`tall`: the bubble's height in px,
+     once tallest has measured it). The point is set in board widths, as
+     the bubble's own sizes are; the box stands on it by xPercent / yPercent
+     (GSAP keeps those apart from the pop's scale), so a sentence of a new
+     size stays on the same point. */
+  var HAT = 0.09;          /* his hat's top, down his 512 px cell, in every frame */
+  var TAIL_GAP = 3.1;      /* cqw from the bubble's foot to his hat: the tail, and a breath */
   function placeBubble(tall) {
     var box = dom.intro.getBoundingClientRect();
     var cell = dom.slot.getBoundingClientRect();
     var unit = box.width / 100;
     if (!unit || !cell.width) return;
-    var top = cell.top + 0.2 * cell.width;
-    var floor = (global.innerHeight || box.bottom) * 0.97 - (tall || 0);
-    dom.bubble.style.left = cq((cell.left - box.left + 0.86 * cell.width) / unit + 1.4);
-    dom.bubble.style.top = cq((Math.min(top, floor) - box.top) / unit);
+    var foot = cell.top + HAT * cell.width - TAIL_GAP * unit;
+    var ceiling = (global.innerHeight || box.bottom) * 0.03 + (tall || 0);
+    dom.bubble.style.left = cq((cell.left + MID * cell.width - box.left) / unit);
+    dom.bubble.style.top = cq((Math.max(foot, ceiling) - box.top) / unit);
+    M.set(dom.bubble, { xPercent: -50, yPercent: -100 });
   }
 
   /* A sentence ends at . ! or ? before a space or the end (as in pages.js). */
@@ -413,8 +445,8 @@
   function plain(text) { return String(text).replace(/ /g, ' '); }
 
   /* The bubble's height in px with its tallest sentence in it: each one laid
-     out unseen, then put away. placeBubble keeps that foot above the
-     window's, so the bubble never grows past it. */
+     out unseen, then put away. placeBubble keeps its foot that far below
+     the window's top, so the bubble never grows past it. */
   function tallest(texts) {
     return unseen(function () {
       var h = 0;
@@ -517,14 +549,17 @@
   function watchSpeaker() {
     var row = dom.speaker;
     if (!row || !global.ResizeObserver) return;
-    var last = null, wide = 0;
+    var last = null, wide = 0, mode = false;
     new ResizeObserver(function () {
-      var now = row.offsetLeft, w = dom.board.offsetWidth;
-      var shift = last === null || w !== wide ? 0 : last - now;
+      var now = row.offsetLeft, w = dom.board.offsetWidth, fin = finaleOn();
+      /* a move into or out of the end's layout is not a new line, and in it
+         the column stays centred by itself: no glide */
+      var shift = last === null || w !== wide || fin !== mode ? 0 : last - now;
       last = now;
       wide = w;
+      mode = fin;
       if (Math.abs(shift) < 0.5) return;
-      if (!boardShown || Flow.isFast() || M.reducedMotion()) {
+      if (fin || !boardShown || Flow.isFast() || M.reducedMotion()) {
         M.set(row, { x: 0, overwrite: true });
         return;
       }
@@ -694,6 +729,56 @@
   }
 
   /* ======================================================================
+   * The end: Swifty in the middle of the panel
+   * ======================================================================
+     css/swifty.css .is-finale turns his row into a column in the panel's
+     middle: the tablet on top, its tail turned down at his hat, then
+     Swifty, big. He gets there whole -- measured where he stood and where
+     he now stands, then moved and grown back from the one to the other by a
+     single transform -- never faded and never in two places. finale()
+     resolves with the point just under his feet, in board widths (cqw from
+     the board's top-left), for Play again to stand on. */
+  var FINALE_S = 0.9;           /* s: the glide from the corner to the middle */
+  function finaleOn() { return !!(dom && dom.lesson.classList.contains('is-finale')); }
+  function footOf() {
+    var L = dom.lesson.getBoundingClientRect(), r = dom.perch.getBoundingClientRect();
+    var unit = L.width / 100 || 1;
+    return { x: (r.left + MID * r.width - L.left) / unit, y: (r.top + FEET * r.height - L.top) / unit };
+  }
+  function finale() {
+    if (!dom || !mascot) return Promise.resolve(null);
+    if (!onBoard()) boardUpNow();
+    var e = mascot.el;
+    M.set(e, { clearProps: 'transform' });
+    var from = e.getBoundingClientRect();
+    dom.lesson.classList.add('is-finale');
+    M.set(dom.speaker, { x: 0, overwrite: true });
+    var to = e.getBoundingClientRect();
+    if (!to.width || (Math.abs(from.left - to.left) < 1 && Math.abs(from.top - to.top) < 1)) {
+      return Promise.resolve(footOf());
+    }
+    sfx('whoosh', e, 0.7);
+    var tl = M.timeline({
+      willChange: e, willChangeValue: 'transform',
+      revert: function () { M.set(e, { clearProps: 'transform' }); }
+    });
+    tl.fromTo(e,
+      { x: from.left - to.left, y: from.top - to.top, scale: from.width / to.width, transformOrigin: '0% 0%' },
+      { x: 0, y: 0, scale: 1, duration: M.dur(FINALE_S), ease: 'power2.inOut' });
+    return anim(tl).then(function () {
+      M.set(e, { clearProps: 'transform' });
+      return footOf();
+    });
+  }
+  /* Back to his corner, at once (any scene but the end). */
+  function finaleOff() {
+    if (!finaleOn()) return;
+    dom.lesson.classList.remove('is-finale');
+    if (mascot) M.set(mascot.el, { clearProps: 'transform' });
+    M.set(dom.speaker, { x: 0, overwrite: true });
+  }
+
+  /* ======================================================================
    * Registration
    * ====================================================================== */
   function build() {
@@ -714,8 +799,9 @@
     /* built as Play is pressed, before anything fades the board up: the
        opening holds it away until its own turn (boardIn) */
     dom.board.classList.add('is-away');
-    addTail(dom.bubble);
+    addTail(dom.bubble, 'down');
     addTail(dom.prompt);
+    addTail(dom.prompt, 'down');           /* shown only on the end's layout */
     bubbleSay = Typer.create(dom.bubbleType, { fit: true });
     mascot = Mascot.create({ slot: dom.slot, idle: false });
     watchTablet();
@@ -733,6 +819,7 @@
   });
 
   Pages.onLevel(function (where) {
+    if (dom && where && where.name !== 'the end') finaleOff();
     if (!dom || !mascot || !where || where.name === 'hello') return;
     if (boardShown && onBoard() && dom.intro.hidden) return;
     boardUpNow();
@@ -740,6 +827,7 @@
 
   global.Swifty = {
     mascot: function () { return mascot; },
-    boardUp: boardUpNow
+    boardUp: boardUpNow,
+    finale: finale
   };
 })(window);

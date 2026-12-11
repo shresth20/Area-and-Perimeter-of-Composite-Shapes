@@ -92,7 +92,7 @@
             return anim(B.fadeTo([s.bound], 0, 0.45)).then(function () { return anim(sweep(s)); });
           }],
           ['the space inside', function () { return [s.shape, s.sweep, s.card]; }, function () {
-            s.card = C.idea(720, 200, 'cardArea', { w: 330 });
+            s.card = C.idea(C.COL_X, 200, 'cardArea', { w: C.COL_W });
             return anim(B.cardIn(s.card));
           }]
         ]);
@@ -296,7 +296,7 @@
       function () { return s.q.away(); },
       function () {
         s.pp.forEach(function (p) { p.g.classList.remove('is-soft'); });
-        var plate = K.piece('plate plate--centre', 720, 205);
+        var plate = K.piece('plate plate--centre', C.COL_X, 205);
         K.h('div', 'plate__head', plate).textContent = T('plateArea');
         var r1 = K.h('div', 'plate__row', plate);
         var nums = C.markUp(r1, T('exprEqSum', { a: 45, b: 25 }), [{ s: '45', cls: 'num' }, { s: '25', cls: 'num' }]);

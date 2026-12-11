@@ -3,10 +3,15 @@
  *   summary  the vertically cut shape slides in on the left, the
  *            horizontally cut one on the right; each sum card below its
  *            shape; "=" between them; both totals beat; the bottom line
- *   end      the shape with its perimeter and its area; Play again
+ *   end      only Swifty and Play again: the board is cleared, Swifty glides
+ *            from his corner to the middle of the panel (js/swifty.js
+ *            finale), celebrates and says well done in his tablet over
+ *            him, and Play again comes in under his feet. No recap of the
+ *            shape or its numbers.
  *
- * Every line is said with its cues (K.sayWith): what it names comes in, or
- * is lit, as it is heard, and the rest of the board steps back.
+ * The summary's lines are said with their cues (K.sayWith): what a line
+ * names comes in, or is lit, as it is heard, and the rest of the board
+ * steps back. The end has nothing on the board to name.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -16,7 +21,7 @@
   function T(k, r) { return global.T(k, r); }
   function anim(a) { return Flow.anim(a); }
 
-  var gSum = null, gEnd = null;
+  var gSum = null;
   var K_SUM = 20;                      /* units to a centimetre in the summary */
   var LEFT_X = 270, RIGHT_X = 730;     /* the two shapes' centres */
   var TOP_Y = 66;
@@ -121,51 +126,33 @@
   /* ======================================================================
    * The end
    * ====================================================================== */
-  /* #endActions sits in the lesson, not on the stage: placed by the stage's
-     own measure (6.5cqw in, 13cqw down, 0.087cqw to a unit), centred on x. */
-  function placeEnd(x, y) {
+  /* #endActions sits in the lesson, placed in board widths and centred on
+     x: under Swifty's feet (`foot`, from Swifty.finale), or, with no
+     Swifty, in the middle of the panel. */
+  var END_GAP = 1.6;                   /* cqw from his feet to Play again */
+  function placeEnd(foot) {
     var e = K.dom().endActions || document.getElementById('endActions');
-    e.style.left = (6.5 + x * 0.087).toFixed(2) + 'cqw';
-    e.style.top = (13 + y * 0.087).toFixed(2) + 'cqw';
+    var x = foot ? foot.x : 50, y = foot ? foot.y + END_GAP : 30;
+    e.style.left = x.toFixed(2) + 'cqw';
+    e.style.top = y.toFixed(2) + 'cqw';
     M.set(e, { xPercent: -50 });
     return e;
   }
   function playEnd() {
-    var s = {};
+    var foot = null;
     return K.seq([
       K.wipeBoard,
       function () {
-        s.L = C.L(C.frame(150, 92, 26));
-        s.shape = G.poly(gEnd, s.L.pts, { tone: 'is-ice' });
-        s.bound = G.line(gEnd, s.L.A, s.L.A, { cls: 'is-bound' });
-        s.bound.setAttribute('d', G.pathOf(s.L.pts));
-        s.p1 = K.piece('plate plate--centre', 690, 130);
-        C.markUp(K.h('div', 'plate__row', s.p1), T('platePerim', { n: 38 }), [{ s: T('unitCm', { n: 38 }), cls: 'hot' }]);
-        s.p2 = K.piece('plate plate--centre', 690, 218);
-        C.markUp(K.h('div', 'plate__row', s.p2), T('plateAreaIs', { n: 70 }), [{ s: T('unitCm2', { n: 70 }), cls: 'hot' }]);
+        var S = global.Swifty;
+        return Promise.resolve(S && S.finale ? S.finale() : null).then(function (f) { foot = f; });
+      },
+      function () {
         K.celebrate();
-        /* the shape drawn on "Well done"; its area card lit with it on "the
-           area"; its boundary run round with the perimeter card on
-           "perimeter"; all of it together on "composite shapes" */
-        var drawn = null;
-        return K.sayWith('endWell', 'yes', [
-          ['Well done', [s.shape], function () {
-            drawn = anim(B.drawPoly(s.shape, { time: 1 }));
-            return drawn;
-          }],
-          ['the area', [s.shape, s.p2], function () { return anim(B.cardIn(s.p2)); }],
-          ['perimeter', [s.bound, s.p1], function () {
-            return Promise.all([
-              Promise.resolve(drawn).then(function () { return anim(B.growLine(s.bound, 1.2, 'sine.inOut')); }),
-              anim(B.cardIn(s.p1))
-            ]);
-          }],
-          ['composite shapes', [s.shape, s.bound, s.p1, s.p2]]
-        ]);
+        return K.say('endWell', 'yes');
       },
       function () {
         K.lessonOver();
-        var e = placeEnd(690, 300);
+        var e = placeEnd(foot);
         e.removeAttribute('hidden');
         var btn = document.getElementById('replayBtn');
         M.button3d(btn, { edge: 5 });
@@ -181,11 +168,10 @@
       { name: 'summary', play: playSummary },
       { name: 'the end', play: playEnd }
     ],
-    build: function () { gSum = document.getElementById('figSum'); gEnd = document.getElementById('figEnd'); },
-    parts: function () { return [gSum, gEnd].filter(Boolean); },
+    build: function () { gSum = document.getElementById('figSum'); },
+    parts: function () { return [gSum].filter(Boolean); },
     reset: function () {
       if (gSum) gSum.textContent = '';
-      if (gEnd) gEnd.textContent = '';
       var e = document.getElementById('endActions');
       if (e) e.setAttribute('hidden', '');
     }

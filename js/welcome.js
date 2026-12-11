@@ -77,13 +77,15 @@
       .from([el.glow, el.shadow], { opacity: 0, duration: 0.4, ease: OUT, immediateRender: true }, GLOW_AT);
   }
 
-  /* wait (briefly) until the sign and Play can be drawn */
+  /* wait (briefly) until the sign, its title's font and Play can be drawn */
   function whenDrawn(cb) {
     var imgs = Array.prototype.slice.call(el.root.querySelectorAll('img'));
-    var left = imgs.length, done = false;
+    var fonts = document.fonts && document.fonts.load;
+    var left = imgs.length + (fonts ? 1 : 0), done = false;
     function finish() { if (!done) { done = true; cb(); } }
     function one() { if (--left <= 0) finish(); }
     if (!left) { finish(); return; }
+    if (fonts) document.fonts.load('800 1em "Baloo 2"').then(one, one);
     imgs.forEach(function (im) {
       if (im.decode) im.decode().then(one, one);
       else if (im.complete) one();
