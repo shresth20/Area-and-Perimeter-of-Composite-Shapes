@@ -17,7 +17,6 @@
   'use strict';
 
   var K = global.Pages.kit, G = global.Geo, B = global.Beats, M = global.Motion, Flow = global.Flow, C = global.Comp;
-  var P = G.P;
   function T(k, r) { return global.T(k, r); }
   function anim(a) { return Flow.anim(a); }
 

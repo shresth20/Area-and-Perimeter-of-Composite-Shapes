@@ -69,7 +69,7 @@ THE TABLE (window.SledFilm), every place in the film's own pixels:
     rest     the sled at rest, with the snow it throws: back and front, in px
     mid      the landed Swifty's middle, across: the game puts it in the
              window's middle
-    swifty   the sprite Swifty's 512 px cell (assets/images/swifty/
+    swifty   the sprite Swifty's 512 px cell (source/art/swifty/
              blinking.webp, the idle's entry frame) over the landed Swifty, so
              one swaps for the other without a jump
 
@@ -98,7 +98,7 @@ import build_swifty_xmas as xmas
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'assets', 'images', 'intro')
 JS_PATH = os.path.join(ROOT, 'js', 'intro-film.js')
-SPRITE = os.path.join(ROOT, 'assets', 'images', 'swifty', 'blinking.webp')
+SPRITE = os.path.join(ROOT, 'source', 'art', 'swifty', 'blinking.webp')
 SPRITE_COLS = 7          # blinking.webp is a 7 x 6 grid of 512 px cells
 SPRITE_FRAME = 10        # the idle's entry frame (js/mascot.js IDLE_ENTRY)
 CELL = 512

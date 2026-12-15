@@ -4,7 +4,7 @@ every frame of every one of his sprite sheets.
 
     python3 tools/build_swifty_xmas.py [--preview DIR] [--only CLIP,CLIP]
 
-    in   assets/images/swifty/<clip>.webp        his sheets, as handed over
+    in   source/art/swifty/<clip>.webp          his sheets, as handed over
     out  assets/images/swifty-xmas/<clip>.webp   the same sheets, same grids,
                                                  same cells -- dressed
 
@@ -55,7 +55,7 @@ from scipy import ndimage
 from scipy.spatial import ConvexHull, cKDTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_DIR = os.path.join(ROOT, 'assets', 'images', 'swifty')
+SRC_DIR = os.path.join(ROOT, 'source', 'art', 'swifty')
 OUT_DIR = os.path.join(ROOT, 'assets', 'images', 'swifty-xmas')
 
 CELL = 512          # every sheet is a grid of 512 x 512 cells

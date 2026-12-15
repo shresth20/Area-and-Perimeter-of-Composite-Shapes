@@ -36,9 +36,10 @@
   'use strict';
 
   /* Swifty in his Christmas scarf and Santa hat: these sheets are built from
-     the plain ones in assets/images/swifty/ by tools/build_swifty_xmas.py
-     (same clips, same grids, same pivot). Point BASE back at
-     'assets/images/swifty/' to play him without the outfit. */
+     the plain ones in source/art/swifty/ by tools/build_swifty_xmas.py
+     (same clips, same grids, same pivot). Copy those back to
+     assets/images/swifty/ and point BASE there to play him without the
+     outfit. */
   var BASE = 'assets/images/swifty-xmas/';
   var SUFFIX = '.webp';
   var FPS = 20;                     /* the rate the sheets were rendered at */
