@@ -17,21 +17,21 @@
   {
     "text": "area",
     "start": 0.762,
-    "end": 1.225
+    "end": 1.2
   },
   {
     "text": "of",
-    "start": 1.225,
-    "end": 1.312
+    "start": 1.2,
+    "end": 1.288
   },
   {
-    "text": "this",
-    "start": 1.312,
-    "end": 1.562
+    "text": "the",
+    "start": 1.288,
+    "end": 1.387
   },
   {
     "text": "rectangle",
-    "start": 1.562,
-    "end": 2.85
+    "start": 1.387,
+    "end": 2.675
   }
 ]

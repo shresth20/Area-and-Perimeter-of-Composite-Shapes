@@ -1,52 +1,47 @@
 [
   {
-    "text": "Now",
-    "start": 0.275,
-    "end": 0.512
-  },
-  {
-    "text": "join",
-    "start": 0.512,
-    "end": 0.838
+    "text": "Join",
+    "start": 0.25,
+    "end": 0.537
   },
   {
     "text": "the",
-    "start": 0.838,
-    "end": 0.938
+    "start": 0.537,
+    "end": 0.637
   },
   {
     "text": "points",
-    "start": 0.938,
-    "end": 1.325
+    "start": 0.637,
+    "end": 1.025
   },
   {
     "text": "to",
-    "start": 1.325,
-    "end": 1.462
+    "start": 1.025,
+    "end": 1.125
   },
   {
-    "text": "cut",
-    "start": 1.462,
-    "end": 1.688
-  },
-  {
-    "text": "it",
-    "start": 1.688,
-    "end": 1.762
+    "text": "divide",
+    "start": 1.125,
+    "end": 1.562
   },
   {
     "text": "the",
-    "start": 1.762,
-    "end": 1.913
+    "start": 1.562,
+    "end": 1.7
   },
   {
-    "text": "other",
-    "start": 1.913,
-    "end": 2.288
+    "text": "shape",
+    "start": 1.7,
+    "end": 2.087
+  },
+  {
+    "text": "another",
+    "start": 2.087,
+    "end": 2.612
   },
   {
     "text": "way",
-    "start": 2.288,
-    "end": 3.075
+    "start": 2.612,
+    "end": 3.425
   }
 ]

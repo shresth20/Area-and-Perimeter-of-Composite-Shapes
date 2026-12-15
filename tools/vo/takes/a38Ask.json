@@ -1,12 +1,12 @@
 {
   "key": "a38Ask",
-  "text": "Now find the area of the whole shape.",
-  "said": "Now find the area of the whole shape.",
+  "text": "Now find the area of the composite shape.",
+  "said": "Now find the area of the composite shape.",
   "mood": "ask",
-  "prompt": "Now find the area of the whole shape.",
-  "spoken": "Now find the area of the whole shape.",
+  "prompt": "Now find the area of the composite shape.",
+  "spoken": "Now find the area of the composite shape.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "nˈW fˈInd ði ˈɛɹiə ʌv ðə hˈOl ʃˈAp."
+  "sounds": "nˈW fˈInd ði ˈɛɹiə ʌv ðə kəmpˈɑzət ʃˈAp."
 }

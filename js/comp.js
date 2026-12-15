@@ -371,15 +371,22 @@
 
   /* ---- where things are ----------------------------------------------------- */
   function svg() { return K.dom().figure; }
+  /* The group whose units a page's points are in: the figure itself, or a
+     shape's own group (areaL) while that group is slid across the board,
+     so a tap, a hand and a flown number still land on the shape wherever it
+     stands. Its screen matrix carries the slide. */
+  var space = null;
+  function useSpace(el) { space = el || null; }
+  function frameEl() { return space && space.isConnected ? space : svg(); }
   function clientOf(p) {
-    var s = svg(), m = s.getScreenCTM();
+    var s = svg(), m = frameEl().getScreenCTM();
     var pt = s.createSVGPoint();
     pt.x = p.x; pt.y = p.y;
     var q = m ? pt.matrixTransform(m) : pt;
     return { x: q.x, y: q.y };
   }
   function figOf(ev) {
-    var s = svg(), m = s.getScreenCTM();
+    var s = svg(), m = frameEl().getScreenCTM();
     if (!m) return null;
     var pt = s.createSVGPoint();
     pt.x = ev.clientX; pt.y = ev.clientY;
@@ -912,19 +919,22 @@
   }
 
   /* "What is the area of this shape?" and its answers on the right, asked
-     until right. o: title (key), values (numbers, in cm2), right (index),
+     until right. o: title (key), values (numbers, in cm2 -- or in o.unit, a
+     unit key such as 'unitCm' for a perimeter), right (index),
      wrongs { index: key }, remind (key), x, y, w; cues { key: function
      giving K.sayWith's cues }: a wrong answer's reason, acted out on the
      figure as it is said. api.els(): the title and the answers, to light. */
   /* The title and the answers share one column (COL_X, COL_W unless o.x,
-     o.w say otherwise): the title centred over it, the answers each the
-     column's full width, their words centred, so nothing sticks out on
-     either side. The answers start just under the title, however many rows
-     it takes. */
+     o.w say otherwise): the title centred over it, the answers centred
+     under it, each CHOICE_W wide (o.cw): an answer is a short number, so a
+     button the column's full width would be mostly empty. The answers
+     start just under the title, however many rows it takes. */
   var Q_GAP = 22;          /* figure units from the title's foot to the first answer */
+  var CHOICE_W = 220;      /* figure units: an answer button's width */
   function question(o) {
     var x = o.x == null ? COL_X : o.x, y = o.y == null ? 96 : o.y;
     var w = o.w == null ? COL_W : o.w;
+    var cw = Math.min(w, o.cw == null ? CHOICE_W : o.cw);
     var api = { buttons: [] };
     api.title = K.piece('opts-title', x, y, { anchor: 'top', w: w });
     api.title.textContent = T(o.title);
@@ -932,11 +942,11 @@
       return [api.title, api.buttons.length ? api.buttons[0].parentNode : null].filter(Boolean);
     };
     api.show = function () {
-      var labels = o.values.map(function (n) { return T('unitCm2', { n: n }); });
+      var labels = o.values.map(function (n) { return T(o.unit || 'unitCm2', { n: n }); });
       var layer = K.dom().layer;
       var tall = layer.clientHeight ? api.title.offsetHeight / layer.clientHeight * K.VB_H : 52 - Q_GAP;
       var t = anim(B.cardIn(api.title));
-      return Promise.all([t, K.offerChoices(labels, { x: x - w / 2, y: y + tall + Q_GAP, w: w })])
+      return Promise.all([t, K.offerChoices(labels, { x: x - cw / 2, y: y + tall + Q_GAP, w: cw })])
         .then(function (r) { api.buttons = r[1]; });
     };
     api.ask = function () {
@@ -997,6 +1007,20 @@
       return Promise.all([anim(B.growLine(s.cutLine, 0.24, 'power3.out'))].concat(
         dots.map(function (d) { return anim(B.dotOut(d)); })));
     };
+    /* Where the shape stands across the board, in figure units: s.mid
+       puts it, with its lengths, in the middle of the board, for while
+       nothing stands beside it (the points to join, the part to tap); 0 is
+       its own place on the left, beside the column, for once a question or
+       a card comes in on the right. s.place puts it there at once; s.slide
+       glides it there (a transform on the whole group). */
+    s.mid = K.VB_W / 2 - (f.x + 5 * f.k);
+    s.place = function (x) { M.set(host, { x: x }); };
+    s.slide = function (x) {
+      var now = Number(global.gsap.getProperty(host, 'x')) || 0;
+      if (Math.abs(now - x) < 0.5) return Promise.resolve();
+      return anim(M.to(host, { x: x, duration: M.dur(0.6), ease: 'power2.inOut', overwrite: 'auto' }));
+    };
+    useSpace(host);
     s.split = function (way) {
       s.pp = cutParts(s.parts, s.L, way);
       return Promise.all([
@@ -1037,7 +1061,7 @@
     frame: frame, L: L, measuresL: measuresL, hollow: hollow, dim: dim, areaText: areaText,
     side: side, sideIn: sideIn, sideRest: sideRest, sideLight: sideLight, sideText: sideText, beat: beat,
     zone: zone, zoneIn: zoneIn, zoneOut: zoneOut, flashZones: flashZones,
-    emph: emph, idea: idea, sumCard: sumCard, fly: fly, clientOf: clientOf, figOf: figOf,
+    emph: emph, idea: idea, sumCard: sumCard, fly: fly, clientOf: clientOf, figOf: figOf, useSpace: useSpace,
     dragSnap: dragSnap, tapSides: tapSides, joinPoints: joinPoints, tapPart: tapPart,
     markUp: markUp, cutParts: cutParts, question: question, focusPart: focusPart, centreOf: centreOf, bottomOf: bottomOf, areaL: areaL,
     COL_X: COL_X, COL_W: COL_W

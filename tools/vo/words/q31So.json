@@ -7,41 +7,41 @@
   {
     "text": "perimeter",
     "start": 0.362,
-    "end": 1.1
+    "end": 1.175
   },
   {
     "text": "of",
-    "start": 1.1,
-    "end": 1.225
+    "start": 1.175,
+    "end": 1.325
   },
   {
     "text": "this",
-    "start": 1.225,
-    "end": 1.488
+    "start": 1.325,
+    "end": 1.625
   },
   {
-    "text": "plus",
-    "start": 1.488,
-    "end": 1.875
+    "text": "plus-shaped",
+    "start": 1.625,
+    "end": 2.487
   },
   {
-    "text": "shape",
-    "start": 1.875,
-    "end": 2.35
+    "text": "figure",
+    "start": 2.487,
+    "end": 3.125
   },
   {
     "text": "is",
-    "start": 2.35,
-    "end": 2.638
+    "start": 3.125,
+    "end": 3.413
   },
   {
     "text": "56",
-    "start": 2.638,
-    "end": 3.538
+    "start": 3.413,
+    "end": 4.312
   },
   {
     "text": "centimetres",
-    "start": 3.538,
-    "end": 4.8
+    "start": 4.312,
+    "end": 5.55
   }
 ]

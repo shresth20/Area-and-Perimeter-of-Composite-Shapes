@@ -1,0 +1,12 @@
+{
+  "key": "wPerimAdd2",
+  "text": "That's the perimeter. Add the areas of the two rectangles.",
+  "said": "That's the perimeter. Add the areas of the two rectangles.",
+  "mood": "wrong",
+  "prompt": "[gently] That's the perimeter. Add the areas of the two rectangles.",
+  "spoken": "That's the perimeter. Add the areas of the two rectangles.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "ðˈæts ðə pəɹˈɪməTəɹ. ˈæd ði ˈɛɹiəz ʌv ðə tˈu ɹˈɛktˌæŋɡᵊlz."
+}

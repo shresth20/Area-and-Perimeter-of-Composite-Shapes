@@ -1,12 +1,12 @@
 {
   "key": "a37Ask",
-  "text": "What is the area of this square?",
-  "said": "What is the area of this square?",
+  "text": "What is the area of the square?",
+  "said": "What is the area of the square?",
   "mood": "ask",
-  "prompt": "What is the area of this square?",
-  "spoken": "What is the area of this square?",
+  "prompt": "What is the area of the square?",
+  "spoken": "What is the area of the square?",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "wˌʌt ɪz ði ˈɛɹiə ʌv ðɪs skwˈɛɹ?"
+  "sounds": "wˌʌt ɪz ði ˈɛɹiə ʌv ðə skwˈɛɹ?"
 }

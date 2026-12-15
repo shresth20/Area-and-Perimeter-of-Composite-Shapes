@@ -53,7 +53,7 @@
             piece: s.sq, mover: s.mover, ghost: s.ghost, to: { x: -HOME, y: 0 },
             onWrong: function () {
               return K.sayWith('w2Wrong', 'no', [
-                ['next to the rectangle', [s.rect, s.sq, s.ghost], function () { return anim(B.partPulse([s.ghost.edge], 2)); }]
+                ['with the rectangle', [s.rect, s.sq, s.ghost], function () { return anim(B.partPulse([s.ghost.edge], 2)); }]
               ]).then(function () { K.unspot(); K.remind('w2Drag'); });
             }
           });
@@ -77,7 +77,7 @@
         s.zRect = C.zone(s.cmover, Lw.rect, 'blue');
         s.zSq = C.zone(s.cmover, Lw.sq, 'green');
         return K.sayWith('w3Composite', null, [
-          ['now joined', [s.comp], function () {
+          ['Together', [s.comp], function () {
             /* the same fill, so only the outline changes: the join fades away */
             M.set([s.comp.fill], { opacity: 1 });
             M.set([s.rect.fill, s.sq.fill], { opacity: 0 });
@@ -86,7 +86,7 @@
               anim(B.fadeTo([s.rect.edge, s.sq.edge], 0, 0.7))
             ]);
           }],
-          ['This is a composite shape', [s.comp], function () {
+          ['form a composite shape', [s.comp], function () {
             return K.seq([
               function () { return anim(B.slideGroup(s.cmover, CENTRE, 0, 0.8)); },
               function () { return anim(B.partPulse([s.comp.edge], 1)); }
@@ -119,8 +119,10 @@
         s.hollow = C.hollow(gWarm, O, I, { tone: 'is-ice' });
         s.lift = G.el('g', {}, gWarm);
         s.piece = G.poly(s.lift, I, { tone: 'is-ice', cls: 'is-dashed' });
+        /* the large rectangle is drawn first, so the smaller one is cut
+           from something already there */
         return K.sayWith('w4Remove', null, [
-          ['a big rectangle', [s.big], function () { return anim(B.drawPoly(s.big, { time: 1.2 })); }],
+          ["Let's remove", [s.big], function () { return anim(B.drawPoly(s.big, { time: 1.2 })); }],
           ['a smaller rectangle', [s.big, s.piece], function () {
             return K.seq([
               function () {
@@ -158,11 +160,8 @@
           ['This is also a composite shape', [s.hollow], function () {
             return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
           }],
-          ['A smaller rectangle', [s.hollow], function () { return anim(B.partPulse([s.hollow.hole], 2)); }],
-          ['a bigger rectangle', [s.hollow], function () { return anim(B.partPulse([s.hollow.edge], 2)); }],
-          ['removing one shape from another', [s.hollow], function () {
-            return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
-          }]
+          ['removing one shape', [s.hollow], function () { return anim(B.partPulse([s.hollow.hole], 2)); }],
+          ['from another', [s.hollow], function () { return anim(B.partPulse([s.hollow.edge], 2)); }]
         ]);
       },
       function () { return K.handOver(); }

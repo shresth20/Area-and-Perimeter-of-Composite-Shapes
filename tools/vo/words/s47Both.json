@@ -12,176 +12,161 @@
   {
     "text": "both",
     "start": 0.787,
-    "end": 1.2
+    "end": 1.188
   },
   {
-    "text": "cuts",
-    "start": 1.2,
-    "end": 1.65
-  },
-  {
-    "text": "side",
-    "start": 1.65,
-    "end": 2.163
-  },
-  {
-    "text": "by",
-    "start": 2.163,
-    "end": 2.462
-  },
-  {
-    "text": "side",
-    "start": 2.462,
-    "end": 3.3
-  },
-  {
-    "text": "Cut",
-    "start": 3.475,
-    "end": 3.812
-  },
-  {
-    "text": "vertically",
-    "start": 3.812,
-    "end": 4.5
-  },
-  {
-    "text": "we",
-    "start": 4.575,
-    "end": 4.763
-  },
-  {
-    "text": "got",
-    "start": 4.763,
-    "end": 5.125
-  },
-  {
-    "text": "45",
-    "start": 5.125,
-    "end": 6.162
-  },
-  {
-    "text": "plus",
-    "start": 6.162,
-    "end": 6.537
-  },
-  {
-    "text": "25",
-    "start": 6.537,
-    "end": 7.725
-  },
-  {
-    "text": "Cut",
-    "start": 7.875,
-    "end": 8.213
-  },
-  {
-    "text": "horizontally",
-    "start": 8.213,
-    "end": 9.25
-  },
-  {
-    "text": "we",
-    "start": 9.325,
-    "end": 9.512
-  },
-  {
-    "text": "got",
-    "start": 9.512,
-    "end": 9.825
-  },
-  {
-    "text": "20",
-    "start": 9.825,
-    "end": 10.287
-  },
-  {
-    "text": "plus",
-    "start": 10.287,
-    "end": 10.7
-  },
-  {
-    "text": "50",
-    "start": 10.7,
-    "end": 11.45
-  },
-  {
-    "text": "Both",
-    "start": 11.6,
-    "end": 12.012
-  },
-  {
-    "text": "make",
-    "start": 12.012,
-    "end": 12.35
-  },
-  {
-    "text": "70",
-    "start": 12.35,
-    "end": 12.863
-  },
-  {
-    "text": "square",
-    "start": 12.863,
-    "end": 13.35
-  },
-  {
-    "text": "centimetres",
-    "start": 13.35,
-    "end": 14.325
+    "text": "methods",
+    "start": 1.188,
+    "end": 2.025
   },
   {
     "text": "The",
-    "start": 14.4,
-    "end": 14.537
+    "start": 2.138,
+    "end": 2.288
   },
   {
-    "text": "way",
-    "start": 14.537,
-    "end": 14.838
-  },
-  {
-    "text": "we",
-    "start": 14.838,
-    "end": 15.05
+    "text": "vertical",
+    "start": 2.288,
+    "end": 2.95
   },
   {
     "text": "cut",
-    "start": 15.05,
-    "end": 15.475
+    "start": 2.95,
+    "end": 3.362
+  },
+  {
+    "text": "gives",
+    "start": 3.362,
+    "end": 3.788
+  },
+  {
+    "text": "45",
+    "start": 3.788,
+    "end": 4.838
+  },
+  {
+    "text": "plus",
+    "start": 4.838,
+    "end": 5.237
+  },
+  {
+    "text": "25",
+    "start": 5.237,
+    "end": 6.475
+  },
+  {
+    "text": "The",
+    "start": 6.612,
+    "end": 6.763
+  },
+  {
+    "text": "horizontal",
+    "start": 6.763,
+    "end": 7.7
+  },
+  {
+    "text": "cut",
+    "start": 7.7,
+    "end": 8.113
+  },
+  {
+    "text": "gives",
+    "start": 8.113,
+    "end": 8.525
+  },
+  {
+    "text": "20",
+    "start": 8.525,
+    "end": 9.012
+  },
+  {
+    "text": "plus",
+    "start": 9.012,
+    "end": 9.45
+  },
+  {
+    "text": "50",
+    "start": 9.45,
+    "end": 10.3
+  },
+  {
+    "text": "Both",
+    "start": 10.45,
+    "end": 10.925
+  },
+  {
+    "text": "equal",
+    "start": 10.925,
+    "end": 11.488
+  },
+  {
+    "text": "70",
+    "start": 11.488,
+    "end": 12.1
+  },
+  {
+    "text": "square",
+    "start": 12.1,
+    "end": 12.625
+  },
+  {
+    "text": "centimetres",
+    "start": 12.625,
+    "end": 13.65
+  },
+  {
+    "text": "Dividing",
+    "start": 13.762,
+    "end": 14.45
+  },
+  {
+    "text": "the",
+    "start": 14.45,
+    "end": 14.613
+  },
+  {
+    "text": "shape",
+    "start": 14.613,
+    "end": 15.075
+  },
+  {
+    "text": "differently",
+    "start": 15.075,
+    "end": 15.675
   },
   {
     "text": "changes",
-    "start": 15.475,
-    "end": 16.1
+    "start": 15.675,
+    "end": 16.3
   },
   {
     "text": "the",
-    "start": 16.1,
-    "end": 16.238
+    "start": 16.3,
+    "end": 16.438
   },
   {
     "text": "parts",
-    "start": 16.238,
-    "end": 16.725
+    "start": 16.438,
+    "end": 16.925
   },
   {
     "text": "not",
-    "start": 16.775,
-    "end": 17.05
+    "start": 16.975,
+    "end": 17.275
   },
   {
     "text": "the",
-    "start": 17.05,
-    "end": 17.2
+    "start": 17.275,
+    "end": 17.425
   },
   {
     "text": "total",
-    "start": 17.2,
-    "end": 17.762
+    "start": 17.425,
+    "end": 17.988
   },
   {
     "text": "area",
-    "start": 17.762,
-    "end": 18.85
+    "start": 17.988,
+    "end": 19.075
   }
 ]

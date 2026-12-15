@@ -8,6 +8,10 @@
  *   45  "10 x 5 = 50 cm2" in it: the whole shape? 70 / 30 / 38 cm2
  *   46  the card: cut vertically 45 + 25 = 70, cut horizontally 20 + 50 = 70
  *
+ * The shape starts in the middle of the board (nothing beside it while the
+ * points are joined and the top part tapped) and glides to the left before
+ * the first question comes in on the right.
+ *
  * Every line is said with its cues (K.sayWith): what it names comes in, or
  * is lit, as it is heard, and the rest of the board steps back. The top
  * rectangle is blue and the bottom one green, on the figure and in the
@@ -50,8 +54,8 @@
     var c = {};
     c.wPerimLB = function () {
       return [
-        ['That is the perimeter', [part], function () { return rim(part); }],
-        ['length × breadth', [part].concat(ms), function () { return lens(ms); }]
+        ["That's the perimeter", [part], function () { return rim(part); }],
+        ['the length by the breadth', [part].concat(ms), function () { return lens(ms); }]
       ];
     };
     c[addKey] = function () {
@@ -69,6 +73,7 @@
       function () {
         s = C.areaL(g, C.frame(FRAME[0], FRAME[1], FRAME[2]));
         L = s.L;
+        s.place(s.mid);
         return K.sayWith('a40Again', null, [
           ['this shape', function () { return [s.shape, s.marks]; }, function () { return s.show(true); }],
           ['Join the glowing', [s.dots], function () {
@@ -90,7 +95,7 @@
       /* ---- 41: tap the top rectangle ---------------------------------------------------- */
       function () {
         return K.sayWith('a41Tap', null, [
-          ['Now we have', function () { return s.pp.concat([s.cutLine]); }, function () { return s.split('h'); }],
+          ['We now have', function () { return s.pp.concat([s.cutLine]); }, function () { return s.split('h'); }],
           ['two rectangles', function () { return s.pp; }, function () { return rim(s.pp); }],
           ['Tap the top rectangle', function () { return [s.pp[0]]; }, function () { return rim(s.pp[0]); }, { ink: 'blue' }]
         ]);
@@ -111,10 +116,11 @@
         s.back = C.focusPart(s.pp[0], s.pp[1]);
         s.q = C.question({ title: 'qShape', values: [20, 18, 9], right: 0,
                            wrongs: { 1: 'wPerimLB', 2: 'a42Wrong9' }, remind: 'a42Title',
-                           cues: partCues(s.pp[0], [s.m.top, s.m.step], 'a42Wrong9', '5 + 4') });
+                           cues: partCues(s.pp[0], [s.m.top, s.m.step], 'a42Wrong9', '5 by 4') });
+        /* the shape to the left, then the question beside it */
         return K.sayWith('a42Ask', null, [
           ['the top rectangle', function () { return [s.pp[0], s.m.top, s.m.step].concat(asked(s.q)); }, null, { ink: 'blue' }]
-        ], function () { return s.q.show(); });
+        ], function () { return s.slide(0).then(function () { return s.q.show(); }); });
       },
       function () { return s.q.ask(); },
       function () {
@@ -133,7 +139,7 @@
       /* ---- 43: "5 x 4 = 20 cm2"; tap the bottom rectangle ------------------------------- */
       function () {
         return K.sayWith('a43Tap', null, [
-          ['The top rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }],
+          ['the top rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }],
           ['20 square centimetres', function () { return [s.pp[0]].concat(s.topWords); }, function () {
             return anim(B.markPulse(s.topWords, 1));
           }, { ink: 'blue' }],
@@ -146,8 +152,8 @@
             right: s.pp[1], wrong: s.pp[0],
             onWrong: function () {
               return wrong('a43Wrong', [
-                ['that one', [s.pp[0]], null, { ink: 'blue' }],
-                ['Tap the bottom rectangle', [s.pp[1]], null, { ink: 'green' }]
+                ['the top rectangle', [s.pp[0]], null, { ink: 'blue' }],
+                ['tap the bottom rectangle', [s.pp[1]], null, { ink: 'green' }]
               ], 'a43Title');
             }
           });
@@ -159,7 +165,7 @@
         s.back = C.focusPart(s.pp[1], s.pp[0]);
         s.q = C.question({ title: 'qShape', values: [50, 30, 15], right: 0,
                            wrongs: { 1: 'wPerimLB', 2: 'a44Wrong15' }, remind: 'a44Title',
-                           cues: partCues(s.pp[1], [s.m.bottom, s.m.side], 'a44Wrong15', '10 + 5') });
+                           cues: partCues(s.pp[1], [s.m.bottom, s.m.side], 'a44Wrong15', '10 by 5') });
         return K.sayWith('a44Ask', null, [
           ['the bottom rectangle', function () { return [s.pp[1], s.m.bottom, s.m.side].concat(asked(s.q)); }, null, { ink: 'green' }]
         ], function () { return s.q.show(); });
@@ -182,28 +188,28 @@
       function () {
         function totals() { return [s.topWords[1], s.botWords[0]]; }
         return K.sayWith('a38Ask', null, [
-          ['the whole shape', function () { return s.pp.concat([s.words, s.cutLine]).concat(asked(s.q)); }]
+          ['the composite shape', function () { return s.pp.concat([s.words, s.cutLine]).concat(asked(s.q)); }]
         ], function () {
           return s.q.away().then(function () {
             s.q = C.question({
               title: 'qWhole', values: [70, 30, 38], right: 0,
-              wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd' }, remind: 'a38Title',
+              wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd2' }, remind: 'a38Title',
               cues: {
                 wSubtracted: function () {
                   return [['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
                     return anim(B.markPulse(totals(), 1));
                   }]];
                 },
-                wPerimAdd: function () {
+                wPerimAdd2: function () {
                   return [
-                    ['That is the perimeter', function () { return [s.wBound]; }, function () {
+                    ["That's the perimeter", function () { return [s.wBound]; }, function () {
                       if (!s.wBound) {
                         s.wBound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
                         s.wBound.setAttribute('d', G.pathOf(L.pts));
                       }
                       return anim(B.fadeIn([s.wBound], 0.3));
                     }],
-                    ['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                    ['Add the areas', function () { return s.pp.concat(totals()); }, function () {
                       return Promise.all([anim(B.fadeTo([s.wBound], 0, 0.3)), anim(B.markPulse(totals(), 1))]);
                     }]
                   ];
@@ -237,27 +243,28 @@
         hHead.textContent = T('lblCutHColon');
         var hRow = sumRow(card, 20, 50, 70);
         M.set([v, vRow.row, hHead, hRow.row], { opacity: 0 });
-        /* the card's rows come in as they are said: the first cut (not on the
-           board) on the card alone, the second with the shape cut that way */
+        /* "Both methods": the card in, its two cuts row by row (the first
+           cut, not on the board, then this one, lit with the shape); both
+           totals breathe on "70 square centimetres"; the parts on "remains
+           the same" */
         var shown = out;
         function then(fn) { shown = shown.then(fn); return shown; }
         return K.sayWith('a46Same', null, [
-          ['Cut one way', [card], function () {
+          ['Both methods', function () { return [card, s.words, s.cutLine].concat(s.pp); }, function () {
             return then(function () {
-              return anim(B.cardIn(card)).then(function () { return anim(B.rowIn(v)); });
+              return K.seq([
+                function () { return anim(B.cardIn(card)); },
+                function () { return anim(B.rowIn(v)); },
+                function () { return anim(B.rowIn(vRow.row)); },
+                function () { return anim(B.rowIn(hHead)); },
+                function () { return anim(B.rowIn(hRow.row)); }
+              ]);
             });
           }],
-          ['45 plus 25', [card], function () { return then(function () { return anim(B.rowIn(vRow.row)); }); }],
-          ['Cut the other way', function () { return [card, s.cutLine].concat(s.pp); }, function () {
-            return then(function () { return anim(B.rowIn(hHead)); });
-          }],
-          ['20 plus 50', function () { return [card, s.words].concat(s.pp); }, function () {
-            return then(function () { return anim(B.rowIn(hRow.row)); });
-          }],
-          ['Both give 70', [card], function () {
+          ['70 square centimetres', [card], function () {
             return then(function () { return anim(C.beat([vRow.total, hRow.total], 2)); });
           }],
-          ['The area stays the same', function () { return [card, s.words].concat(s.pp); }, function () {
+          ['remains the same', function () { return [card, s.words].concat(s.pp); }, function () {
             return rim(s.pp);
           }]
         ]);
@@ -271,6 +278,6 @@
     scenes: [{ name: 'practice: cut horizontally', play: play }],
     build: function () { g = document.getElementById('figCut2'); },
     parts: function () { return g ? [g] : []; },
-    reset: function () { if (g) g.textContent = ''; }
+    reset: function () { if (g) g.textContent = ''; C.useSpace(null); }
   });
 })(window);

@@ -55,11 +55,11 @@
           ['plus-shaped', [s.shape], function () { return anim(B.drawPoly(s.shape, { time: 1.5 })); }],
           ['Each arm', [s.shape, s.arm], function () { return C.zoneIn(s.arm); }],
           ['4 cm wide', [s.shape, s.arm, s.wide], function () { return anim(C.sideIn(s.wide)); }],
-          ['5 cm long', [s.shape, s.arm, s.long], function () {
+          ['extends 5 cm', [s.shape, s.arm, s.long], function () {
             C.sideRest();
             return anim(C.sideIn(s.long));
           }],
-          ['Tap each side', [s.shape, s.marks, s.sum.el], function () {
+          ['Tap each boundary side', [s.shape, s.marks, s.sum.el], function () {
             C.sideRest();
             return Promise.all([
               C.zoneOut(s.arm),
@@ -80,7 +80,7 @@
               if (count === LENS.length) {
                 return K.sayWith('q30All', null, [
                   ['all 12 sides', [s.shape, s.marks, s.sum.el], function () { return anim(C.beat(s.sum.terms, 1)); }],
-                  ['= 56 cm', [s.shape, s.marks, s.sum.el], function () { return s.sum.total(56); }]
+                  ['to get 56 cm', [s.shape, s.marks, s.sum.el], function () { return s.sum.total(56); }]
                 ]);
               }
               if (count % 3 === 0) return K.say('q27Three');

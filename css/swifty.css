@@ -299,7 +299,11 @@
    the stage (13cqw, lesson.css), so it never covers the lengths, blanks
    and captions along the top of the figure: 4.5 + 1.4 + 5.6 + .3 < 13. It
    is only as wide as its line (the ghost holds the whole line), up to
-   54cqw. In the row, not placed on the board itself. */
+   44cqw: a sentence longer than that breaks into two even rows
+   (text-wrap: balance) rather than one full row and a short one, and the
+   Typer's fit closes the tablet round the longer row. No sentence in the
+   lesson needs a third row at that width. In the row, not placed on the
+   board itself. */
 .prompt {
   position: relative;
   left: auto;
@@ -309,7 +313,7 @@
   margin-top: 1.4cqw;
   pointer-events: auto;
   width: fit-content;
-  max-width: 54cqw;
+  max-width: 44cqw;
   height: auto;
   min-height: 0;
   padding: .55cqw 1.5cqw .6cqw 1.7cqw;
@@ -333,9 +337,11 @@
   line-height: 1.22;
   text-align: left;
 }
-.prompt__text .type-wrap { text-align: left; }
+/* balance on the wrapper too: the ghost is an inline run, so its rows are
+   broken by the wrapper's own block, and the Typer's fit measures them */
+.prompt__text .type-wrap { text-align: left; text-wrap: balance; }
 .prompt__text .type-ghost,
-.prompt__text .type { text-align: left; text-wrap: pretty; }
+.prompt__text .type { text-align: left; text-wrap: balance; }
 .prompt .say-tail { left: -1.78cqw; top: .55cqw; width: 1.95cqw; height: 1.95cqw; }
 .prompt .say-tail--down { display: none; }
 
@@ -370,7 +376,7 @@
 .lesson.is-finale .prompt {
   order: 0;
   margin-top: 0;
-  max-width: 64cqw;
+  max-width: 50cqw;
   transform-origin: 50% 100%;
 }
 .lesson.is-finale .prompt__text { font-size: 2.05cqw; }

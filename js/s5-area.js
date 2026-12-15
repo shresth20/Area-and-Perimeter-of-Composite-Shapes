@@ -1,7 +1,9 @@
 /* ==========================================================================
  * s5-area.js -- the area, cut one way (storyboard slides 32-39)
  * The shape stands on the left with its lengths; the questions, their
- * answers and the area card come in on the right.
+ * answers and the area card come in on the right. While nothing stands
+ * beside it -- the points to join, the part to tap -- it glides to the
+ * middle of the board, and back to the left before a question comes in.
  *   32  the orange boundary fades; the inside fills left to right: the card
  *   33  join the glowing points: the cut
  *   34  a rectangle and a square: tap the rectangle
@@ -87,13 +89,14 @@
       function () {
         return K.sayWith('a32Area', null, [
           ['the perimeter', [s.bound], function () { return anim(B.growLine(s.bound, 0.8)); }],
-          ['this shape', function () { return [s.shape, s.bound, s.marks]; }, function () { return s.show(true); }],
-          ['its area', function () { return [s.shape, s.sweep]; }, function () {
-            return anim(B.fadeTo([s.bound], 0, 0.45)).then(function () { return anim(sweep(s)); });
-          }],
-          ['the space inside', function () { return [s.shape, s.sweep, s.card]; }, function () {
-            s.card = C.idea(C.COL_X, 200, 'cardArea', { w: C.COL_W });
-            return anim(B.cardIn(s.card));
+          ['find the area', function () { return [s.shape, s.bound, s.marks]; }, function () { return s.show(true); }],
+          /* the inside fills as "this shape" is said, then the card:
+             area measures the space inside */
+          ['this shape', function () { return [s.shape, s.sweep, s.card]; }, function () {
+            return anim(B.fadeTo([s.bound], 0, 0.45)).then(function () { return anim(sweep(s)); }).then(function () {
+              s.card = C.idea(C.COL_X, 200, 'cardArea', { w: C.COL_W });
+              return anim(B.cardIn(s.card));
+            });
           }]
         ]);
       },
@@ -102,9 +105,11 @@
       /* ---- 33: cut it: join the glowing points --------------------------------------- */
       function () {
         if (s.bound.parentNode) s.bound.parentNode.removeChild(s.bound);
-        var out = anim(B.cardOut([s.card]));
+        /* the card goes, then the shape glides to the middle: nothing is
+           beside it until the first question */
+        var out = anim(B.cardOut([s.card])).then(function () { return s.slide(s.mid); });
         return K.sayWith('a33Cut', null, [
-          ['cut this shape', function () { return [s.shape, s.sweep]; }],
+          ['divide this composite shape', function () { return [s.shape, s.sweep]; }],
           ['Join the glowing', [s.dots], function () {
             return s.points(L.C, L.J).then(function (d) { s.pair = d; });
           }]
@@ -124,7 +129,7 @@
       /* ---- 34: tap the rectangle ------------------------------------------------------ */
       function () {
         return K.sayWith('a34Tap', null, [
-          ['Now we have', function () { return s.pp.concat([s.cutLine]); }, function () { return s.split('v'); }],
+          ['We now have', function () { return s.pp.concat([s.cutLine]); }, function () { return s.split('v'); }],
           ['a rectangle', function () { return [s.pp[0]]; }, function () { return rim(s.pp[0]); }, { ink: 'blue' }],
           ['a square', function () { return [s.pp[1]]; }, function () { return rim(s.pp[1]); }, { ink: 'green' }],
           ['Tap the rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }]
@@ -153,18 +158,19 @@
           cues: {
             wPerimLB: function () {
               return [
-                ['That is the perimeter', [s.pp[0]], function () { return rim(s.pp[0]); }],
-                ['length × breadth', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]
+                ["That's the perimeter", [s.pp[0]], function () { return rim(s.pp[0]); }],
+                ['the length by the breadth', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]
               ];
             },
             a35Wrong14: function () {
-              return [['5 + 9', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]];
+              return [['5 by 9', [s.pp[0], s.m.top, s.m.left], function () { return lens([s.m.top, s.m.left]); }]];
             }
           }
         });
+        /* the shape back to the left, then the question beside it */
         return K.sayWith('a35Ask', null, [
-          ['this rectangle', function () { return [s.pp[0], s.m.top, s.m.left].concat(asked(s.q)); }, null, { ink: 'blue' }]
-        ], function () { return s.q.show(); });
+          ['the rectangle', function () { return [s.pp[0], s.m.top, s.m.left].concat(asked(s.q)); }, null, { ink: 'blue' }]
+        ], function () { return s.slide(0).then(function () { return s.q.show(); }); });
       },
       function () { return s.q.ask(); },
       function () {
@@ -184,7 +190,7 @@
       /* ---- 36: "5 x 9 = 45 cm2"; tap the square ---------------------------------------- */
       function () {
         return K.sayWith('a36Tap', null, [
-          ['The rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }],
+          ['the rectangle', function () { return [s.pp[0]]; }, null, { ink: 'blue' }],
           ['45 square centimetres', function () { return [s.pp[0]].concat(s.rectWords); }, function () {
             return anim(B.markPulse(s.rectWords, 1));
           }, { ink: 'blue' }],
@@ -197,8 +203,8 @@
             right: s.pp[1], wrong: s.pp[0],
             onWrong: function () {
               return wrong('a36Wrong', [
-                ['that one', [s.pp[0]], null, { ink: 'blue' }],
-                ['Tap the square', [s.pp[1]], null, { ink: 'green' }]
+                ['the rectangle', [s.pp[0]], null, { ink: 'blue' }],
+                ['tap the square', [s.pp[1]], null, { ink: 'green' }]
               ], 'a36Title');
             }
           });
@@ -214,17 +220,17 @@
           cues: {
             a37Wrong20: function () {
               return [
-                ['That is the perimeter', [s.pp[1]], function () { return rim(s.pp[1]); }],
-                ['side × side', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]
+                ["That's the perimeter", [s.pp[1]], function () { return rim(s.pp[1]); }],
+                ['the side length by itself', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]
               ];
             },
             a37Wrong10: function () {
-              return [['5 + 5', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]];
+              return [['5 by 5', [s.pp[1], s.m.side], function () { return lens([s.m.side]); }]];
             }
           }
         });
         return K.sayWith('a37Ask', null, [
-          ['this square', function () { return [s.pp[1], s.m.side].concat(asked(s.q)); }, null, { ink: 'green' }]
+          ['the square', function () { return [s.pp[1], s.m.side].concat(asked(s.q)); }, null, { ink: 'green' }]
         ], function () { return s.q.show(); });
       },
       function () { return s.q.ask(); },
@@ -246,7 +252,7 @@
       function () {
         function totals() { return [s.rectWords[1], s.sqWords[1]]; }
         return K.sayWith('a38Ask', null, [
-          ['the whole shape', function () { return s.pp.concat([s.words, s.cutLine]).concat(asked(s.q)); }, function () {
+          ['the composite shape', function () { return s.pp.concat([s.words, s.cutLine]).concat(asked(s.q)); }, function () {
             s.pp.forEach(function (p) { p.g.classList.add('is-soft'); });
           }]
         ], function () {
@@ -262,14 +268,14 @@
                 },
                 wPerimAdd: function () {
                   return [
-                    ['That is the perimeter', function () { return [s.wBound]; }, function () {
+                    ["That's the perimeter", function () { return [s.wBound]; }, function () {
                       if (!s.wBound) {
                         s.wBound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
                         s.wBound.setAttribute('d', G.pathOf(L.pts));
                       }
                       return anim(B.fadeIn([s.wBound], 0.3));
                     }],
-                    ['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                    ['Add the areas', function () { return s.pp.concat(totals()); }, function () {
                       return Promise.all([anim(B.fadeTo([s.wBound], 0, 0.3)), anim(B.markPulse(totals(), 1))]);
                     }]
                   ];
@@ -305,7 +311,7 @@
         M.set(nums, { opacity: 0 });
         M.set(r2, { opacity: 0 });
         /* the card and the rectangle's 45 flown into it as "45" is said,
-           the square's 25 on "plus 25", the total on "is 70" */
+           the square's 25 on "and 25", the total on "to get 70" */
         var f45 = null, f25 = null;
         return K.sayWith('a39Total', null, [
           ['45', function () { return [s.pp[0], s.rectWords[1], plate]; }, function () {
@@ -314,13 +320,13 @@
             });
             return f45;
           }, { ink: 'blue' }],
-          ['plus 25', function () { return [s.pp[1], s.sqWords[1], plate]; }, function () {
+          ['and 25', function () { return [s.pp[1], s.sqWords[1], plate]; }, function () {
             f25 = Promise.resolve(f45).then(function () {
               return anim(C.fly('25', s.sqWords[1].at, nums[1], function () { M.set(nums[1], { opacity: 1 }); }));
             });
             return f25;
           }, { ink: 'green' }],
-          ['is 70', [plate], function () {
+          ['to get 70', [plate], function () {
             return Promise.all([f45, f25]).then(function () { return anim(B.rowIn(r2)); })
                           .then(function () { return anim(C.beat(total, 2)); });
           }],
@@ -338,6 +344,6 @@
     scenes: [{ name: 'area: cut vertically', play: play }],
     build: function () { g = document.getElementById('figArea'); },
     parts: function () { return g ? [g] : []; },
-    reset: function () { if (g) g.textContent = ''; }
+    reset: function () { if (g) g.textContent = ''; C.useSpace(null); }
   });
 })(window);

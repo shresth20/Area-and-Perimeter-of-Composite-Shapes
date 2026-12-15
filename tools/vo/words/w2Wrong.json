@@ -2,61 +2,41 @@
   {
     "text": "Try",
     "start": 0.25,
-    "end": 0.637
+    "end": 0.588
   },
   {
     "text": "again",
-    "start": 0.637,
-    "end": 1.175
+    "start": 0.588,
+    "end": 1.125
   },
   {
-    "text": "Fit",
-    "start": 1.288,
-    "end": 1.5
+    "text": "Align",
+    "start": 1.212,
+    "end": 1.587
   },
   {
     "text": "the",
-    "start": 1.5,
-    "end": 1.613
+    "start": 1.587,
+    "end": 1.688
   },
   {
     "text": "square",
-    "start": 1.613,
-    "end": 2.112
+    "start": 1.688,
+    "end": 2.138
   },
   {
-    "text": "next",
-    "start": 2.112,
-    "end": 2.413
-  },
-  {
-    "text": "to",
-    "start": 2.413,
-    "end": 2.487
+    "text": "with",
+    "start": 2.138,
+    "end": 2.237
   },
   {
     "text": "the",
-    "start": 2.487,
-    "end": 2.612
+    "start": 2.237,
+    "end": 2.337
   },
   {
     "text": "rectangle",
-    "start": 2.612,
-    "end": 3.475
-  },
-  {
-    "text": "along",
-    "start": 3.562,
-    "end": 3.987
-  },
-  {
-    "text": "the",
-    "start": 3.987,
-    "end": 4.088
-  },
-  {
-    "text": "bottom",
-    "start": 4.088,
-    "end": 5.05
+    "start": 2.337,
+    "end": 3.6
   }
 ]

@@ -1,47 +1,47 @@
 [
   {
-    "text": "Now",
-    "start": 0.275,
-    "end": 0.55
+    "text": "We",
+    "start": 0.25,
+    "end": 0.35
   },
   {
-    "text": "we",
-    "start": 0.55,
-    "end": 0.713
+    "text": "now",
+    "start": 0.35,
+    "end": 0.637
   },
   {
     "text": "have",
-    "start": 0.713,
-    "end": 1.025
+    "start": 0.637,
+    "end": 0.95
   },
   {
     "text": "two",
-    "start": 1.025,
-    "end": 1.337
+    "start": 0.95,
+    "end": 1.262
   },
   {
     "text": "rectangles",
-    "start": 1.337,
-    "end": 2.3
+    "start": 1.262,
+    "end": 2.25
   },
   {
     "text": "Tap",
-    "start": 2.413,
-    "end": 2.8
+    "start": 2.362,
+    "end": 2.75
   },
   {
     "text": "the",
-    "start": 2.8,
-    "end": 2.913
+    "start": 2.75,
+    "end": 2.862
   },
   {
     "text": "top",
-    "start": 2.913,
-    "end": 3.3
+    "start": 2.862,
+    "end": 3.25
   },
   {
     "text": "rectangle",
-    "start": 3.3,
-    "end": 4.55
+    "start": 3.25,
+    "end": 4.5
   }
 ]

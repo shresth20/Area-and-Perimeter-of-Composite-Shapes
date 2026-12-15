@@ -1,12 +1,12 @@
 {
   "key": "q26Plus",
-  "text": "Here is a plus-shaped figure. Each arm is 4 cm wide and 5 cm long. Tap each side of the boundary to find the perimeter.",
-  "said": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter.",
+  "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. Tap each boundary side to find the perimeter.",
+  "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
   "mood": "tell",
-  "prompt": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter.",
-  "spoken": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter.",
+  "prompt": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
+  "spoken": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "hˈɪɹ ɪz ɐ plˌʌsʃˈApt fˈɪɡjəɹ. ˈiʧ ˈɑɹm ɪz fˈɔɹ sˈɛntəmˌiTəɹz wˈId ænd fˈIv sˈɛntəmˌiTəɹz lˈɔŋ. tˈæp ˈiʧ sˈId ʌv ðə bˈWndəɹi tə fˈInd ðə pəɹˈɪməTəɹ."
+  "sounds": "lˈʊk æt ðɪs plˌʌsʃˈApt fˈɪɡjəɹ. ˈiʧ ˈɑɹm ɪz fˈɔɹ sˈɛntəmˌiTəɹz wˈId ænd ɪkstˈɛndz fˈIv sˈɛntəmˌiTəɹz. tˈæp ˈiʧ bˈWndəɹi sˈId tə fˈInd ðə pəɹˈɪməTəɹ."
 }

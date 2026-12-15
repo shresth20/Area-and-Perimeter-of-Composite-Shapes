@@ -1,67 +1,37 @@
 [
   {
-    "text": "Keep",
-    "start": 0.25,
-    "end": 0.588
-  },
-  {
-    "text": "going",
-    "start": 0.588,
-    "end": 0.988
-  },
-  {
-    "text": "round",
-    "start": 0.988,
-    "end": 1.55
-  },
-  {
     "text": "Tap",
-    "start": 1.663,
-    "end": 2.05
+    "start": 0.25,
+    "end": 0.537
   },
   {
     "text": "the",
-    "start": 2.05,
-    "end": 2.2
+    "start": 0.537,
+    "end": 0.625
+  },
+  {
+    "text": "next",
+    "start": 0.625,
+    "end": 0.925
   },
   {
     "text": "side",
-    "start": 2.2,
-    "end": 2.688
+    "start": 0.925,
+    "end": 1.25
   },
   {
-    "text": "just",
-    "start": 2.688,
-    "end": 3.038
-  },
-  {
-    "text": "after",
-    "start": 3.038,
-    "end": 3.362
+    "text": "along",
+    "start": 1.25,
+    "end": 1.637
   },
   {
     "text": "the",
-    "start": 3.362,
-    "end": 3.487
+    "start": 1.637,
+    "end": 1.738
   },
   {
-    "text": "last",
-    "start": 3.487,
-    "end": 3.938
-  },
-  {
-    "text": "one",
-    "start": 3.938,
-    "end": 4.075
-  },
-  {
-    "text": "you",
-    "start": 4.075,
-    "end": 4.275
-  },
-  {
-    "text": "tapped",
-    "start": 4.275,
-    "end": 5.225
+    "text": "boundary",
+    "start": 1.738,
+    "end": 2.8
   }
 ]

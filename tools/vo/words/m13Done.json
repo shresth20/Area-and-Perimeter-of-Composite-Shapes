@@ -7,81 +7,81 @@
   {
     "text": "done",
     "start": 0.588,
-    "end": 1.05
+    "end": 1.025
   },
   {
     "text": "The",
-    "start": 1.15,
-    "end": 1.288
-  },
-  {
-    "text": "border",
-    "start": 1.288,
-    "end": 1.812
-  },
-  {
-    "text": "is",
-    "start": 1.812,
-    "end": 2.038
-  },
-  {
-    "text": "6",
-    "start": 2.038,
-    "end": 2.413
-  },
-  {
-    "text": "centimetres",
-    "start": 2.413,
-    "end": 3.225
-  },
-  {
-    "text": "wide",
-    "start": 3.225,
-    "end": 3.663
-  },
-  {
-    "text": "on",
-    "start": 3.663,
-    "end": 3.763
-  },
-  {
-    "text": "the",
-    "start": 3.763,
-    "end": 3.9
+    "start": 1.113,
+    "end": 1.262
   },
   {
     "text": "right",
-    "start": 3.9,
-    "end": 4.362
+    "start": 1.262,
+    "end": 1.613
   },
   {
-    "text": "and",
-    "start": 4.362,
-    "end": 4.575
+    "text": "border",
+    "start": 1.613,
+    "end": 2.138
   },
   {
-    "text": "2",
-    "start": 4.575,
-    "end": 4.925
+    "text": "is",
+    "start": 2.138,
+    "end": 2.375
+  },
+  {
+    "text": "6",
+    "start": 2.375,
+    "end": 2.788
   },
   {
     "text": "centimetres",
-    "start": 4.925,
-    "end": 5.725
+    "start": 2.788,
+    "end": 3.575
   },
   {
-    "text": "at",
-    "start": 5.725,
-    "end": 5.838
+    "text": "wide",
+    "start": 3.575,
+    "end": 4.125
+  },
+  {
+    "text": "and",
+    "start": 4.2,
+    "end": 4.312
   },
   {
     "text": "the",
-    "start": 5.838,
-    "end": 5.938
+    "start": 4.312,
+    "end": 4.412
   },
   {
     "text": "bottom",
-    "start": 5.938,
-    "end": 6.975
+    "start": 4.412,
+    "end": 4.938
+  },
+  {
+    "text": "border",
+    "start": 4.938,
+    "end": 5.463
+  },
+  {
+    "text": "is",
+    "start": 5.463,
+    "end": 5.7
+  },
+  {
+    "text": "2",
+    "start": 5.7,
+    "end": 6.075
+  },
+  {
+    "text": "centimetres",
+    "start": 6.075,
+    "end": 6.85
+  },
+  {
+    "text": "wide",
+    "start": 6.85,
+    "end": 7.85
   }
 ]

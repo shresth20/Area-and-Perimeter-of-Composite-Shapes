@@ -1,37 +1,47 @@
 [
   {
-    "text": "You",
+    "text": "You've",
     "start": 0.25,
-    "end": 0.388
+    "end": 0.475
   },
   {
-    "text": "found",
-    "start": 0.388,
-    "end": 0.713
+    "text": "already",
+    "start": 0.475,
+    "end": 0.988
   },
   {
-    "text": "that",
-    "start": 0.713,
-    "end": 0.925
-  },
-  {
-    "text": "one",
-    "start": 0.925,
-    "end": 1.2
-  },
-  {
-    "text": "Tap",
-    "start": 1.288,
-    "end": 1.637
+    "text": "selected",
+    "start": 0.988,
+    "end": 1.587
   },
   {
     "text": "the",
-    "start": 1.637,
-    "end": 1.738
+    "start": 1.587,
+    "end": 1.712
+  },
+  {
+    "text": "rectangle",
+    "start": 1.712,
+    "end": 2.725
+  },
+  {
+    "text": "Now",
+    "start": 2.837,
+    "end": 3.163
+  },
+  {
+    "text": "tap",
+    "start": 3.163,
+    "end": 3.55
+  },
+  {
+    "text": "the",
+    "start": 3.55,
+    "end": 3.663
   },
   {
     "text": "square",
-    "start": 1.738,
-    "end": 2.675
+    "start": 3.663,
+    "end": 4.65
   }
 ]

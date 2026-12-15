@@ -24,7 +24,11 @@
   var gSum = null;
   var K_SUM = 20;                      /* units to a centimetre in the summary */
   var LEFT_X = 270, RIGHT_X = 730;     /* the two shapes' centres */
-  var TOP_Y = 66;
+  /* down the stage, in figure units: each name, its shape's top (the shape
+     is 180 tall), its sum card's middle (and the "=" between the cards),
+     and the bottom line. A clear gap under each name, and under each shape
+     before its card. */
+  var CAP_Y = 28, TOP_Y = 80, PLATE_Y = 322, BOTTOM_Y = 398;
 
   /* One cut shape in a group of its own (slid in whole), its parts and the
      working of each part's area written in. */
@@ -69,15 +73,15 @@
       function () {
         s.v = cutShape(gSum, LEFT_X, 'v');
         s.h = cutShape(gSum, RIGHT_X, 'h');
-        s.capV = K.piece('caption', LEFT_X, 36);
+        s.capV = K.piece('caption', LEFT_X, CAP_Y);
         s.capV.textContent = T('lblCutV');
-        s.capH = K.piece('caption', RIGHT_X, 36);
+        s.capH = K.piece('caption', RIGHT_X, CAP_Y);
         s.capH.textContent = T('lblCutH');
-        s.pv = sumPlate(LEFT_X, 292, 45, 25, 70);
-        s.ph = sumPlate(RIGHT_X, 292, 20, 50, 70);
-        s.eq = K.piece('equals', 500, 292);
+        s.pv = sumPlate(LEFT_X, PLATE_Y, 45, 25, 70);
+        s.ph = sumPlate(RIGHT_X, PLATE_Y, 20, 50, 70);
+        s.eq = K.piece('equals', 500, PLATE_Y);
         s.eq.textContent = T('opEquals');
-        s.bottom = K.piece('caption caption--big', 500, 378);
+        s.bottom = K.piece('caption caption--big', 500, BOTTOM_Y);
         s.bottom.textContent = T('s47Bottom');
 
         /* the two shapes slide in as "both cuts" is said; each cut's sum
@@ -85,21 +89,21 @@
         var inV = null, inH = null;
         function parts() { return s.v.pp.concat(s.h.pp).map(function (p) { return p.edge; }); }
         return K.sayWith('s47Both', null, [
-          ['both cuts', function () { return [s.v, s.h, s.capV, s.capH]; }, function () {
+          ['both methods', function () { return [s.v, s.h, s.capV, s.capH]; }, function () {
             return Promise.all([
               anim(slideIn(s.v, -70)).then(function () { return anim(B.cardIn(s.capV)); }),
               Flow.wait(250).then(function () { return anim(slideIn(s.h, 70)); }).then(function () { return anim(B.cardIn(s.capH)); })
             ]);
           }],
-          ['Cut vertically', function () { return [s.v, s.capV, s.pv.el]; }, function () {
+          ['The vertical cut', function () { return [s.v, s.capV, s.pv.el]; }, function () {
             inV = anim(B.cardIn(s.pv.el));
             return inV;
           }],
-          ['Cut horizontally', function () { return [s.h, s.capH, s.ph.el]; }, function () {
+          ['The horizontal cut', function () { return [s.h, s.capH, s.ph.el]; }, function () {
             inH = anim(B.cardIn(s.ph.el));
             return inH;
           }],
-          ['Both make 70', function () { return [s.pv.el, s.ph.el, s.eq]; }, function () {
+          ['Both equal 70', function () { return [s.pv.el, s.ph.el, s.eq]; }, function () {
             return Promise.all([inV, inH]).then(function () {
               return anim(B.cardIn(s.eq, { ease: 'back.out(2)' }));
             }).then(function () { return anim(C.beat([s.pv.total, s.ph.total], 2)); });
@@ -114,7 +118,7 @@
       },
       function () {
         return K.sayWith('s47Title', null, [
-          ['the area is the same', function () { return [s.pv.el, s.ph.el, s.eq, s.bottom]; }, function () {
+          ['the same total area', function () { return [s.pv.el, s.ph.el, s.eq, s.bottom]; }, function () {
             return anim(C.beat([s.pv.total, s.ph.total], 1));
           }]
         ]);
@@ -152,7 +156,9 @@
       },
       function () {
         K.lessonOver();
-        var e = placeEnd(foot);
+        /* his feet measured again: the line over him may have pushed him down */
+        var S = global.Swifty;
+        var e = placeEnd((S && S.foot && S.foot()) || foot);
         e.removeAttribute('hidden');
         var btn = document.getElementById('replayBtn');
         M.button3d(btn, { edge: 5 });

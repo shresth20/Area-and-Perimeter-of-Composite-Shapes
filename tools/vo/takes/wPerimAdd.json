@@ -1,12 +1,12 @@
 {
   "key": "wPerimAdd",
-  "text": "Not quite. That is the perimeter. Add the two areas.",
-  "said": "Not quite. That is the perimeter. Add the two areas.",
+  "text": "That's the perimeter. Add the areas of the rectangle and the square.",
+  "said": "That's the perimeter. Add the areas of the rectangle and the square.",
   "mood": "wrong",
-  "prompt": "[gently] Not quite. That is the perimeter. Add the two areas.",
-  "spoken": "Not quite. That is the perimeter. Add the two areas.",
+  "prompt": "[gently] That's the perimeter. Add the areas of the rectangle and the square.",
+  "spoken": "That's the perimeter. Add the areas of the rectangle and the square.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "nˌɑt kwˈIt. ðˈæt ɪz ðə pəɹˈɪməTəɹ. ˈæd ðə tˈu ˈɛɹiəz."
+  "sounds": "ðˈæts ðə pəɹˈɪməTəɹ. ˈæd ði ˈɛɹiəz ʌv ðə ɹˈɛktˌæŋɡᵊl ænd ðə skwˈɛɹ."
 }

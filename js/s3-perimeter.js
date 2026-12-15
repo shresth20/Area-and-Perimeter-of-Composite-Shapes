@@ -65,10 +65,10 @@
       function () {
         s.bound = boundary(s);
         return K.sayWith('p15Perimeter', null, [
-          ['all around', [s.shape, s.bound, s.marks], function () {
+          ['the total length', [s.shape, s.bound, s.marks], function () {
             return anim(B.growLine(s.bound, 2.2, 'sine.inOut'));
           }],
-          ['its perimeter', [s.shape, s.bound, s.marks], function () {
+          ['the boundary of a shape', [s.shape, s.bound, s.marks], function () {
             return anim(B.partPulse([s.bound], 1));
           }]
         ]);
@@ -79,10 +79,7 @@
       function () {
         s.join = G.line(g, s.L.C, s.L.J, { cls: 'is-join' });
         return K.sayWith('p17Focus', null, [
-          ['only on the boundary', [s.shape, s.bound, s.marks], function () {
-            return anim(B.partPulse([s.bound], 2));
-          }],
-          ['The line where the shapes join', [s.shape, s.join], function () {
+          ['The line where the two shapes join', [s.shape, s.join], function () {
             return K.seq([
               function () { return anim(B.fadeIn([s.join], 0.35)); },
               function () { return anim(B.partPulse([s.join], 2)); }
@@ -115,7 +112,7 @@
         s.sum = C.sumCard(SUM_X, SUM_Y);
         return K.sayWith('p18Tap', null, [
           ['find the perimeter', [s.shape, s.marks, s.sum.el], function () { return anim(B.cardIn(s.sum.el)); }],
-          ['Tap each side', [s.shape, s.marks, s.sum.el], function () { return anim(B.partPulse([s.shape.edge], 2)); }]
+          ['Tap each boundary side', [s.shape, s.marks, s.sum.el], function () { return anim(B.partPulse([s.shape.edge], 2)); }]
         ]);
       },
 
@@ -129,8 +126,10 @@
             onSide: function (i, count) {
               var key = SAID[count - 1];
               if (count === 6) {
+                /* the sum read out: its terms breathe as "add the lengths"
+                   is said, the total comes in on "= 38 cm" */
                 return K.sayWith(key, null, [
-                  ['Add them up', [s.shape, s.marks, s.sum.el], function () { return anim(C.beat(s.sum.terms, 1)); }],
+                  ['add the lengths', [s.shape, s.marks, s.sum.el], function () { return anim(C.beat(s.sum.terms, 1)); }],
                   ['= 38 cm', [s.shape, s.marks, s.sum.el], function () { return s.sum.total(38); }]
                 ]);
               }

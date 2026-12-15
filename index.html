@@ -98,16 +98,29 @@
 
         <!-- Next: every page ends by waiting for it (js/pages.js handOver),
              at the panel's foot on the right -->
-        <button class="next-btn" id="nextBtn" type="button" hidden>
-          <span data-i18n="btnNext">btnNext</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.8 L16.2 12 L9 19.2" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <!-- a round green button with a white arrow (css/lesson.css .round-btn);
+             its name is read out from btnNext, not shown -->
+        <button class="round-btn next-btn" id="nextBtn" type="button" data-i18n-attr="aria-label:btnNext;title:btnNext" hidden>
+          <svg class="round-btn__icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path class="round-btn__shade" d="M8.5 18 H23.5 V9 L40 24 L23.5 39 V30 H8.5 Z" transform="translate(1.4 2.6)" />
+            <path class="round-btn__mark" d="M8.5 18 H23.5 V9 L40 24 L23.5 39 V30 H8.5 Z" />
+          </svg>
         </button>
 
-        <!-- the end -->
+        <!-- the end: Play again, the same round green button as Next with a
+             white turn-round arrow; its name from btnReplay, not shown -->
         <div class="end-actions" id="endActions" hidden>
-          <button class="end-btn" id="replayBtn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12 A7.5 7.5 0 1 0 7 6.4 M4 3.5 V8 H8.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span data-i18n="btnReplay">btnReplay</span>
+          <button class="round-btn end-btn" id="replayBtn" type="button" data-i18n-attr="aria-label:btnReplay;title:btnReplay">
+            <svg class="round-btn__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <g class="round-btn__shade round-btn__ring" transform="translate(7.4 7) scale(1.6)">
+                <path d="M1 4 V10 H7" />
+                <path d="M3.5 15 A9 9 0 1 0 5.6 5.6 L1 10" />
+              </g>
+              <g class="round-btn__mark round-btn__ring" transform="translate(6 4.4) scale(1.6)">
+                <path d="M1 4 V10 H7" />
+                <path d="M3.5 15 A9 9 0 1 0 5.6 5.6 L1 10" />
+              </g>
+            </svg>
           </button>
         </div>
 

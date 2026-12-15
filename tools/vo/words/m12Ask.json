@@ -1,47 +1,32 @@
 [
   {
-    "text": "Now",
-    "start": 0.275,
-    "end": 0.5
-  },
-  {
-    "text": "how",
-    "start": 0.55,
-    "end": 0.787
+    "text": "How",
+    "start": 0.25,
+    "end": 0.487
   },
   {
     "text": "wide",
-    "start": 0.787,
-    "end": 1.137
+    "start": 0.487,
+    "end": 0.825
   },
   {
     "text": "is",
-    "start": 1.137,
-    "end": 1.262
+    "start": 0.825,
+    "end": 0.963
   },
   {
     "text": "the",
-    "start": 1.262,
-    "end": 1.387
-  },
-  {
-    "text": "border",
-    "start": 1.387,
-    "end": 1.85
-  },
-  {
-    "text": "at",
-    "start": 1.85,
-    "end": 1.938
-  },
-  {
-    "text": "the",
-    "start": 1.938,
-    "end": 2.038
+    "start": 0.963,
+    "end": 1.062
   },
   {
     "text": "bottom",
-    "start": 2.038,
-    "end": 2.975
+    "start": 1.062,
+    "end": 1.587
+  },
+  {
+    "text": "border",
+    "start": 1.587,
+    "end": 2.5
   }
 ]

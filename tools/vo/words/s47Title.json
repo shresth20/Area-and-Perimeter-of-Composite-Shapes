@@ -1,42 +1,37 @@
 [
   {
-    "text": "Cut",
+    "text": "Both",
     "start": 0.25,
-    "end": 0.412
+    "end": 0.55
   },
   {
-    "text": "either",
-    "start": 0.412,
-    "end": 0.725
+    "text": "methods",
+    "start": 0.55,
+    "end": 1.05
   },
   {
-    "text": "way",
-    "start": 0.725,
-    "end": 0.95
-  },
-  {
-    "text": "the",
-    "start": 0.988,
-    "end": 1.137
-  },
-  {
-    "text": "area",
-    "start": 1.137,
-    "end": 1.613
-  },
-  {
-    "text": "is",
-    "start": 1.613,
-    "end": 1.8
+    "text": "give",
+    "start": 1.05,
+    "end": 1.212
   },
   {
     "text": "the",
-    "start": 1.8,
-    "end": 1.95
+    "start": 1.212,
+    "end": 1.35
   },
   {
     "text": "same",
-    "start": 1.95,
-    "end": 2.8
+    "start": 1.35,
+    "end": 1.762
+  },
+  {
+    "text": "total",
+    "start": 1.762,
+    "end": 2.263
+  },
+  {
+    "text": "area",
+    "start": 2.263,
+    "end": 3.125
   }
 ]

@@ -1,82 +1,62 @@
 [
   {
-    "text": "We",
+    "text": "We've",
     "start": 0.25,
-    "end": 0.45
+    "end": 0.512
   },
   {
     "text": "found",
-    "start": 0.45,
-    "end": 0.838
+    "start": 0.512,
+    "end": 0.887
   },
   {
     "text": "the",
-    "start": 0.838,
-    "end": 0.938
+    "start": 0.887,
+    "end": 0.988
   },
   {
     "text": "perimeter",
-    "start": 0.938,
-    "end": 1.7
-  },
-  {
-    "text": "of",
-    "start": 1.7,
-    "end": 1.85
-  },
-  {
-    "text": "this",
-    "start": 1.85,
-    "end": 2.125
-  },
-  {
-    "text": "shape",
-    "start": 2.125,
-    "end": 2.775
+    "start": 0.988,
+    "end": 1.875
   },
   {
     "text": "Now",
-    "start": 2.925,
-    "end": 3.237
+    "start": 2.025,
+    "end": 2.362
   },
   {
     "text": "let's",
-    "start": 3.237,
-    "end": 3.587
+    "start": 2.362,
+    "end": 2.663
   },
   {
     "text": "find",
-    "start": 3.587,
-    "end": 3.888
-  },
-  {
-    "text": "its",
-    "start": 3.888,
-    "end": 4.088
-  },
-  {
-    "text": "area",
-    "start": 4.088,
-    "end": 4.575
+    "start": 2.663,
+    "end": 2.962
   },
   {
     "text": "the",
-    "start": 4.65,
-    "end": 4.8
+    "start": 2.962,
+    "end": 3.112
   },
   {
-    "text": "space",
-    "start": 4.8,
-    "end": 5.338
+    "text": "area",
+    "start": 3.112,
+    "end": 3.575
   },
   {
-    "text": "inside",
-    "start": 5.338,
-    "end": 6.013
+    "text": "of",
+    "start": 3.575,
+    "end": 3.7
   },
   {
-    "text": "it",
-    "start": 6.013,
-    "end": 6.625
+    "text": "this",
+    "start": 3.7,
+    "end": 3.95
+  },
+  {
+    "text": "shape",
+    "start": 3.95,
+    "end": 4.775
   }
 ]

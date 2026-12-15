@@ -1,52 +1,62 @@
 [
   {
-    "text": "Not",
-    "start": 0.275,
-    "end": 0.588
-  },
-  {
-    "text": "quite",
-    "start": 0.588,
-    "end": 0.975
-  },
-  {
-    "text": "That",
-    "start": 1.05,
-    "end": 1.312
-  },
-  {
-    "text": "is",
-    "start": 1.312,
-    "end": 1.438
+    "text": "That's",
+    "start": 0.25,
+    "end": 0.65
   },
   {
     "text": "the",
-    "start": 1.438,
-    "end": 1.538
+    "start": 0.65,
+    "end": 0.762
   },
   {
     "text": "perimeter",
-    "start": 1.538,
-    "end": 2.325
+    "start": 0.762,
+    "end": 1.6
   },
   {
     "text": "Add",
-    "start": 2.475,
-    "end": 2.788
+    "start": 1.75,
+    "end": 2.038
   },
   {
     "text": "the",
-    "start": 2.788,
-    "end": 2.913
-  },
-  {
-    "text": "two",
-    "start": 2.913,
-    "end": 3.212
+    "start": 2.038,
+    "end": 2.212
   },
   {
     "text": "areas",
-    "start": 3.212,
-    "end": 4.25
+    "start": 2.212,
+    "end": 2.75
+  },
+  {
+    "text": "of",
+    "start": 2.75,
+    "end": 2.837
+  },
+  {
+    "text": "the",
+    "start": 2.837,
+    "end": 2.962
+  },
+  {
+    "text": "rectangle",
+    "start": 2.962,
+    "end": 3.862
+  },
+  {
+    "text": "and",
+    "start": 3.862,
+    "end": 3.987
+  },
+  {
+    "text": "the",
+    "start": 3.987,
+    "end": 4.088
+  },
+  {
+    "text": "square",
+    "start": 4.088,
+    "end": 5.1
   }
 ]

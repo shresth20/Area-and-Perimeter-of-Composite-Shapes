@@ -1,12 +1,12 @@
 {
   "key": "s47Both",
-  "text": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
-  "said": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
+  "text": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
+  "said": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
   "mood": "tell",
-  "prompt": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
-  "spoken": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
+  "prompt": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
+  "spoken": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "lˈʊk æt bˈOθ kˈʌts sˈId bI sˈId. kˈʌt vˈɜɹTəkᵊli, wi ɡɑt fˈɔɹTi fˈIv plˈʌs twˈɛnti fˈIv. kˈʌt hˌɔɹəzˈɑntəli, wi ɡɑt twˈɛnti plˈʌs fˈɪfti. bˈOθ mˌAk sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz. ðə wˈA wi kˈʌt ʧˈAnʤᵻz ðə pˈɑɹts, nˌɑt ðə tˈOTᵊl ˈɛɹiə."
+  "sounds": "lˈʊk æt bˈOθ mˈɛθədz. ðə vˈɜɹTəkᵊl kˈʌt ɡˈɪvz fˈɔɹTi fˈIv plˈʌs twˈɛnti fˈIv. ðə hˌɔɹəzˈɑntᵊl kˈʌt ɡˈɪvz twˈɛnti plˈʌs fˈɪfti. bˈOθ ˈikwᵊl sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz. dᵻvˈIdɪŋ ðə ʃˈAp dˈɪfəɹəntli ʧˈAnʤᵻz ðə pˈɑɹts, nˌɑt ðə tˈOTᵊl ˈɛɹiə."
 }

@@ -1,37 +1,32 @@
 [
   {
-    "text": "That",
+    "text": "That's",
     "start": 0.25,
-    "end": 0.475
-  },
-  {
-    "text": "is",
-    "start": 0.475,
-    "end": 0.65
+    "end": 0.575
   },
   {
     "text": "the",
-    "start": 0.65,
-    "end": 0.787
+    "start": 0.575,
+    "end": 0.688
   },
   {
     "text": "square",
-    "start": 0.787,
-    "end": 1.35
+    "start": 0.688,
+    "end": 1.225
   },
   {
     "text": "Tap",
-    "start": 1.438,
-    "end": 1.788
+    "start": 1.312,
+    "end": 1.663
   },
   {
     "text": "the",
-    "start": 1.788,
-    "end": 1.887
+    "start": 1.663,
+    "end": 1.762
   },
   {
     "text": "rectangle",
-    "start": 1.887,
-    "end": 3.125
+    "start": 1.762,
+    "end": 3.025
   }
 ]

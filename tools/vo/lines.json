@@ -4,31 +4,31 @@
   "lines": [
     {
       "key": "h1Hey",
-      "text": "Hey there! Today, let's talk about the area and perimeter of composite shapes.",
-      "said": "Hey there! Today, let's talk about the area and perimeter of composite shapes.",
+      "text": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
+      "said": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
       "mood": "hello",
-      "prompt": "[excited] Hey there! Today, let's talk about the area and perimeter of composite shapes."
+      "prompt": "[excited] Hey there! Today, let's explore the area and perimeter of composite shapes."
     },
     {
       "key": "w2Join",
-      "text": "Here is a rectangle and a square. Drag the square and join it to the rectangle.",
-      "said": "Here is a rectangle and a square. Drag the square and join it to the rectangle.",
+      "text": "Here are a rectangle and a square. Drag the square to join it to the rectangle.",
+      "said": "Here are a rectangle and a square. Drag the square to join it to the rectangle.",
       "mood": "tell",
-      "prompt": "Here is a rectangle and a square. Drag the square and join it to the rectangle."
+      "prompt": "Here are a rectangle and a square. Drag the square to join it to the rectangle."
     },
     {
       "key": "w2Wrong",
-      "text": "Try again. Fit the square next to the rectangle, along the bottom.",
-      "said": "Try again. Fit the square next to the rectangle, along the bottom.",
+      "text": "Try again! Align the square with the rectangle.",
+      "said": "Try again! Align the square with the rectangle.",
       "mood": "wrong",
-      "prompt": "[gently] Try again. Fit the square next to the rectangle, along the bottom."
+      "prompt": "[gently] Try again! Align the square with the rectangle."
     },
     {
       "key": "w2Drag",
-      "text": "Drag the square and join it to the rectangle.",
-      "said": "Drag the square and join it to the rectangle.",
+      "text": "Drag the square to join it to the rectangle.",
+      "said": "Drag the square to join it to the rectangle.",
       "mood": "tell",
-      "prompt": "Drag the square and join it to the rectangle."
+      "prompt": "Drag the square to join it to the rectangle."
     },
     {
       "key": "w2Right",
@@ -39,31 +39,38 @@
     },
     {
       "key": "w3Composite",
-      "text": "The square and the rectangle are now joined. This is a composite shape. A composite shape is made by joining two or more simple shapes.",
-      "said": "The square and the rectangle are now joined. This is a composite shape. A composite shape is made by joining two or more simple shapes.",
+      "text": "Together, the rectangle and square form a composite shape. A composite shape can be made by joining two or more simple shapes.",
+      "said": "Together, the rectangle and square form a composite shape. A composite shape can be made by joining two or more simple shapes.",
       "mood": "tell",
-      "prompt": "The square and the rectangle are now joined. This is a composite shape. A composite shape is made by joining two or more simple shapes."
+      "prompt": "Together, the rectangle and square form a composite shape. A composite shape can be made by joining two or more simple shapes."
     },
     {
       "key": "w4Remove",
-      "text": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
-      "said": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle.",
+      "text": "Let's remove a smaller rectangle from this large rectangle.",
+      "said": "Let's remove a smaller rectangle from this large rectangle.",
       "mood": "tell",
-      "prompt": "Here is a big rectangle. Now let's take out a smaller rectangle from the middle."
+      "prompt": "Let's remove a smaller rectangle from this large rectangle."
     },
     {
       "key": "w5Also",
-      "text": "This is also a composite shape. A smaller rectangle has been removed from a bigger rectangle. A composite shape can also be made by removing one shape from another.",
-      "said": "This is also a composite shape. A smaller rectangle has been removed from a bigger rectangle. A composite shape can also be made by removing one shape from another.",
+      "text": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
+      "said": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
       "mood": "tell",
-      "prompt": "This is also a composite shape. A smaller rectangle has been removed from a bigger rectangle. A composite shape can also be made by removing one shape from another."
+      "prompt": "This is also a composite shape. A composite shape can also be made by removing one shape from another."
     },
     {
       "key": "m6Find",
-      "text": "This composite shape is made of a rectangle and a square. The shape is 9 cm tall and 10 cm long at the bottom. Each side of the square is 5 cm. Find the missing lengths.",
-      "said": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths.",
+      "text": "This composite shape is 9 cm tall and 10 cm wide at the bottom. Each side of the square is 5 cm. Let's find the missing lengths.",
+      "said": "This composite shape is 9 centimetres tall and 10 centimetres wide at the bottom. Each side of the square is 5 centimetres. Let's find the missing lengths.",
       "mood": "tell",
-      "prompt": "This composite shape is made of a rectangle and a square. The shape is 9 centimetres tall and 10 centimetres long at the bottom. Each side of the square is 5 centimetres. Find the missing lengths."
+      "prompt": "This composite shape is 9 centimetres tall and 10 centimetres wide at the bottom. Each side of the square is 5 centimetres. Let's find the missing lengths."
+    },
+    {
+      "key": "m7Wrong10",
+      "text": "10 cm is the total width. Subtract the width of the square.",
+      "said": "10 centimetres is the total width. Subtract the width of the square.",
+      "mood": "wrong",
+      "prompt": "[gently] 10 centimetres is the total width. Subtract the width of the square."
     },
     {
       "key": "m7Ask",
@@ -73,20 +80,6 @@
       "prompt": "What is the width of the rectangle?"
     },
     {
-      "key": "m7Wrong10",
-      "text": "Not quite. 10 cm is the whole bottom. Take away the square's 5 cm.",
-      "said": "Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres.",
-      "mood": "wrong",
-      "prompt": "[gently] Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres."
-    },
-    {
-      "key": "m7Wrong15",
-      "text": "Not quite. Subtract, don't add: 10 − 5.",
-      "said": "Not quite. Subtract, don't add: 10 minus 5.",
-      "mood": "wrong",
-      "prompt": "[gently] Not quite. Subtract, don't add: 10 minus 5."
-    },
-    {
       "key": "m7Right",
       "text": "Correct! 10 − 5 = 5 cm.",
       "said": "Correct! 10 minus 5 equals 5 centimetres.",
@@ -94,25 +87,18 @@
       "prompt": "[cheerfully] Correct! 10 minus 5 equals 5 centimetres."
     },
     {
-      "key": "m8Ask",
-      "text": "Now, how tall is the part of the rectangle above the square?",
-      "said": "Now, how tall is the part of the rectangle above the square?",
-      "mood": "ask",
-      "prompt": "Now, how tall is the part of the rectangle above the square?"
-    },
-    {
       "key": "m8Wrong9",
-      "text": "Not quite. 9 cm is the whole height. Take away the square's 5 cm.",
-      "said": "Not quite. 9 centimetres is the whole height. Take away the square's 5 centimetres.",
+      "text": "9 cm is the total height. Subtract the height of the square.",
+      "said": "9 centimetres is the total height. Subtract the height of the square.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. 9 centimetres is the whole height. Take away the square's 5 centimetres."
+      "prompt": "[gently] 9 centimetres is the total height. Subtract the height of the square."
     },
     {
-      "key": "m8Wrong14",
-      "text": "Not quite. Subtract, don't add: 9 − 5.",
-      "said": "Not quite. Subtract, don't add: 9 minus 5.",
-      "mood": "wrong",
-      "prompt": "[gently] Not quite. Subtract, don't add: 9 minus 5."
+      "key": "m8Ask",
+      "text": "How tall is the part of the rectangle above the square?",
+      "said": "How tall is the part of the rectangle above the square?",
+      "mood": "ask",
+      "prompt": "How tall is the part of the rectangle above the square?"
     },
     {
       "key": "m8Right",
@@ -130,31 +116,31 @@
     },
     {
       "key": "m10Find",
-      "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square is 3 cm from the left side and 2 cm from the top. Each side of the square is 6 cm. Find the missing lengths of the border.",
-      "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border.",
+      "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square has a side length of 6 cm. It is 3 cm from the left and 2 cm from the top. Let's find the missing border widths.",
+      "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. It is 3 centimetres from the left and 2 centimetres from the top. Let's find the missing border widths.",
       "mood": "tell",
-      "prompt": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square is 3 centimetres from the left side and 2 centimetres from the top. Each side of the square is 6 centimetres. Find the missing lengths of the border."
+      "prompt": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. It is 3 centimetres from the left and 2 centimetres from the top. Let's find the missing border widths."
     },
     {
       "key": "m11Ask",
-      "text": "How wide is the border on the right?",
-      "said": "How wide is the border on the right?",
+      "text": "How wide is the right border?",
+      "said": "How wide is the right border?",
       "mood": "ask",
-      "prompt": "How wide is the border on the right?"
+      "prompt": "How wide is the right border?"
     },
     {
       "key": "m11Wrong12",
-      "text": "Not quite. Take away the square's 6 cm too: 15 − 3 − 6.",
-      "said": "Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6.",
+      "text": "Subtract the width of the square as well.",
+      "said": "Subtract the width of the square as well.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. Take away the square's 6 centimetres too: 15 minus 3 minus 6."
+      "prompt": "[gently] Subtract the width of the square as well."
     },
     {
       "key": "m11Wrong9",
-      "text": "Not quite. Take away the left border too: 15 − 3 − 6.",
-      "said": "Not quite. Take away the left border too: 15 minus 3 minus 6.",
+      "text": "Subtract the width of the left border as well.",
+      "said": "Subtract the width of the left border as well.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. Take away the left border too: 15 minus 3 minus 6."
+      "prompt": "[gently] Subtract the width of the left border as well."
     },
     {
       "key": "m11Right",
@@ -165,24 +151,24 @@
     },
     {
       "key": "m12Ask",
-      "text": "Now, how wide is the border at the bottom?",
-      "said": "Now, how wide is the border at the bottom?",
+      "text": "How wide is the bottom border?",
+      "said": "How wide is the bottom border?",
       "mood": "ask",
-      "prompt": "Now, how wide is the border at the bottom?"
+      "prompt": "How wide is the bottom border?"
     },
     {
       "key": "m12Wrong8",
-      "text": "Not quite. Take away the square's 6 cm too: 10 − 2 − 6.",
-      "said": "Not quite. Take away the square's 6 centimetres too: 10 minus 2 minus 6.",
+      "text": "Subtract the height of the square as well.",
+      "said": "Subtract the height of the square as well.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. Take away the square's 6 centimetres too: 10 minus 2 minus 6."
+      "prompt": "[gently] Subtract the height of the square as well."
     },
     {
       "key": "m12Wrong4",
-      "text": "Not quite. Take away the top border too: 10 − 2 − 6.",
-      "said": "Not quite. Take away the top border too: 10 minus 2 minus 6.",
+      "text": "Subtract the width of the top border as well.",
+      "said": "Subtract the width of the top border as well.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. Take away the top border too: 10 minus 2 minus 6."
+      "prompt": "[gently] Subtract the width of the top border as well."
     },
     {
       "key": "m12Right",
@@ -193,10 +179,10 @@
     },
     {
       "key": "m13Done",
-      "text": "Well done! The border is 6 cm wide on the right and 2 cm at the bottom.",
-      "said": "Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom.",
+      "text": "Well done! The right border is 6 cm wide, and the bottom border is 2 cm wide.",
+      "said": "Well done! The right border is 6 centimetres wide, and the bottom border is 2 centimetres wide.",
       "mood": "right",
-      "prompt": "[cheerfully] Well done! The border is 6 centimetres wide on the right and 2 centimetres at the bottom."
+      "prompt": "[cheerfully] Well done! The right border is 6 centimetres wide, and the bottom border is 2 centimetres wide."
     },
     {
       "key": "p14Look",
@@ -207,17 +193,17 @@
     },
     {
       "key": "p15Perimeter",
-      "text": "The total length all around a composite shape is called its perimeter.",
-      "said": "The total length all around a composite shape is called its perimeter.",
+      "text": "Perimeter is the total length of the boundary of a shape.",
+      "said": "Perimeter is the total length of the boundary of a shape.",
       "mood": "tell",
-      "prompt": "The total length all around a composite shape is called its perimeter."
+      "prompt": "Perimeter is the total length of the boundary of a shape."
     },
     {
       "key": "p17Focus",
-      "text": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
-      "said": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter.",
+      "text": "The line where the two shapes join is inside the composite shape. It is not part of the perimeter.",
+      "said": "The line where the two shapes join is inside the composite shape. It is not part of the perimeter.",
       "mood": "tell",
-      "prompt": "Remember, in a composite shape we focus only on the boundary. The line where the shapes join is inside the shape, so it is not part of the perimeter."
+      "prompt": "The line where the two shapes join is inside the composite shape. It is not part of the perimeter."
     },
     {
       "key": "p19Five",
@@ -242,31 +228,31 @@
     },
     {
       "key": "p24All",
-      "text": "9 cm. That's every side. Add them up: 5 + 4 + 5 + 5 + 10 + 9 = 38 cm.",
-      "said": "9 centimetres. That's every side. Add them up: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
+      "text": "9 cm. Now add the lengths of all six sides: 5 + 4 + 5 + 5 + 10 + 9 = 38 cm.",
+      "said": "9 centimetres. Now add the lengths of all six sides: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
       "mood": "tell",
-      "prompt": "9 centimetres. That's every side. Add them up: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres."
+      "prompt": "9 centimetres. Now add the lengths of all six sides: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres."
     },
     {
       "key": "p18Tap",
-      "text": "Let's find the perimeter. Tap each side of the boundary, one by one.",
-      "said": "Let's find the perimeter. Tap each side of the boundary, one by one.",
+      "text": "Let's find the perimeter. Tap each boundary side in order.",
+      "said": "Let's find the perimeter. Tap each boundary side in order.",
       "mood": "tell",
-      "prompt": "Let's find the perimeter. Tap each side of the boundary, one by one."
+      "prompt": "Let's find the perimeter. Tap each boundary side in order."
     },
     {
       "key": "pOrder",
-      "text": "Keep going round. Tap the side just after the last one you tapped.",
-      "said": "Keep going round. Tap the side just after the last one you tapped.",
+      "text": "Tap the next side along the boundary.",
+      "said": "Tap the next side along the boundary.",
       "mood": "wrong",
-      "prompt": "[gently] Keep going round. Tap the side just after the last one you tapped."
+      "prompt": "[gently] Tap the next side along the boundary."
     },
     {
       "key": "pFirst",
-      "text": "Start with the side at the very top, then keep going round.",
-      "said": "Start with the side at the very top, then keep going round.",
+      "text": "Start with the top side and move around the boundary.",
+      "said": "Start with the top side and move around the boundary.",
       "mood": "wrong",
-      "prompt": "[gently] Start with the side at the very top, then keep going round."
+      "prompt": "[gently] Start with the top side and move around the boundary."
     },
     {
       "key": "p18Title",
@@ -277,31 +263,31 @@
     },
     {
       "key": "p18Inside",
-      "text": "That is not on the boundary. Tap an outside edge.",
-      "said": "That is not on the boundary. Tap an outside edge.",
+      "text": "That is an internal line. Tap an outside edge.",
+      "said": "That is an internal line. Tap an outside edge.",
       "mood": "wrong",
-      "prompt": "[gently] That is not on the boundary. Tap an outside edge."
+      "prompt": "[gently] That is an internal line. Tap an outside edge."
     },
     {
       "key": "p25So",
-      "text": "So, the perimeter of this composite shape is 38 cm.",
-      "said": "So, the perimeter of this composite shape is 38 centimetres.",
+      "text": "The perimeter of this composite shape is 38 cm.",
+      "said": "The perimeter of this composite shape is 38 centimetres.",
       "mood": "tell",
-      "prompt": "So, the perimeter of this composite shape is 38 centimetres."
+      "prompt": "The perimeter of this composite shape is 38 centimetres."
     },
     {
       "key": "q26Plus",
-      "text": "Here is a plus-shaped figure. Each arm is 4 cm wide and 5 cm long. Tap each side of the boundary to find the perimeter.",
-      "said": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter.",
+      "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. Tap each boundary side to find the perimeter.",
+      "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
       "mood": "tell",
-      "prompt": "Here is a plus-shaped figure. Each arm is 4 centimetres wide and 5 centimetres long. Tap each side of the boundary to find the perimeter."
+      "prompt": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter."
     },
     {
       "key": "q30All",
-      "text": "4 cm, 5 cm, 5 cm. That's all 12 sides: 4 + 5 + 5 + 4 + 5 + 5 + 4 + 5 + 5 + 4 + 5 + 5 = 56 cm.",
-      "said": "4 centimetres, 5 centimetres, 5 centimetres. That's all 12 sides: 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 equals 56 centimetres.",
+      "text": "4 cm, 5 cm, 5 cm. Add the lengths of all 12 sides to get 56 cm.",
+      "said": "4 centimetres, 5 centimetres, 5 centimetres. Add the lengths of all 12 sides to get 56 centimetres.",
       "mood": "tell",
-      "prompt": "4 centimetres, 5 centimetres, 5 centimetres. That's all 12 sides: 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 plus 4 plus 5 plus 5 equals 56 centimetres."
+      "prompt": "4 centimetres, 5 centimetres, 5 centimetres. Add the lengths of all 12 sides to get 56 centimetres."
     },
     {
       "key": "q27Three",
@@ -312,10 +298,10 @@
     },
     {
       "key": "q26Title",
-      "text": "Find the perimeter. Tap each side of the boundary.",
-      "said": "Find the perimeter. Tap each side of the boundary.",
+      "text": "Tap each side of the boundary to find the perimeter.",
+      "said": "Tap each side of the boundary to find the perimeter.",
       "mood": "tell",
-      "prompt": "Find the perimeter. Tap each side of the boundary."
+      "prompt": "Tap each side of the boundary to find the perimeter."
     },
     {
       "key": "q26Inside",
@@ -326,24 +312,24 @@
     },
     {
       "key": "q31So",
-      "text": "The perimeter of this plus shape is 56 cm.",
-      "said": "The perimeter of this plus shape is 56 centimetres.",
+      "text": "The perimeter of this plus-shaped figure is 56 cm.",
+      "said": "The perimeter of this plus-shaped figure is 56 centimetres.",
       "mood": "tell",
-      "prompt": "The perimeter of this plus shape is 56 centimetres."
+      "prompt": "The perimeter of this plus-shaped figure is 56 centimetres."
     },
     {
       "key": "a32Area",
-      "text": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
-      "said": "We found the perimeter of this shape. Now let's find its area, the space inside it.",
+      "text": "We've found the perimeter. Now let's find the area of this shape.",
+      "said": "We've found the perimeter. Now let's find the area of this shape.",
       "mood": "tell",
-      "prompt": "We found the perimeter of this shape. Now let's find its area, the space inside it."
+      "prompt": "We've found the perimeter. Now let's find the area of this shape."
     },
     {
       "key": "a33Cut",
-      "text": "Let's cut this shape into two simple shapes. Join the glowing points.",
-      "said": "Let's cut this shape into two simple shapes. Join the glowing points.",
+      "text": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
+      "said": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
       "mood": "tell",
-      "prompt": "Let's cut this shape into two simple shapes. Join the glowing points."
+      "prompt": "Let's divide this composite shape into two simple shapes. Join the glowing points."
     },
     {
       "key": "a33Wrong",
@@ -354,24 +340,24 @@
     },
     {
       "key": "a33Title",
-      "text": "Join the glowing points to cut the shape.",
-      "said": "Join the glowing points to cut the shape.",
+      "text": "Join the glowing points to divide the shape.",
+      "said": "Join the glowing points to divide the shape.",
       "mood": "tell",
-      "prompt": "Join the glowing points to cut the shape."
+      "prompt": "Join the glowing points to divide the shape."
     },
     {
       "key": "a34Tap",
-      "text": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
-      "said": "Now we have two shapes, a rectangle and a square. Tap the rectangle.",
+      "text": "We now have a rectangle and a square. Tap the rectangle.",
+      "said": "We now have a rectangle and a square. Tap the rectangle.",
       "mood": "tell",
-      "prompt": "Now we have two shapes, a rectangle and a square. Tap the rectangle."
+      "prompt": "We now have a rectangle and a square. Tap the rectangle."
     },
     {
       "key": "a34Wrong",
-      "text": "That is the square. Tap the rectangle.",
-      "said": "That is the square. Tap the rectangle.",
+      "text": "That's the square. Tap the rectangle.",
+      "said": "That's the square. Tap the rectangle.",
       "mood": "wrong",
-      "prompt": "[gently] That is the square. Tap the rectangle."
+      "prompt": "[gently] That's the square. Tap the rectangle."
     },
     {
       "key": "a34Title",
@@ -382,17 +368,17 @@
     },
     {
       "key": "wPerimLB",
-      "text": "Not quite. That is the perimeter. Multiply length × breadth.",
-      "said": "Not quite. That is the perimeter. Multiply length times breadth.",
+      "text": "That's the perimeter. Multiply the length by the breadth.",
+      "said": "That's the perimeter. Multiply the length by the breadth.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. That is the perimeter. Multiply length times breadth."
+      "prompt": "[gently] That's the perimeter. Multiply the length by the breadth."
     },
     {
       "key": "a35Wrong14",
-      "text": "Not quite. You added 5 + 9. Multiply them.",
-      "said": "Not quite. You added 5 plus 9. Multiply them.",
+      "text": "Multiply 5 by 9 instead of adding.",
+      "said": "Multiply 5 by 9 instead of adding.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. You added 5 plus 9. Multiply them."
+      "prompt": "[gently] Multiply 5 by 9 instead of adding."
     },
     {
       "key": "a35Title",
@@ -403,10 +389,10 @@
     },
     {
       "key": "a35Ask",
-      "text": "What is the area of this rectangle?",
-      "said": "What is the area of this rectangle?",
+      "text": "What is the area of the rectangle?",
+      "said": "What is the area of the rectangle?",
       "mood": "ask",
-      "prompt": "What is the area of this rectangle?"
+      "prompt": "What is the area of the rectangle?"
     },
     {
       "key": "a35Right",
@@ -417,17 +403,17 @@
     },
     {
       "key": "a36Tap",
-      "text": "The rectangle is 45 square centimetres. Now tap the square.",
-      "said": "The rectangle is 45 square centimetres. Now tap the square.",
+      "text": "The area of the rectangle is 45 square centimetres. Now tap the square.",
+      "said": "The area of the rectangle is 45 square centimetres. Now tap the square.",
       "mood": "tell",
-      "prompt": "The rectangle is 45 square centimetres. Now tap the square."
+      "prompt": "The area of the rectangle is 45 square centimetres. Now tap the square."
     },
     {
       "key": "a36Wrong",
-      "text": "You found that one. Tap the square.",
-      "said": "You found that one. Tap the square.",
+      "text": "You've already selected the rectangle. Now tap the square.",
+      "said": "You've already selected the rectangle. Now tap the square.",
       "mood": "wrong",
-      "prompt": "[gently] You found that one. Tap the square."
+      "prompt": "[gently] You've already selected the rectangle. Now tap the square."
     },
     {
       "key": "a36Title",
@@ -438,17 +424,17 @@
     },
     {
       "key": "a37Wrong20",
-      "text": "Not quite. That is the perimeter. Multiply side × side.",
-      "said": "Not quite. That is the perimeter. Multiply side times side.",
+      "text": "That's the perimeter. Multiply the side length by itself.",
+      "said": "That's the perimeter. Multiply the side length by itself.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. That is the perimeter. Multiply side times side."
+      "prompt": "[gently] That's the perimeter. Multiply the side length by itself."
     },
     {
       "key": "a37Wrong10",
-      "text": "Not quite. You added 5 + 5. Multiply them.",
-      "said": "Not quite. You added 5 plus 5. Multiply them.",
+      "text": "Multiply 5 by 5 instead of adding.",
+      "said": "Multiply 5 by 5 instead of adding.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. You added 5 plus 5. Multiply them."
+      "prompt": "[gently] Multiply 5 by 5 instead of adding."
     },
     {
       "key": "a37Title",
@@ -459,10 +445,10 @@
     },
     {
       "key": "a37Ask",
-      "text": "What is the area of this square?",
-      "said": "What is the area of this square?",
+      "text": "What is the area of the square?",
+      "said": "What is the area of the square?",
       "mood": "ask",
-      "prompt": "What is the area of this square?"
+      "prompt": "What is the area of the square?"
     },
     {
       "key": "a37Right",
@@ -473,24 +459,24 @@
     },
     {
       "key": "a38Ask",
-      "text": "Now find the area of the whole shape.",
-      "said": "Now find the area of the whole shape.",
+      "text": "Now find the area of the composite shape.",
+      "said": "Now find the area of the composite shape.",
       "mood": "ask",
-      "prompt": "Now find the area of the whole shape."
+      "prompt": "Now find the area of the composite shape."
     },
     {
       "key": "wSubtracted",
-      "text": "Not quite. You subtracted. Add the two areas.",
-      "said": "Not quite. You subtracted. Add the two areas.",
+      "text": "Add the two areas instead of subtracting.",
+      "said": "Add the two areas instead of subtracting.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. You subtracted. Add the two areas."
+      "prompt": "[gently] Add the two areas instead of subtracting."
     },
     {
       "key": "wPerimAdd",
-      "text": "Not quite. That is the perimeter. Add the two areas.",
-      "said": "Not quite. That is the perimeter. Add the two areas.",
+      "text": "That's the perimeter. Add the areas of the rectangle and the square.",
+      "said": "That's the perimeter. Add the areas of the rectangle and the square.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. That is the perimeter. Add the two areas."
+      "prompt": "[gently] That's the perimeter. Add the areas of the rectangle and the square."
     },
     {
       "key": "a38Title",
@@ -508,38 +494,38 @@
     },
     {
       "key": "a39Total",
-      "text": "45 plus 25 is 70. The area of the composite shape is 70 square centimetres.",
-      "said": "45 plus 25 is 70. The area of the composite shape is 70 square centimetres.",
+      "text": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
+      "said": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
       "mood": "tell",
-      "prompt": "45 plus 25 is 70. The area of the composite shape is 70 square centimetres."
+      "prompt": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres."
     },
     {
       "key": "a40Again",
-      "text": "Can we cut this shape another way? Join the glowing points.",
-      "said": "Can we cut this shape another way? Join the glowing points.",
+      "text": "Can we divide this shape another way? Join the glowing points.",
+      "said": "Can we divide this shape another way? Join the glowing points.",
       "mood": "tell",
-      "prompt": "Can we cut this shape another way? Join the glowing points."
+      "prompt": "Can we divide this shape another way? Join the glowing points."
     },
     {
       "key": "a40Title",
-      "text": "Now join the points to cut it the other way.",
-      "said": "Now join the points to cut it the other way.",
+      "text": "Join the points to divide the shape another way.",
+      "said": "Join the points to divide the shape another way.",
       "mood": "tell",
-      "prompt": "Now join the points to cut it the other way."
+      "prompt": "Join the points to divide the shape another way."
     },
     {
       "key": "a41Tap",
-      "text": "Now we have two rectangles. Tap the top rectangle.",
-      "said": "Now we have two rectangles. Tap the top rectangle.",
+      "text": "We now have two rectangles. Tap the top rectangle.",
+      "said": "We now have two rectangles. Tap the top rectangle.",
       "mood": "tell",
-      "prompt": "Now we have two rectangles. Tap the top rectangle."
+      "prompt": "We now have two rectangles. Tap the top rectangle."
     },
     {
       "key": "a41Wrong",
-      "text": "Tap the top rectangle first.",
-      "said": "Tap the top rectangle first.",
+      "text": "Select the top rectangle first.",
+      "said": "Select the top rectangle first.",
       "mood": "wrong",
-      "prompt": "[gently] Tap the top rectangle first."
+      "prompt": "[gently] Select the top rectangle first."
     },
     {
       "key": "a41Title",
@@ -550,10 +536,10 @@
     },
     {
       "key": "a42Wrong9",
-      "text": "Not quite. You added 5 + 4. Multiply them.",
-      "said": "Not quite. You added 5 plus 4. Multiply them.",
+      "text": "Multiply 5 by 4 instead of adding.",
+      "said": "Multiply 5 by 4 instead of adding.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. You added 5 plus 4. Multiply them."
+      "prompt": "[gently] Multiply 5 by 4 instead of adding."
     },
     {
       "key": "a42Title",
@@ -578,17 +564,17 @@
     },
     {
       "key": "a43Tap",
-      "text": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
-      "said": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+      "text": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
+      "said": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
       "mood": "tell",
-      "prompt": "The top rectangle is 20 square centimetres. Now tap the bottom rectangle."
+      "prompt": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle."
     },
     {
       "key": "a43Wrong",
-      "text": "You found that one. Tap the bottom rectangle.",
-      "said": "You found that one. Tap the bottom rectangle.",
+      "text": "You've already selected the top rectangle. Now tap the bottom rectangle.",
+      "said": "You've already selected the top rectangle. Now tap the bottom rectangle.",
       "mood": "wrong",
-      "prompt": "[gently] You found that one. Tap the bottom rectangle."
+      "prompt": "[gently] You've already selected the top rectangle. Now tap the bottom rectangle."
     },
     {
       "key": "a43Title",
@@ -599,10 +585,10 @@
     },
     {
       "key": "a44Wrong15",
-      "text": "Not quite. You added 10 + 5. Multiply them.",
-      "said": "Not quite. You added 10 plus 5. Multiply them.",
+      "text": "Multiply 10 by 5 instead of adding.",
+      "said": "Multiply 10 by 5 instead of adding.",
       "mood": "wrong",
-      "prompt": "[gently] Not quite. You added 10 plus 5. Multiply them."
+      "prompt": "[gently] Multiply 10 by 5 instead of adding."
     },
     {
       "key": "a44Title",
@@ -626,6 +612,13 @@
       "prompt": "[cheerfully] Correct! 10 times 5 equals 50 square centimetres."
     },
     {
+      "key": "wPerimAdd2",
+      "text": "That's the perimeter. Add the areas of the two rectangles.",
+      "said": "That's the perimeter. Add the areas of the two rectangles.",
+      "mood": "wrong",
+      "prompt": "[gently] That's the perimeter. Add the areas of the two rectangles."
+    },
+    {
       "key": "a45Right",
       "text": "Correct! 20 + 50 = 70 cm².",
       "said": "Correct! 20 plus 50 equals 70 square centimetres.",
@@ -634,24 +627,24 @@
     },
     {
       "key": "a46Same",
-      "text": "Cut one way, we got 45 plus 25. Cut the other way, we got 20 plus 50. Both give 70 square centimetres. The area stays the same, whichever way we cut.",
-      "said": "Cut one way, we got 45 plus 25. Cut the other way, we got 20 plus 50. Both give 70 square centimetres. The area stays the same, whichever way we cut.",
+      "text": "Both methods give the same area of 70 square centimetres. The total area remains the same, however we divide the shape.",
+      "said": "Both methods give the same area of 70 square centimetres. The total area remains the same, however we divide the shape.",
       "mood": "tell",
-      "prompt": "Cut one way, we got 45 plus 25. Cut the other way, we got 20 plus 50. Both give 70 square centimetres. The area stays the same, whichever way we cut."
+      "prompt": "Both methods give the same area of 70 square centimetres. The total area remains the same, however we divide the shape."
     },
     {
       "key": "s47Both",
-      "text": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
-      "said": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area.",
+      "text": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
+      "said": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area.",
       "mood": "tell",
-      "prompt": "Look at both cuts side by side. Cut vertically, we got 45 plus 25. Cut horizontally, we got 20 plus 50. Both make 70 square centimetres. The way we cut changes the parts, not the total area."
+      "prompt": "Look at both methods. The vertical cut gives 45 plus 25. The horizontal cut gives 20 plus 50. Both equal 70 square centimetres. Dividing the shape differently changes the parts, not the total area."
     },
     {
       "key": "s47Title",
-      "text": "Cut either way, the area is the same.",
-      "said": "Cut either way, the area is the same.",
+      "text": "Both methods give the same total area.",
+      "said": "Both methods give the same total area.",
       "mood": "tell",
-      "prompt": "Cut either way, the area is the same."
+      "prompt": "Both methods give the same total area."
     },
     {
       "key": "endWell",

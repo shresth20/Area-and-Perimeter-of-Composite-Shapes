@@ -1,67 +1,47 @@
 [
   {
-    "text": "Not",
-    "start": 0.3,
-    "end": 0.613
-  },
-  {
-    "text": "quite",
-    "start": 0.613,
-    "end": 1.05
-  },
-  {
-    "text": "Take",
-    "start": 1.137,
-    "end": 1.45
-  },
-  {
-    "text": "away",
-    "start": 1.45,
-    "end": 1.75
+    "text": "Subtract",
+    "start": 0.25,
+    "end": 0.9
   },
   {
     "text": "the",
-    "start": 1.75,
-    "end": 1.863
+    "start": 0.9,
+    "end": 1.05
+  },
+  {
+    "text": "width",
+    "start": 1.05,
+    "end": 1.387
+  },
+  {
+    "text": "of",
+    "start": 1.387,
+    "end": 1.462
+  },
+  {
+    "text": "the",
+    "start": 1.462,
+    "end": 1.562
   },
   {
     "text": "top",
-    "start": 1.863,
-    "end": 2.263
+    "start": 1.562,
+    "end": 1.962
   },
   {
     "text": "border",
-    "start": 2.263,
-    "end": 2.75
+    "start": 1.962,
+    "end": 2.487
   },
   {
-    "text": "too",
-    "start": 2.75,
-    "end": 3.225
+    "text": "as",
+    "start": 2.487,
+    "end": 2.712
   },
   {
-    "text": "10",
-    "start": 3.362,
-    "end": 3.737
-  },
-  {
-    "text": "minus",
-    "start": 3.737,
-    "end": 4.237
-  },
-  {
-    "text": "2",
-    "start": 4.237,
-    "end": 4.513
-  },
-  {
-    "text": "minus",
-    "start": 4.513,
-    "end": 4.925
-  },
-  {
-    "text": "6",
-    "start": 4.925,
-    "end": 5.825
+    "text": "well",
+    "start": 2.712,
+    "end": 3.5
   }
 ]

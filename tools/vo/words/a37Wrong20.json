@@ -1,52 +1,47 @@
 [
   {
-    "text": "Not",
-    "start": 0.275,
-    "end": 0.588
-  },
-  {
-    "text": "quite",
-    "start": 0.588,
-    "end": 1.0
-  },
-  {
-    "text": "That",
-    "start": 1.075,
-    "end": 1.35
-  },
-  {
-    "text": "is",
-    "start": 1.35,
-    "end": 1.525
+    "text": "That's",
+    "start": 0.25,
+    "end": 0.65
   },
   {
     "text": "the",
-    "start": 1.525,
-    "end": 1.637
+    "start": 0.65,
+    "end": 0.762
   },
   {
     "text": "perimeter",
-    "start": 1.637,
-    "end": 2.5
+    "start": 0.762,
+    "end": 1.575
   },
   {
     "text": "Multiply",
-    "start": 2.65,
-    "end": 3.425
+    "start": 1.7,
+    "end": 2.45
+  },
+  {
+    "text": "the",
+    "start": 2.45,
+    "end": 2.6
   },
   {
     "text": "side",
-    "start": 3.425,
-    "end": 3.862
+    "start": 2.6,
+    "end": 3.038
   },
   {
-    "text": "times",
-    "start": 3.862,
-    "end": 4.35
+    "text": "length",
+    "start": 3.038,
+    "end": 3.413
   },
   {
-    "text": "side",
-    "start": 4.35,
-    "end": 5.25
+    "text": "by",
+    "start": 3.413,
+    "end": 3.663
+  },
+  {
+    "text": "itself",
+    "start": 3.663,
+    "end": 4.725
   }
 ]

@@ -1,12 +1,12 @@
 {
   "key": "m7Wrong10",
-  "text": "Not quite. 10 cm is the whole bottom. Take away the square's 5 cm.",
-  "said": "Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres.",
+  "text": "10 cm is the total width. Subtract the width of the square.",
+  "said": "10 centimetres is the total width. Subtract the width of the square.",
   "mood": "wrong",
-  "prompt": "[gently] Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres.",
-  "spoken": "Not quite. 10 centimetres is the whole bottom. Take away the square's 5 centimetres.",
+  "prompt": "[gently] 10 centimetres is the total width. Subtract the width of the square.",
+  "spoken": "10 centimetres is the total width. Subtract the width of the square.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "nˌɑt kwˈIt. tˈɛn sˈɛntəmˌiTəɹz ɪz ðə hˈOl bˈɑTəm. tˈAk əwˈA ðə skwˈɛɹz fˈIv sˈɛntəmˌiTəɹz."
+  "sounds": "tˈɛn sˈɛntəmˌiTəɹz ɪz ðə tˈOTᵊl wˈɪdθ. səbtɹˈækt ðə wˈɪdθ ʌv ðə skwˈɛɹ."
 }

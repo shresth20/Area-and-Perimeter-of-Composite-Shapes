@@ -2,61 +2,76 @@
   {
     "text": "The",
     "start": 0.25,
-    "end": 0.375
+    "end": 0.45
   },
   {
-    "text": "top",
-    "start": 0.375,
-    "end": 0.812
+    "text": "area",
+    "start": 0.45,
+    "end": 0.963
   },
   {
-    "text": "rectangle",
-    "start": 0.812,
-    "end": 1.725
-  },
-  {
-    "text": "is",
-    "start": 1.725,
-    "end": 1.975
-  },
-  {
-    "text": "20",
-    "start": 1.975,
-    "end": 2.487
-  },
-  {
-    "text": "square",
-    "start": 2.487,
-    "end": 3.025
-  },
-  {
-    "text": "centimetres",
-    "start": 3.025,
-    "end": 4.15
-  },
-  {
-    "text": "Now",
-    "start": 4.3,
-    "end": 4.7
-  },
-  {
-    "text": "tap",
-    "start": 4.7,
-    "end": 5.1
+    "text": "of",
+    "start": 0.963,
+    "end": 1.125
   },
   {
     "text": "the",
-    "start": 5.1,
-    "end": 5.237
+    "start": 1.125,
+    "end": 1.275
   },
   {
-    "text": "bottom",
-    "start": 5.237,
-    "end": 5.763
+    "text": "top",
+    "start": 1.275,
+    "end": 1.738
   },
   {
     "text": "rectangle",
-    "start": 5.763,
-    "end": 7.075
+    "start": 1.738,
+    "end": 2.675
+  },
+  {
+    "text": "is",
+    "start": 2.675,
+    "end": 2.925
+  },
+  {
+    "text": "20",
+    "start": 2.925,
+    "end": 3.475
+  },
+  {
+    "text": "square",
+    "start": 3.475,
+    "end": 4.025
+  },
+  {
+    "text": "centimetres",
+    "start": 4.025,
+    "end": 5.2
+  },
+  {
+    "text": "Now",
+    "start": 5.35,
+    "end": 5.725
+  },
+  {
+    "text": "tap",
+    "start": 5.725,
+    "end": 6.125
+  },
+  {
+    "text": "the",
+    "start": 6.125,
+    "end": 6.263
+  },
+  {
+    "text": "bottom",
+    "start": 6.263,
+    "end": 6.787
+  },
+  {
+    "text": "rectangle",
+    "start": 6.787,
+    "end": 8.125
   }
 ]

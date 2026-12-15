@@ -1,47 +1,37 @@
 [
   {
-    "text": "Not",
-    "start": 0.275,
-    "end": 0.588
-  },
-  {
-    "text": "quite",
-    "start": 0.588,
-    "end": 0.975
-  },
-  {
-    "text": "You",
-    "start": 1.025,
-    "end": 1.188
-  },
-  {
-    "text": "added",
-    "start": 1.188,
-    "end": 1.587
+    "text": "Multiply",
+    "start": 0.25,
+    "end": 0.938
   },
   {
     "text": "10",
-    "start": 1.587,
-    "end": 1.938
+    "start": 0.938,
+    "end": 1.25
   },
   {
-    "text": "plus",
-    "start": 1.938,
-    "end": 2.337
+    "text": "by",
+    "start": 1.25,
+    "end": 1.5
   },
   {
     "text": "5",
-    "start": 2.337,
-    "end": 2.9
+    "start": 1.5,
+    "end": 1.975
   },
   {
-    "text": "Multiply",
-    "start": 3.013,
-    "end": 3.75
+    "text": "instead",
+    "start": 1.975,
+    "end": 2.388
   },
   {
-    "text": "them",
-    "start": 3.75,
-    "end": 4.475
+    "text": "of",
+    "start": 2.388,
+    "end": 2.525
+  },
+  {
+    "text": "adding",
+    "start": 2.525,
+    "end": 3.425
   }
 ]

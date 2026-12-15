@@ -1,12 +1,12 @@
 {
   "key": "p18Tap",
-  "text": "Let's find the perimeter. Tap each side of the boundary, one by one.",
-  "said": "Let's find the perimeter. Tap each side of the boundary, one by one.",
+  "text": "Let's find the perimeter. Tap each boundary side in order.",
+  "said": "Let's find the perimeter. Tap each boundary side in order.",
   "mood": "tell",
-  "prompt": "Let's find the perimeter. Tap each side of the boundary, one by one.",
-  "spoken": "Let's find the perimeter. Tap each side of the boundary, one by one.",
+  "prompt": "Let's find the perimeter. Tap each boundary side in order.",
+  "spoken": "Let's find the perimeter. Tap each boundary side in order.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "lˈɛts fˈInd ðə pəɹˈɪməTəɹ. tˈæp ˈiʧ sˈId ʌv ðə bˈWndəɹi, wˈʌn bI wˈʌn."
+  "sounds": "lˈɛts fˈInd ðə pəɹˈɪməTəɹ. tˈæp ˈiʧ bˈWndəɹi sˈId ɪn ˈɔɹdəɹ."
 }

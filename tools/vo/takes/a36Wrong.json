@@ -1,12 +1,12 @@
 {
   "key": "a36Wrong",
-  "text": "You found that one. Tap the square.",
-  "said": "You found that one. Tap the square.",
+  "text": "You've already selected the rectangle. Now tap the square.",
+  "said": "You've already selected the rectangle. Now tap the square.",
   "mood": "wrong",
-  "prompt": "[gently] You found that one. Tap the square.",
-  "spoken": "You found that one. Tap the square.",
+  "prompt": "[gently] You've already selected the rectangle. Now tap the square.",
+  "spoken": "You've already selected the rectangle. Now tap the square.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "jˌu fˈWnd ðˈæt wˈʌn. tˈæp ðə skwˈɛɹ."
+  "sounds": "jˌuv ˌɔlɹˈɛdi səlˈɛktᵻd ðə ɹˈɛktˌæŋɡᵊl. nˈW tˈæp ðə skwˈɛɹ."
 }

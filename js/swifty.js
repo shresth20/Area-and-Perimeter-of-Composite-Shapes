@@ -828,6 +828,9 @@
   global.Swifty = {
     mascot: function () { return mascot; },
     boardUp: boardUpNow,
-    finale: finale
+    finale: finale,
+    /* the point under his feet now, on the end's layout (null off it): his
+       closing line, said after finale(), can take two rows and move him */
+    foot: function () { return finaleOn() ? footOf() : null; }
   };
 })(window);

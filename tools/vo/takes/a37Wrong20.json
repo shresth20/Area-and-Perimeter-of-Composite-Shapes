@@ -1,12 +1,12 @@
 {
   "key": "a37Wrong20",
-  "text": "Not quite. That is the perimeter. Multiply side × side.",
-  "said": "Not quite. That is the perimeter. Multiply side times side.",
+  "text": "That's the perimeter. Multiply the side length by itself.",
+  "said": "That's the perimeter. Multiply the side length by itself.",
   "mood": "wrong",
-  "prompt": "[gently] Not quite. That is the perimeter. Multiply side times side.",
-  "spoken": "Not quite. That is the perimeter. Multiply side times side.",
+  "prompt": "[gently] That's the perimeter. Multiply the side length by itself.",
+  "spoken": "That's the perimeter. Multiply the side length by itself.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "nˌɑt kwˈIt. ðˈæt ɪz ðə pəɹˈɪməTəɹ. mˈʌltəplˌI sˈId tˈImz sˈId."
+  "sounds": "ðˈæts ðə pəɹˈɪməTəɹ. mˈʌltəplˌI ðə sˈId lˈɛŋθ bI ɪtsˈɛlf."
 }

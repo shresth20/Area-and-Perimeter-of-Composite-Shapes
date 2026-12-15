@@ -1,12 +1,12 @@
 {
   "key": "a43Wrong",
-  "text": "You found that one. Tap the bottom rectangle.",
-  "said": "You found that one. Tap the bottom rectangle.",
+  "text": "You've already selected the top rectangle. Now tap the bottom rectangle.",
+  "said": "You've already selected the top rectangle. Now tap the bottom rectangle.",
   "mood": "wrong",
-  "prompt": "[gently] You found that one. Tap the bottom rectangle.",
-  "spoken": "You found that one. Tap the bottom rectangle.",
+  "prompt": "[gently] You've already selected the top rectangle. Now tap the bottom rectangle.",
+  "spoken": "You've already selected the top rectangle. Now tap the bottom rectangle.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "jˌu fˈWnd ðˈæt wˈʌn. tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
+  "sounds": "jˌuv ˌɔlɹˈɛdi səlˈɛktᵻd ðə tˈɑp ɹˈɛktˌæŋɡᵊl. nˈW tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
 }

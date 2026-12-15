@@ -7,41 +7,41 @@
   {
     "text": "the",
     "start": 0.637,
-    "end": 0.738
+    "end": 0.725
   },
   {
     "text": "square",
-    "start": 0.738,
-    "end": 1.337
-  },
-  {
-    "text": "and",
-    "start": 1.337,
-    "end": 1.5
-  },
-  {
-    "text": "join",
-    "start": 1.5,
-    "end": 1.85
-  },
-  {
-    "text": "it",
-    "start": 1.85,
-    "end": 1.988
+    "start": 0.725,
+    "end": 1.175
   },
   {
     "text": "to",
-    "start": 1.988,
-    "end": 2.087
+    "start": 1.175,
+    "end": 1.312
+  },
+  {
+    "text": "join",
+    "start": 1.312,
+    "end": 1.65
+  },
+  {
+    "text": "it",
+    "start": 1.65,
+    "end": 1.788
+  },
+  {
+    "text": "to",
+    "start": 1.788,
+    "end": 1.887
   },
   {
     "text": "the",
-    "start": 2.087,
-    "end": 2.212
+    "start": 1.887,
+    "end": 2.013
   },
   {
     "text": "rectangle",
-    "start": 2.212,
-    "end": 3.5
+    "start": 2.013,
+    "end": 3.3
   }
 ]

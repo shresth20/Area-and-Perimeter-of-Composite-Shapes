@@ -27,16 +27,16 @@
   {
     "text": "the",
     "start": 1.488,
-    "end": 1.587
+    "end": 1.575
   },
   {
-    "text": "whole",
-    "start": 1.587,
-    "end": 1.95
+    "text": "composite",
+    "start": 1.575,
+    "end": 2.325
   },
   {
     "text": "shape",
-    "start": 1.95,
-    "end": 2.725
+    "start": 2.325,
+    "end": 3.125
   }
 ]
