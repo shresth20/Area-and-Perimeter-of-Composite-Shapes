@@ -108,7 +108,7 @@ TAGS = {
 # Locale keys that are labels, never said: buttons, tags, units, sums,
 # cards, captions...
 LABEL = re.compile(r'^(btn|a11y|tag|unit|op|expr|card|lbl|plate|sum)(?=[A-Z0-9])')
-NOT_SAID = {'pageTitle', 'rotateHint', 'titleHead', 'qMark', 'qShape', 'qWhole', 's47Bottom'}
+NOT_SAID = {'pageTitle', 'rotateHint', 'titleHead', 'qMark', 'qShape', 'qWhole', 'qPlus', 's47Bottom'}
 
 
 def load_lines():

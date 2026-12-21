@@ -1,0 +1,12 @@
+{
+  "key": "wAddAreas2",
+  "text": "Not quite. Add the areas of the two rectangles.",
+  "said": "Not quite. Add the areas of the two rectangles.",
+  "mood": "wrong",
+  "prompt": "[gently] Not quite. Add the areas of the two rectangles.",
+  "spoken": "Not quite. Add the areas of the two rectangles.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "nˌɑt kwˈIt. ˈæd ði ˈɛɹiəz ʌv ðə tˈu ɹˈɛktˌæŋɡᵊlz."
+}

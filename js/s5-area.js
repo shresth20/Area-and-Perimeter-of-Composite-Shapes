@@ -10,7 +10,8 @@
  *   35  its area? 45 / 28 / 14 cm2
  *   36  "5 x 9 = 45 cm2" in it: tap the square
  *   37  its area? 25 / 20 / 10 cm2
- *   38  "5 x 5 = 25 cm2" in it: the whole shape? 70 / 20 / 38 cm2
+ *   38  "5 x 5 = 25 cm2" in it: what is the area of the composite shape?
+ *       70 / 60 / 80 cm2 (LxD review)
  *   39  the two areas fly into the card: 45 + 25 = 70 cm2
  *
  * Every line is said with its cues (K.sayWith): what it names comes in, or
@@ -257,27 +258,13 @@
         ], function () {
           return s.q.away().then(function () {
             s.q = C.question({
-              title: 'qWhole', values: [70, 20, 38], right: 0,
-              wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd' }, remind: 'a38Title',
+              title: 'qWhole', values: [70, 60, 80], right: 0,
+              wrongs: { 1: 'wAddAreas', 2: 'wAddAreas' }, remind: 'a38Title',
               cues: {
-                wSubtracted: function () {
-                  return [['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                wAddAreas: function () {
+                  return [['Add the area of the rectangle', function () { return s.pp.concat(totals()); }, function () {
                     return anim(B.markPulse(totals(), 1));
                   }]];
-                },
-                wPerimAdd: function () {
-                  return [
-                    ["That's the perimeter", function () { return [s.wBound]; }, function () {
-                      if (!s.wBound) {
-                        s.wBound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
-                        s.wBound.setAttribute('d', G.pathOf(L.pts));
-                      }
-                      return anim(B.fadeIn([s.wBound], 0.3));
-                    }],
-                    ['Add the areas', function () { return s.pp.concat(totals()); }, function () {
-                      return Promise.all([anim(B.fadeTo([s.wBound], 0, 0.3)), anim(B.markPulse(totals(), 1))]);
-                    }]
-                  ];
                 }
               }
             });

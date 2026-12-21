@@ -276,39 +276,32 @@
       "prompt": "The perimeter of this composite shape is 38 centimetres."
     },
     {
-      "key": "q26Plus",
-      "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. Tap each boundary side to find the perimeter.",
-      "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
-      "mood": "tell",
-      "prompt": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter."
-    },
-    {
-      "key": "q30All",
-      "text": "4 cm, 5 cm, 5 cm. Add the lengths of all 12 sides to get 56 cm.",
-      "said": "4 centimetres, 5 centimetres, 5 centimetres. Add the lengths of all 12 sides to get 56 centimetres.",
-      "mood": "tell",
-      "prompt": "4 centimetres, 5 centimetres, 5 centimetres. Add the lengths of all 12 sides to get 56 centimetres."
-    },
-    {
-      "key": "q27Three",
-      "text": "4 cm, 5 cm, 5 cm.",
-      "said": "4 centimetres, 5 centimetres, 5 centimetres.",
-      "mood": "tell",
-      "prompt": "4 centimetres, 5 centimetres, 5 centimetres."
+      "key": "q26Wrong",
+      "text": "Not quite. Add all 12 sides: four sides are 4 cm and eight are 5 cm.",
+      "said": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres."
     },
     {
       "key": "q26Title",
-      "text": "Tap each side of the boundary to find the perimeter.",
-      "said": "Tap each side of the boundary to find the perimeter.",
+      "text": "Find the perimeter of the plus-shaped figure.",
+      "said": "Find the perimeter of the plus-shaped figure.",
       "mood": "tell",
-      "prompt": "Tap each side of the boundary to find the perimeter."
+      "prompt": "Find the perimeter of the plus-shaped figure."
     },
     {
-      "key": "q26Inside",
-      "text": "Tap an outside edge.",
-      "said": "Tap an outside edge.",
-      "mood": "wrong",
-      "prompt": "[gently] Tap an outside edge."
+      "key": "q26Plus",
+      "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. What is its perimeter?",
+      "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?",
+      "mood": "tell",
+      "prompt": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?"
+    },
+    {
+      "key": "q30Right",
+      "text": "Correct! Add the lengths of all 12 sides to get 56 cm.",
+      "said": "Correct! Add the lengths of all 12 sides to get 56 centimetres.",
+      "mood": "right",
+      "prompt": "[cheerfully] Correct! Add the lengths of all 12 sides to get 56 centimetres."
     },
     {
       "key": "q31So",
@@ -459,24 +452,17 @@
     },
     {
       "key": "a38Ask",
-      "text": "Now find the area of the composite shape.",
-      "said": "Now find the area of the composite shape.",
+      "text": "What is the area of the composite shape?",
+      "said": "What is the area of the composite shape?",
       "mood": "ask",
-      "prompt": "Now find the area of the composite shape."
+      "prompt": "What is the area of the composite shape?"
     },
     {
-      "key": "wSubtracted",
-      "text": "Add the two areas instead of subtracting.",
-      "said": "Add the two areas instead of subtracting.",
+      "key": "wAddAreas",
+      "text": "Not quite. Add the area of the rectangle and the area of the square.",
+      "said": "Not quite. Add the area of the rectangle and the area of the square.",
       "mood": "wrong",
-      "prompt": "[gently] Add the two areas instead of subtracting."
-    },
-    {
-      "key": "wPerimAdd",
-      "text": "That's the perimeter. Add the areas of the rectangle and the square.",
-      "said": "That's the perimeter. Add the areas of the rectangle and the square.",
-      "mood": "wrong",
-      "prompt": "[gently] That's the perimeter. Add the areas of the rectangle and the square."
+      "prompt": "[gently] Not quite. Add the area of the rectangle and the area of the square."
     },
     {
       "key": "a38Title",
@@ -612,11 +598,11 @@
       "prompt": "[cheerfully] Correct! 10 times 5 equals 50 square centimetres."
     },
     {
-      "key": "wPerimAdd2",
-      "text": "That's the perimeter. Add the areas of the two rectangles.",
-      "said": "That's the perimeter. Add the areas of the two rectangles.",
+      "key": "wAddAreas2",
+      "text": "Not quite. Add the areas of the two rectangles.",
+      "said": "Not quite. Add the areas of the two rectangles.",
       "mood": "wrong",
-      "prompt": "[gently] That's the perimeter. Add the areas of the two rectangles."
+      "prompt": "[gently] Not quite. Add the areas of the two rectangles."
     },
     {
       "key": "a45Right",

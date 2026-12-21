@@ -1,12 +1,12 @@
 {
   "key": "q26Title",
-  "text": "Tap each side of the boundary to find the perimeter.",
-  "said": "Tap each side of the boundary to find the perimeter.",
+  "text": "Find the perimeter of the plus-shaped figure.",
+  "said": "Find the perimeter of the plus-shaped figure.",
   "mood": "tell",
-  "prompt": "Tap each side of the boundary to find the perimeter.",
-  "spoken": "Tap each side of the boundary to find the perimeter.",
+  "prompt": "Find the perimeter of the plus-shaped figure.",
+  "spoken": "Find the perimeter of the plus-shaped figure.",
   "voice_id": "kokoro:am_fenrir",
   "model_id": "kokoro-82m-v1.0@f3ff357",
   "speed": 0.78,
-  "sounds": "tˈæp ˈiʧ sˈId ʌv ðə bˈWndəɹi tə fˈInd ðə pəɹˈɪməTəɹ."
+  "sounds": "fˈInd ðə pəɹˈɪməTəɹ ʌv ðə plˌʌsʃˈApt fˈɪɡjəɹ."
 }

@@ -5,7 +5,8 @@
  *   42  its area? 20 / 18 / 9 cm2
  *   43  "5 x 4 = 20 cm2" in it: tap the bottom one
  *   44  its area? 50 / 30 / 15 cm2
- *   45  "10 x 5 = 50 cm2" in it: the whole shape? 70 / 30 / 38 cm2
+ *   45  "10 x 5 = 50 cm2" in it: what is the area of the composite shape?
+ *       100 / 70 / 90 cm2 (LxD review)
  *   46  the card: cut vertically 45 + 25 = 70, cut horizontally 20 + 50 = 70
  *
  * The shape starts in the middle of the board (nothing beside it while the
@@ -192,27 +193,13 @@
         ], function () {
           return s.q.away().then(function () {
             s.q = C.question({
-              title: 'qWhole', values: [70, 30, 38], right: 0,
-              wrongs: { 1: 'wSubtracted', 2: 'wPerimAdd2' }, remind: 'a38Title',
+              title: 'qWhole', values: [100, 70, 90], right: 1,
+              wrongs: { 0: 'wAddAreas2', 2: 'wAddAreas2' }, remind: 'a38Title',
               cues: {
-                wSubtracted: function () {
-                  return [['Add the two areas', function () { return s.pp.concat(totals()); }, function () {
+                wAddAreas2: function () {
+                  return [['Add the areas of the two rectangles', function () { return s.pp.concat(totals()); }, function () {
                     return anim(B.markPulse(totals(), 1));
                   }]];
-                },
-                wPerimAdd2: function () {
-                  return [
-                    ["That's the perimeter", function () { return [s.wBound]; }, function () {
-                      if (!s.wBound) {
-                        s.wBound = G.line(s.cutG, L.A, L.A, { cls: 'is-bound' });
-                        s.wBound.setAttribute('d', G.pathOf(L.pts));
-                      }
-                      return anim(B.fadeIn([s.wBound], 0.3));
-                    }],
-                    ['Add the areas', function () { return s.pp.concat(totals()); }, function () {
-                      return Promise.all([anim(B.fadeTo([s.wBound], 0, 0.3)), anim(B.markPulse(totals(), 1))]);
-                    }]
-                  ];
                 }
               }
             });

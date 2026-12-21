@@ -1,42 +1,42 @@
 [
   {
-    "text": "Now",
-    "start": 0.275,
-    "end": 0.537
+    "text": "What",
+    "start": 0.25,
+    "end": 0.425
   },
   {
-    "text": "find",
-    "start": 0.537,
-    "end": 0.838
+    "text": "is",
+    "start": 0.425,
+    "end": 0.588
   },
   {
     "text": "the",
-    "start": 0.838,
-    "end": 0.963
+    "start": 0.588,
+    "end": 0.762
   },
   {
     "text": "area",
-    "start": 0.963,
-    "end": 1.4
+    "start": 0.762,
+    "end": 1.2
   },
   {
     "text": "of",
-    "start": 1.4,
-    "end": 1.488
+    "start": 1.2,
+    "end": 1.288
   },
   {
     "text": "the",
-    "start": 1.488,
-    "end": 1.575
+    "start": 1.288,
+    "end": 1.375
   },
   {
     "text": "composite",
-    "start": 1.575,
-    "end": 2.325
+    "start": 1.375,
+    "end": 2.1
   },
   {
     "text": "shape",
-    "start": 2.325,
-    "end": 3.125
+    "start": 2.1,
+    "end": 2.875
   }
 ]

@@ -10,6 +10,7 @@
  *      middle; the sled runs on and out past the window's right edge
  *   2  as he lands, the sprite-sheet Swifty takes the film's Swifty's place,
  *      on the same spot at the same size, at once -- no cross-fade
+ *      (then, the sled gone, he grows to HELLO_GROW about his feet)
  *   3  he waves and says hello in a speech bubble over him, its tail
  *      pointing down at his hat, a sentence at a time
  *   4  he is gone: a little gather, and he shrinks away
@@ -74,6 +75,10 @@
   var NO_FILM_CELL = { x: 19.6, y: 41.1, size: 23.1 };
   var SLED_EDGE = 12;           /* film px: how far past the window's edge the sled starts and ends */
   var SLED_EASE = 1.6;          /* its way in, eased out to a stand: this hard */
+  /* LxD review: too much empty space round him on the opening. Once he has
+     landed and the sled has gone, he grows to this size (about his feet,
+     so he stays on the snow) -- about the reference game's mascot. */
+  var HELLO_GROW = 1.5;
 
   var BEAT = K.BEAT, SHORT = K.SHORT, LOOK = K.LOOK;
   var WELCOME_FADE = 150;       /* ms: the welcome page's last moment of fading out */
@@ -630,6 +635,7 @@
     filmDraw(-1);
     bubbleShut();
     slotOnFilm();
+    M.set(dom.slot, { clearProps: 'transform' });
     mascot.placeIn(dom.slot);
     M.set(mascot.el, { opacity: 0, clearProps: 'transform' });
     mascot.idle();
@@ -663,6 +669,18 @@
   function filmIn() {
     sfx('whoosh', dom.film);
     return playFilm();
+  }
+
+  /* He grows a little where he stands, about his feet (eased out, with a
+     touch of bounce: he is arriving). His cell, not the bird, is scaled:
+     placeBubble reads the cell's box, so the bubble stands over him at
+     his new size. */
+  function grow() {
+    var e = dom.slot;
+    var tl = M.timeline({ willChange: e, willChangeValue: 'transform' });
+    tl.set(e, { transformOrigin: (MID * 100) + '% ' + (FEET * 100) + '%' });
+    tl.to(e, { scale: HELLO_GROW, duration: M.dur(0.5), ease: 'back.out(1.4)' });
+    return anim(tl);
   }
 
   function hello() { return sayInBubble('h1Hey'); }
@@ -718,6 +736,7 @@
         return anim(Promise.race([ready, new Promise(function (r) { setTimeout(r, LOAD_CAP); })]));
       },
       filmIn,
+      grow,
       function () { return Flow.wait(SHORT); },
       hello,
       function () { return Flow.wait(LOOK); },

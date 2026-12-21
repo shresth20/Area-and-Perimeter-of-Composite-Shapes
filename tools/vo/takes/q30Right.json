@@ -1,0 +1,12 @@
+{
+  "key": "q30Right",
+  "text": "Correct! Add the lengths of all 12 sides to get 56 cm.",
+  "said": "Correct! Add the lengths of all 12 sides to get 56 centimetres.",
+  "mood": "right",
+  "prompt": "[cheerfully] Correct! Add the lengths of all 12 sides to get 56 centimetres.",
+  "spoken": "Correct! Add the lengths of all 12 sides to get 56 centimetres.",
+  "voice_id": "kokoro:am_fenrir",
+  "model_id": "kokoro-82m-v1.0@f3ff357",
+  "speed": 0.78,
+  "sounds": "kəɹˈɛkt! ˈæd ðə lˈɛŋθs ʌv ˈɔl twˈɛlv sˈIdz tə ɡɛt fˈɪfti sˈɪks sˈɛntəmˌiTəɹz."
+}

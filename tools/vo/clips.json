@@ -190,12 +190,12 @@
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
   "a38Ask": {
-    "text": "Now find the area of the composite shape.",
-    "said": "Now find the area of the composite shape.",
-    "ms": 2870,
+    "text": "What is the area of the composite shape?",
+    "said": "What is the area of the composite shape?",
+    "ms": 2620,
     "cues": "matched 100%",
     "take": "a38Ask.wav",
-    "sha": "5dd807947b72",
+    "sha": "70dcca7d631e",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
@@ -759,53 +759,43 @@
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
-  "q26Inside": {
-    "text": "Tap an outside edge.",
-    "said": "Tap an outside edge.",
-    "ms": 1800,
-    "cues": "matched 100%",
-    "take": "q26Inside.wav",
-    "sha": "dc628c188f19",
-    "voice_id": "kokoro:am_fenrir",
-    "model_id": "kokoro-82m-v1.0@f3ff357"
-  },
   "q26Plus": {
-    "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. Tap each boundary side to find the perimeter.",
-    "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. Tap each boundary side to find the perimeter.",
-    "ms": 12130,
+    "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. What is its perimeter?",
+    "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?",
+    "ms": 9780,
     "cues": "matched 100%",
     "take": "q26Plus.wav",
-    "sha": "b6a1314c75fb",
+    "sha": "419343e8518e",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
   "q26Title": {
-    "text": "Tap each side of the boundary to find the perimeter.",
-    "said": "Tap each side of the boundary to find the perimeter.",
-    "ms": 3670,
+    "text": "Find the perimeter of the plus-shaped figure.",
+    "said": "Find the perimeter of the plus-shaped figure.",
+    "ms": 3070,
     "cues": "matched 100%",
     "take": "q26Title.wav",
-    "sha": "7d1bc7bc8bac",
+    "sha": "40e52ebfce6d",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
-  "q27Three": {
-    "text": "4 cm, 5 cm, 5 cm.",
-    "said": "4 centimetres, 5 centimetres, 5 centimetres.",
-    "ms": 4110,
+  "q26Wrong": {
+    "text": "Not quite. Add all 12 sides: four sides are 4 cm and eight are 5 cm.",
+    "said": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
+    "ms": 7740,
     "cues": "matched 100%",
-    "take": "q27Three.wav",
-    "sha": "c4dc60fb44cd",
+    "take": "q26Wrong.wav",
+    "sha": "847962f2e8f9",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
-  "q30All": {
-    "text": "4 cm, 5 cm, 5 cm. Add the lengths of all 12 sides to get 56 cm.",
-    "said": "4 centimetres, 5 centimetres, 5 centimetres. Add the lengths of all 12 sides to get 56 centimetres.",
-    "ms": 10050,
+  "q30Right": {
+    "text": "Correct! Add the lengths of all 12 sides to get 56 cm.",
+    "said": "Correct! Add the lengths of all 12 sides to get 56 centimetres.",
+    "ms": 5720,
     "cues": "matched 100%",
-    "take": "q30All.wav",
-    "sha": "d6145f122a28",
+    "take": "q30Right.wav",
+    "sha": "aec1722bc606",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
@@ -909,23 +899,23 @@
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
-  "wPerimAdd": {
-    "text": "That's the perimeter. Add the areas of the rectangle and the square.",
-    "said": "That's the perimeter. Add the areas of the rectangle and the square.",
-    "ms": 4840,
+  "wAddAreas": {
+    "text": "Not quite. Add the area of the rectangle and the area of the square.",
+    "said": "Not quite. Add the area of the rectangle and the area of the square.",
+    "ms": 4980,
     "cues": "matched 100%",
-    "take": "wPerimAdd.wav",
-    "sha": "bcb2f34c5564",
+    "take": "wAddAreas.wav",
+    "sha": "39c5c989619a",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
-  "wPerimAdd2": {
-    "text": "That's the perimeter. Add the areas of the two rectangles.",
-    "said": "That's the perimeter. Add the areas of the two rectangles.",
-    "ms": 4410,
+  "wAddAreas2": {
+    "text": "Not quite. Add the areas of the two rectangles.",
+    "said": "Not quite. Add the areas of the two rectangles.",
+    "ms": 3680,
     "cues": "matched 100%",
-    "take": "wPerimAdd2.wav",
-    "sha": "6e4fd95d88b4",
+    "take": "wAddAreas2.wav",
+    "sha": "e33516dc3b9f",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   },
@@ -936,16 +926,6 @@
     "cues": "matched 100%",
     "take": "wPerimLB.wav",
     "sha": "9d799c938893",
-    "voice_id": "kokoro:am_fenrir",
-    "model_id": "kokoro-82m-v1.0@f3ff357"
-  },
-  "wSubtracted": {
-    "text": "Add the two areas instead of subtracting.",
-    "said": "Add the two areas instead of subtracting.",
-    "ms": 2980,
-    "cues": "matched 100%",
-    "take": "wSubtracted.wav",
-    "sha": "b01b1d12b235",
     "voice_id": "kokoro:am_fenrir",
     "model_id": "kokoro-82m-v1.0@f3ff357"
   }
