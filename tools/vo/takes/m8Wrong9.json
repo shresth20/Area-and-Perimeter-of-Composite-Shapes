@@ -3,10 +3,7 @@
   "text": "9 cm is the total height. Subtract the height of the square.",
   "said": "9 centimetres is the total height. Subtract the height of the square.",
   "mood": "wrong",
-  "prompt": "[gently] 9 centimetres is the total height. Subtract the height of the square.",
-  "spoken": "9 centimetres is the total height. Subtract the height of the square.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "nˈIn sˈɛntəmˌiTəɹz ɪz ðə tˈOTᵊl hˈIt. səbtɹˈækt ðə hˈIt ʌv ðə skwˈɛɹ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

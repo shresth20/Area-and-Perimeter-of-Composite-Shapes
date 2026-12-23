@@ -1,37 +1,37 @@
 [
   {
     "text": "Both",
-    "start": 0.25,
-    "end": 0.55
+    "start": 0.0,
+    "end": 0.52
   },
   {
     "text": "methods",
-    "start": 0.55,
-    "end": 1.05
+    "start": 0.52,
+    "end": 0.98
   },
   {
     "text": "give",
-    "start": 1.05,
-    "end": 1.212
+    "start": 0.98,
+    "end": 1.2
   },
   {
     "text": "the",
-    "start": 1.212,
-    "end": 1.35
+    "start": 1.2,
+    "end": 1.36
   },
   {
     "text": "same",
-    "start": 1.35,
-    "end": 1.762
+    "start": 1.36,
+    "end": 1.74
   },
   {
     "text": "total",
-    "start": 1.762,
-    "end": 2.263
+    "start": 1.74,
+    "end": 2.14
   },
   {
-    "text": "area",
-    "start": 2.263,
-    "end": 3.125
+    "text": "area.",
+    "start": 2.14,
+    "end": 2.5
   }
 ]

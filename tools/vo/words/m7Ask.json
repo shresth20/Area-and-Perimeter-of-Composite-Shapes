@@ -1,37 +1,37 @@
 [
   {
     "text": "What",
-    "start": 0.25,
-    "end": 0.425
+    "start": 0.0,
+    "end": 0.44
   },
   {
     "text": "is",
-    "start": 0.425,
+    "start": 0.44,
     "end": 0.6
   },
   {
     "text": "the",
     "start": 0.6,
-    "end": 0.738
+    "end": 0.76
   },
   {
     "text": "width",
-    "start": 0.738,
-    "end": 1.113
+    "start": 0.76,
+    "end": 1.12
   },
   {
     "text": "of",
-    "start": 1.113,
-    "end": 1.188
+    "start": 1.12,
+    "end": 1.38
   },
   {
     "text": "the",
-    "start": 1.188,
-    "end": 1.288
+    "start": 1.38,
+    "end": 1.5
   },
   {
-    "text": "rectangle",
-    "start": 1.288,
-    "end": 2.575
+    "text": "rectangle?",
+    "start": 1.5,
+    "end": 1.78
   }
 ]

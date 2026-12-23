@@ -3,10 +3,7 @@
   "text": "9 cm. Now add the lengths of all six sides: 5 + 4 + 5 + 5 + 10 + 9 = 38 cm.",
   "said": "9 centimetres. Now add the lengths of all six sides: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
   "mood": "tell",
-  "prompt": "9 centimetres. Now add the lengths of all six sides: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
-  "spoken": "9 centimetres. Now add the lengths of all six sides: 5 plus 4 plus 5 plus 5 plus 10 plus 9 equals 38 centimetres.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "nˈIn sˈɛntəmˌiTəɹz. nˈW ˈæd ðə lˈɛŋθs ʌv ˈɔl sˈɪks sˈIdz: fˈIv plˈʌs fˈɔɹ plˈʌs fˈIv plˈʌs fˈIv plˈʌs tˈɛn plˈʌs nˈIn ˈikwᵊlz θˈɜɹTi ˈAt sˈɛntəmˌiTəɹz."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

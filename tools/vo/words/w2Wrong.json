@@ -1,42 +1,42 @@
 [
   {
     "text": "Try",
-    "start": 0.25,
-    "end": 0.588
+    "start": 0.0,
+    "end": 0.48
   },
   {
-    "text": "again",
-    "start": 0.588,
-    "end": 1.125
+    "text": "again!",
+    "start": 0.48,
+    "end": 0.98
   },
   {
     "text": "Align",
-    "start": 1.212,
-    "end": 1.587
+    "start": 1.5,
+    "end": 1.92
   },
   {
     "text": "the",
-    "start": 1.587,
-    "end": 1.688
+    "start": 1.92,
+    "end": 2.06
   },
   {
     "text": "square",
-    "start": 1.688,
-    "end": 2.138
+    "start": 2.06,
+    "end": 2.38
   },
   {
     "text": "with",
-    "start": 2.138,
-    "end": 2.237
+    "start": 2.38,
+    "end": 2.68
   },
   {
     "text": "the",
-    "start": 2.237,
-    "end": 2.337
+    "start": 2.68,
+    "end": 2.84
   },
   {
-    "text": "rectangle",
-    "start": 2.337,
-    "end": 3.6
+    "text": "rectangle.",
+    "start": 2.84,
+    "end": 3.3
   }
 ]

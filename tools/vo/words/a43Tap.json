@@ -1,77 +1,77 @@
 [
   {
     "text": "The",
-    "start": 0.25,
-    "end": 0.45
+    "start": 0.0,
+    "end": 0.38
   },
   {
     "text": "area",
-    "start": 0.45,
-    "end": 0.963
+    "start": 0.38,
+    "end": 0.74
   },
   {
     "text": "of",
-    "start": 0.963,
-    "end": 1.125
+    "start": 0.74,
+    "end": 0.96
   },
   {
     "text": "the",
-    "start": 1.125,
-    "end": 1.275
+    "start": 0.96,
+    "end": 1.14
   },
   {
     "text": "top",
-    "start": 1.275,
-    "end": 1.738
+    "start": 1.14,
+    "end": 1.32
   },
   {
     "text": "rectangle",
-    "start": 1.738,
-    "end": 2.675
+    "start": 1.32,
+    "end": 1.84
   },
   {
     "text": "is",
-    "start": 2.675,
-    "end": 2.925
+    "start": 1.84,
+    "end": 2.16
   },
   {
     "text": "20",
-    "start": 2.925,
-    "end": 3.475
+    "start": 2.16,
+    "end": 2.62
   },
   {
     "text": "square",
-    "start": 3.475,
-    "end": 4.025
+    "start": 2.62,
+    "end": 3.0
   },
   {
-    "text": "centimetres",
-    "start": 4.025,
-    "end": 5.2
+    "text": "centimeters.",
+    "start": 3.0,
+    "end": 3.58
   },
   {
-    "text": "Now",
-    "start": 5.35,
-    "end": 5.725
+    "text": "Now,",
+    "start": 4.2,
+    "end": 4.54
   },
   {
     "text": "tap",
-    "start": 5.725,
-    "end": 6.125
+    "start": 4.74,
+    "end": 5.0
   },
   {
     "text": "the",
-    "start": 6.125,
-    "end": 6.263
+    "start": 5.0,
+    "end": 5.22
   },
   {
     "text": "bottom",
-    "start": 6.263,
-    "end": 6.787
+    "start": 5.22,
+    "end": 5.54
   },
   {
-    "text": "rectangle",
-    "start": 6.787,
-    "end": 8.125
+    "text": "rectangle.",
+    "start": 5.54,
+    "end": 6.1
   }
 ]

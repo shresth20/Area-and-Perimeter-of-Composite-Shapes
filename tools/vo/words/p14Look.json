@@ -1,42 +1,42 @@
 [
   {
     "text": "Look",
-    "start": 0.275,
-    "end": 0.463
+    "start": 0.0,
+    "end": 0.42
   },
   {
     "text": "at",
-    "start": 0.463,
-    "end": 0.537
+    "start": 0.42,
+    "end": 0.6
   },
   {
     "text": "the",
-    "start": 0.537,
-    "end": 0.637
+    "start": 0.6,
+    "end": 0.72
   },
   {
     "text": "boundary",
-    "start": 0.637,
-    "end": 1.25
+    "start": 0.72,
+    "end": 1.14
   },
   {
     "text": "of",
-    "start": 1.25,
-    "end": 1.337
+    "start": 1.14,
+    "end": 1.44
   },
   {
     "text": "this",
-    "start": 1.337,
-    "end": 1.587
+    "start": 1.44,
+    "end": 1.6
   },
   {
     "text": "composite",
-    "start": 1.587,
-    "end": 2.35
+    "start": 1.6,
+    "end": 2.14
   },
   {
-    "text": "shape",
-    "start": 2.35,
-    "end": 3.15
+    "text": "shape.",
+    "start": 2.14,
+    "end": 2.6
   }
 ]

@@ -1,52 +1,52 @@
 [
   {
     "text": "Start",
-    "start": 0.25,
-    "end": 0.588
+    "start": 0.0,
+    "end": 0.54
   },
   {
     "text": "with",
-    "start": 0.588,
-    "end": 0.713
+    "start": 0.54,
+    "end": 0.74
   },
   {
     "text": "the",
-    "start": 0.713,
-    "end": 0.812
+    "start": 0.74,
+    "end": 0.9
   },
   {
     "text": "top",
-    "start": 0.812,
-    "end": 1.212
+    "start": 0.9,
+    "end": 1.12
   },
   {
     "text": "side",
-    "start": 1.212,
-    "end": 1.775
+    "start": 1.12,
+    "end": 1.52
   },
   {
     "text": "and",
-    "start": 1.775,
-    "end": 1.938
+    "start": 1.52,
+    "end": 1.76
   },
   {
     "text": "move",
-    "start": 1.938,
-    "end": 2.25
+    "start": 1.76,
+    "end": 2.06
   },
   {
     "text": "around",
-    "start": 2.25,
-    "end": 2.638
+    "start": 2.06,
+    "end": 2.4
   },
   {
     "text": "the",
-    "start": 2.638,
-    "end": 2.725
+    "start": 2.4,
+    "end": 2.58
   },
   {
-    "text": "boundary",
-    "start": 2.725,
-    "end": 3.825
+    "text": "boundary.",
+    "start": 2.58,
+    "end": 2.92
   }
 ]

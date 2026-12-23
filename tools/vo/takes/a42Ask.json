@@ -3,10 +3,7 @@
   "text": "What is the area of the top rectangle?",
   "said": "What is the area of the top rectangle?",
   "mood": "ask",
-  "prompt": "What is the area of the top rectangle?",
-  "spoken": "What is the area of the top rectangle?",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "wˌʌt ɪz ði ˈɛɹiə ʌv ðə tˈɑp ɹˈɛktˌæŋɡᵊl?"
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

@@ -1,37 +1,42 @@
 [
   {
     "text": "Find",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.62
   },
   {
     "text": "the",
-    "start": 0.537,
-    "end": 0.637
+    "start": 0.62,
+    "end": 0.82
   },
   {
     "text": "perimeter",
-    "start": 0.637,
-    "end": 1.363
+    "start": 0.82,
+    "end": 1.22
   },
   {
     "text": "of",
-    "start": 1.363,
-    "end": 1.488
+    "start": 1.22,
+    "end": 1.56
   },
   {
     "text": "the",
-    "start": 1.488,
-    "end": 1.587
+    "start": 1.56,
+    "end": 1.78
   },
   {
-    "text": "plus-shaped",
-    "start": 1.587,
-    "end": 2.388
+    "text": "plus",
+    "start": 1.78,
+    "end": 1.98
   },
   {
-    "text": "figure",
-    "start": 2.388,
-    "end": 3.325
+    "text": "-shaped",
+    "start": 1.98,
+    "end": 2.32
+  },
+  {
+    "text": "figure.",
+    "start": 2.32,
+    "end": 2.74
   }
 ]

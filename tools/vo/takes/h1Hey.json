@@ -3,10 +3,7 @@
   "text": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
   "said": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
   "mood": "hello",
-  "prompt": "[excited] Hey there! Today, let's explore the area and perimeter of composite shapes.",
-  "spoken": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "hˈA ðˈɛɹ! tədˈA, lˈɛts ɪksplˈɔɹ ði ˈɛɹiə ænd pəɹˈɪməTəɹ ʌv kəmpˈɑzət ʃˈAps."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

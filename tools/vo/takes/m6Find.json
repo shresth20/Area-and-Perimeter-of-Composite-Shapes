@@ -3,10 +3,7 @@
   "text": "This composite shape is 9 cm tall and 10 cm wide at the bottom. Each side of the square is 5 cm. Let's find the missing lengths.",
   "said": "This composite shape is 9 centimetres tall and 10 centimetres wide at the bottom. Each side of the square is 5 centimetres. Let's find the missing lengths.",
   "mood": "tell",
-  "prompt": "This composite shape is 9 centimetres tall and 10 centimetres wide at the bottom. Each side of the square is 5 centimetres. Let's find the missing lengths.",
-  "spoken": "This composite shape is 9 centimetres tall and 10 centimetres wide at the bottom. Each side of the square is 5 centimetres. Let's find the missing lengths.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ðˌɪs kəmpˈɑzət ʃˈAp ɪz nˈIn sˈɛntəmˌiTəɹz tˈɔl ænd tˈɛn sˈɛntəmˌiTəɹz wˈId æt ðə bˈɑTəm. ˈiʧ sˈId ʌv ðə skwˈɛɹ ɪz fˈIv sˈɛntəmˌiTəɹz. lˈɛts fˈInd ðə mˈɪsɪŋ lˈɛŋθs."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

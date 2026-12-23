@@ -3,10 +3,7 @@
   "text": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
   "said": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
   "mood": "tell",
-  "prompt": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
-  "spoken": "The area of the top rectangle is 20 square centimetres. Now tap the bottom rectangle.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ði ˈɛɹiə ʌv ðə tˈɑp ɹˈɛktˌæŋɡᵊl ɪz twˈɛnti skwˈɛɹ sˈɛntəmˌiTəɹz. nˈW tˈæp ðə bˈɑTəm ɹˈɛktˌæŋɡᵊl."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

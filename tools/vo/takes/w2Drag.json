@@ -3,10 +3,7 @@
   "text": "Drag the square to join it to the rectangle.",
   "said": "Drag the square to join it to the rectangle.",
   "mood": "tell",
-  "prompt": "Drag the square to join it to the rectangle.",
-  "spoken": "Drag the square to join it to the rectangle.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "dɹˈæɡ ðə skwˈɛɹ tə ʤˈYn ɪt tə ðə ɹˈɛktˌæŋɡᵊl."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

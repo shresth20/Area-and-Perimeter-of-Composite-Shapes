@@ -1,62 +1,62 @@
 [
   {
     "text": "9",
-    "start": 0.3,
-    "end": 0.7
+    "start": 0.0,
+    "end": 0.52
   },
   {
-    "text": "centimetres",
-    "start": 0.7,
-    "end": 1.663
+    "text": "cm",
+    "start": 0.52,
+    "end": 1.1
   },
   {
     "text": "is",
-    "start": 1.663,
-    "end": 1.875
+    "start": 1.1,
+    "end": 1.44
   },
   {
     "text": "the",
-    "start": 1.875,
-    "end": 2.013
+    "start": 1.44,
+    "end": 1.62
   },
   {
     "text": "total",
-    "start": 2.013,
-    "end": 2.562
+    "start": 1.62,
+    "end": 1.96
   },
   {
-    "text": "height",
-    "start": 2.562,
-    "end": 3.125
+    "text": "height.",
+    "start": 1.96,
+    "end": 2.4
   },
   {
     "text": "Subtract",
-    "start": 3.275,
-    "end": 4.025
+    "start": 2.92,
+    "end": 3.42
   },
   {
     "text": "the",
-    "start": 4.025,
-    "end": 4.162
+    "start": 3.42,
+    "end": 3.64
   },
   {
     "text": "height",
-    "start": 4.162,
-    "end": 4.525
+    "start": 3.64,
+    "end": 3.88
   },
   {
     "text": "of",
-    "start": 4.525,
-    "end": 4.612
+    "start": 3.88,
+    "end": 4.1
   },
   {
     "text": "the",
-    "start": 4.612,
-    "end": 4.713
+    "start": 4.1,
+    "end": 4.22
   },
   {
-    "text": "square",
-    "start": 4.713,
-    "end": 5.725
+    "text": "square.",
+    "start": 4.22,
+    "end": 4.5
   }
 ]

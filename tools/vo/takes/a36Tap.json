@@ -3,10 +3,7 @@
   "text": "The area of the rectangle is 45 square centimetres. Now tap the square.",
   "said": "The area of the rectangle is 45 square centimetres. Now tap the square.",
   "mood": "tell",
-  "prompt": "The area of the rectangle is 45 square centimetres. Now tap the square.",
-  "spoken": "The area of the rectangle is 45 square centimetres. Now tap the square.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ði ˈɛɹiə ʌv ðə ɹˈɛktˌæŋɡᵊl ɪz fˈɔɹTi fˈIv skwˈɛɹ sˈɛntəmˌiTəɹz. nˈW tˈæp ðə skwˈɛɹ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

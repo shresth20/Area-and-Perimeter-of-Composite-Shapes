@@ -1,37 +1,37 @@
 [
   {
     "text": "Find",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.56
   },
   {
     "text": "the",
-    "start": 0.537,
-    "end": 0.662
+    "start": 0.56,
+    "end": 0.82
   },
   {
     "text": "area",
-    "start": 0.662,
-    "end": 1.1
+    "start": 0.82,
+    "end": 1.14
   },
   {
     "text": "of",
-    "start": 1.1,
-    "end": 1.188
+    "start": 1.14,
+    "end": 1.38
   },
   {
     "text": "the",
-    "start": 1.188,
-    "end": 1.288
+    "start": 1.38,
+    "end": 1.56
   },
   {
     "text": "top",
-    "start": 1.288,
-    "end": 1.688
+    "start": 1.56,
+    "end": 1.8
   },
   {
-    "text": "rectangle",
-    "start": 1.688,
-    "end": 2.95
+    "text": "rectangle.",
+    "start": 1.8,
+    "end": 2.3
   }
 ]

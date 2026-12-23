@@ -3,10 +3,7 @@
   "text": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
   "said": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
   "mood": "tell",
-  "prompt": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
-  "spoken": "Let's divide this composite shape into two simple shapes. Join the glowing points.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "lˈɛts dəvˈId ðɪs kəmpˈɑzət ʃˈAp ˈɪntu tˈu sˈɪmpəl ʃˈAps. ʤˈYn ðə ɡlˈOɪŋ pˈYnts."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

@@ -1,87 +1,87 @@
 [
   {
     "text": "Well",
-    "start": 0.275,
-    "end": 0.588
+    "start": 0.0,
+    "end": 0.54
   },
   {
-    "text": "done",
-    "start": 0.588,
-    "end": 1.025
+    "text": "done!",
+    "start": 0.54,
+    "end": 0.96
   },
   {
     "text": "The",
-    "start": 1.113,
-    "end": 1.262
+    "start": 1.56,
+    "end": 1.7
   },
   {
     "text": "right",
-    "start": 1.262,
-    "end": 1.613
+    "start": 1.7,
+    "end": 1.94
   },
   {
     "text": "border",
-    "start": 1.613,
-    "end": 2.138
+    "start": 1.94,
+    "end": 2.3
   },
   {
     "text": "is",
-    "start": 2.138,
-    "end": 2.375
+    "start": 2.3,
+    "end": 2.56
   },
   {
-    "text": "6",
-    "start": 2.375,
-    "end": 2.788
+    "text": "six",
+    "start": 2.56,
+    "end": 2.9
   },
   {
-    "text": "centimetres",
-    "start": 2.788,
-    "end": 3.575
+    "text": "centimeters",
+    "start": 2.9,
+    "end": 3.38
   },
   {
     "text": "wide",
-    "start": 3.575,
-    "end": 4.125
+    "start": 3.38,
+    "end": 3.9
   },
   {
     "text": "and",
-    "start": 4.2,
-    "end": 4.312
+    "start": 3.9,
+    "end": 4.26
   },
   {
     "text": "the",
-    "start": 4.312,
-    "end": 4.412
+    "start": 4.26,
+    "end": 4.42
   },
   {
     "text": "bottom",
-    "start": 4.412,
-    "end": 4.938
+    "start": 4.42,
+    "end": 4.7
   },
   {
     "text": "border",
-    "start": 4.938,
-    "end": 5.463
+    "start": 4.7,
+    "end": 5.1
   },
   {
     "text": "is",
-    "start": 5.463,
-    "end": 5.7
+    "start": 5.1,
+    "end": 5.36
   },
   {
-    "text": "2",
-    "start": 5.7,
-    "end": 6.075
+    "text": "two",
+    "start": 5.36,
+    "end": 5.64
   },
   {
-    "text": "centimetres",
-    "start": 6.075,
-    "end": 6.85
+    "text": "centimeters",
+    "start": 5.64,
+    "end": 6.18
   },
   {
-    "text": "wide",
-    "start": 6.85,
-    "end": 7.85
+    "text": "wide.",
+    "start": 6.18,
+    "end": 6.62
   }
 ]

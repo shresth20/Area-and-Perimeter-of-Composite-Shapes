@@ -3,10 +3,7 @@
   "text": "Not quite. Add the areas of the two rectangles.",
   "said": "Not quite. Add the areas of the two rectangles.",
   "mood": "wrong",
-  "prompt": "[gently] Not quite. Add the areas of the two rectangles.",
-  "spoken": "Not quite. Add the areas of the two rectangles.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "nˌɑt kwˈIt. ˈæd ði ˈɛɹiəz ʌv ðə tˈu ɹˈɛktˌæŋɡᵊlz."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

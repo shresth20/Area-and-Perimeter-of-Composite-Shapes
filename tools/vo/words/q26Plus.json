@@ -1,97 +1,102 @@
 [
   {
     "text": "Look",
-    "start": 0.325,
-    "end": 0.55
+    "start": 0.0,
+    "end": 0.46
   },
   {
     "text": "at",
-    "start": 0.55,
-    "end": 0.675
+    "start": 0.46,
+    "end": 0.66
   },
   {
     "text": "this",
-    "start": 0.675,
-    "end": 0.975
+    "start": 0.66,
+    "end": 0.82
   },
   {
-    "text": "plus-shaped",
-    "start": 0.975,
-    "end": 1.875
+    "text": "plus",
+    "start": 0.82,
+    "end": 1.2
   },
   {
-    "text": "figure",
-    "start": 1.875,
-    "end": 2.625
+    "text": "-shaped",
+    "start": 1.2,
+    "end": 1.5
+  },
+  {
+    "text": "figure.",
+    "start": 1.5,
+    "end": 1.94
   },
   {
     "text": "Each",
-    "start": 2.763,
-    "end": 3.175
+    "start": 2.5,
+    "end": 2.7
   },
   {
     "text": "arm",
-    "start": 3.175,
-    "end": 3.688
+    "start": 2.7,
+    "end": 3.06
   },
   {
     "text": "is",
-    "start": 3.688,
-    "end": 3.962
+    "start": 3.06,
+    "end": 3.3
   },
   {
-    "text": "4",
-    "start": 3.962,
-    "end": 4.4
+    "text": "four",
+    "start": 3.3,
+    "end": 3.64
   },
   {
-    "text": "centimetres",
-    "start": 4.4,
-    "end": 5.2
+    "text": "centimeters",
+    "start": 3.64,
+    "end": 4.18
   },
   {
     "text": "wide",
-    "start": 5.2,
-    "end": 5.725
+    "start": 4.18,
+    "end": 4.66
   },
   {
     "text": "and",
-    "start": 5.725,
-    "end": 5.838
+    "start": 4.66,
+    "end": 4.98
   },
   {
     "text": "extends",
-    "start": 5.838,
-    "end": 6.575
+    "start": 4.98,
+    "end": 5.54
   },
   {
-    "text": "5",
-    "start": 6.575,
-    "end": 7.075
+    "text": "five",
+    "start": 5.54,
+    "end": 5.94
   },
   {
-    "text": "centimetres",
-    "start": 7.075,
-    "end": 8.125
+    "text": "centimeters.",
+    "start": 5.94,
+    "end": 6.5
   },
   {
     "text": "What",
-    "start": 8.238,
-    "end": 8.425
+    "start": 7.16,
+    "end": 7.36
   },
   {
     "text": "is",
-    "start": 8.425,
-    "end": 8.6
+    "start": 7.36,
+    "end": 7.52
   },
   {
     "text": "its",
-    "start": 8.6,
-    "end": 8.838
+    "start": 7.52,
+    "end": 7.68
   },
   {
-    "text": "perimeter",
-    "start": 8.838,
-    "end": 10.1
+    "text": "perimeter?",
+    "start": 7.68,
+    "end": 8.08
   }
 ]

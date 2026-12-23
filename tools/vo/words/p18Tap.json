@@ -1,52 +1,52 @@
 [
   {
     "text": "Let's",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.62
   },
   {
     "text": "find",
-    "start": 0.537,
-    "end": 0.838
+    "start": 0.62,
+    "end": 0.84
   },
   {
     "text": "the",
-    "start": 0.838,
-    "end": 0.925
+    "start": 0.84,
+    "end": 1.02
   },
   {
-    "text": "perimeter",
-    "start": 0.925,
-    "end": 1.725
+    "text": "perimeter.",
+    "start": 1.02,
+    "end": 1.42
   },
   {
     "text": "Tap",
-    "start": 1.837,
-    "end": 2.237
+    "start": 2.1,
+    "end": 2.26
   },
   {
     "text": "each",
-    "start": 2.237,
-    "end": 2.562
+    "start": 2.26,
+    "end": 2.64
   },
   {
     "text": "boundary",
-    "start": 2.562,
-    "end": 3.2
+    "start": 2.64,
+    "end": 3.08
   },
   {
     "text": "side",
-    "start": 3.2,
-    "end": 3.625
+    "start": 3.08,
+    "end": 3.48
   },
   {
     "text": "in",
-    "start": 3.625,
-    "end": 3.788
+    "start": 3.48,
+    "end": 3.7
   },
   {
-    "text": "order",
-    "start": 3.788,
-    "end": 4.675
+    "text": "order.",
+    "start": 3.7,
+    "end": 4.02
   }
 ]

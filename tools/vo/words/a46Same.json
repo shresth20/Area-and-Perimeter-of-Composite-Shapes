@@ -1,107 +1,107 @@
 [
   {
     "text": "Both",
-    "start": 0.275,
-    "end": 0.662
+    "start": 0.0,
+    "end": 0.48
   },
   {
     "text": "methods",
-    "start": 0.662,
-    "end": 1.288
+    "start": 0.48,
+    "end": 0.96
   },
   {
     "text": "give",
-    "start": 1.288,
-    "end": 1.55
+    "start": 0.96,
+    "end": 1.16
   },
   {
     "text": "the",
-    "start": 1.55,
-    "end": 1.738
+    "start": 1.16,
+    "end": 1.32
   },
   {
     "text": "same",
-    "start": 1.738,
-    "end": 2.237
+    "start": 1.32,
+    "end": 1.68
   },
   {
     "text": "area",
-    "start": 2.237,
-    "end": 2.8
+    "start": 1.68,
+    "end": 2.1
   },
   {
     "text": "of",
-    "start": 2.8,
-    "end": 3.075
+    "start": 2.1,
+    "end": 2.36
   },
   {
     "text": "70",
-    "start": 3.075,
-    "end": 3.75
+    "start": 2.36,
+    "end": 2.88
   },
   {
     "text": "square",
-    "start": 3.75,
-    "end": 4.3
+    "start": 2.88,
+    "end": 3.24
   },
   {
-    "text": "centimetres",
-    "start": 4.3,
-    "end": 5.625
+    "text": "centimeters.",
+    "start": 3.24,
+    "end": 3.82
   },
   {
     "text": "The",
-    "start": 5.737,
-    "end": 5.9
+    "start": 4.46,
+    "end": 4.62
   },
   {
     "text": "total",
-    "start": 5.9,
-    "end": 6.463
+    "start": 4.62,
+    "end": 4.92
   },
   {
     "text": "area",
-    "start": 6.463,
-    "end": 6.963
+    "start": 4.92,
+    "end": 5.32
   },
   {
     "text": "remains",
-    "start": 6.963,
-    "end": 7.675
+    "start": 5.32,
+    "end": 5.68
   },
   {
     "text": "the",
-    "start": 7.675,
-    "end": 7.825
+    "start": 5.68,
+    "end": 5.92
   },
   {
-    "text": "same",
-    "start": 7.825,
-    "end": 8.35
+    "text": "same,",
+    "start": 5.92,
+    "end": 6.34
   },
   {
     "text": "however",
-    "start": 8.463,
-    "end": 9.062
+    "start": 6.56,
+    "end": 6.88
   },
   {
     "text": "we",
-    "start": 9.062,
-    "end": 9.262
+    "start": 6.88,
+    "end": 7.18
   },
   {
     "text": "divide",
-    "start": 9.262,
-    "end": 9.825
+    "start": 7.18,
+    "end": 7.46
   },
   {
     "text": "the",
-    "start": 9.825,
-    "end": 9.975
+    "start": 7.46,
+    "end": 7.64
   },
   {
-    "text": "shape",
-    "start": 9.975,
-    "end": 10.875
+    "text": "shape.",
+    "start": 7.64,
+    "end": 7.94
   }
 ]

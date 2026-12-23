@@ -1,47 +1,52 @@
 [
   {
     "text": "The",
-    "start": 0.25,
-    "end": 0.362
+    "start": 0.0,
+    "end": 0.34
   },
   {
     "text": "perimeter",
-    "start": 0.362,
-    "end": 1.175
+    "start": 0.34,
+    "end": 0.78
   },
   {
     "text": "of",
-    "start": 1.175,
-    "end": 1.325
+    "start": 0.78,
+    "end": 1.02
   },
   {
     "text": "this",
-    "start": 1.325,
-    "end": 1.625
+    "start": 1.02,
+    "end": 1.18
   },
   {
-    "text": "plus-shaped",
-    "start": 1.625,
-    "end": 2.487
+    "text": "plus",
+    "start": 1.18,
+    "end": 1.5
+  },
+  {
+    "text": "-shaped",
+    "start": 1.5,
+    "end": 1.82
   },
   {
     "text": "figure",
-    "start": 2.487,
-    "end": 3.125
+    "start": 1.82,
+    "end": 2.22
   },
   {
     "text": "is",
-    "start": 3.125,
-    "end": 3.413
+    "start": 2.22,
+    "end": 2.56
   },
   {
     "text": "56",
-    "start": 3.413,
-    "end": 4.312
+    "start": 2.56,
+    "end": 3.18
   },
   {
-    "text": "centimetres",
-    "start": 4.312,
-    "end": 5.55
+    "text": "centimeters.",
+    "start": 3.18,
+    "end": 3.78
   }
 ]

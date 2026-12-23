@@ -1,122 +1,122 @@
 [
   {
     "text": "9",
-    "start": 0.375,
-    "end": 0.75
+    "start": 0.0,
+    "end": 0.54
   },
   {
-    "text": "centimetres",
-    "start": 0.75,
-    "end": 1.875
+    "text": "centimeters.",
+    "start": 0.54,
+    "end": 1.12
   },
   {
-    "text": "Now",
-    "start": 2.0,
-    "end": 2.375
+    "text": "Now,",
+    "start": 1.76,
+    "end": 1.98
   },
   {
     "text": "add",
-    "start": 2.375,
-    "end": 2.7
+    "start": 2.3,
+    "end": 2.54
   },
   {
     "text": "the",
-    "start": 2.7,
-    "end": 2.875
+    "start": 2.54,
+    "end": 2.7
   },
   {
     "text": "lengths",
-    "start": 2.875,
-    "end": 3.4
+    "start": 2.7,
+    "end": 2.98
   },
   {
     "text": "of",
-    "start": 3.4,
-    "end": 3.562
+    "start": 2.98,
+    "end": 3.24
   },
   {
     "text": "all",
-    "start": 3.562,
-    "end": 3.925
+    "start": 3.24,
+    "end": 3.54
   },
   {
     "text": "six",
-    "start": 3.925,
-    "end": 4.325
+    "start": 3.54,
+    "end": 3.9
   },
   {
-    "text": "sides",
-    "start": 4.325,
-    "end": 5.175
+    "text": "sides.",
+    "start": 3.9,
+    "end": 4.44
   },
   {
     "text": "5",
-    "start": 5.325,
-    "end": 5.838
+    "start": 5.02,
+    "end": 5.34
   },
   {
     "text": "plus",
-    "start": 5.838,
-    "end": 6.275
+    "start": 5.34,
+    "end": 5.66
   },
   {
     "text": "4",
-    "start": 6.275,
-    "end": 6.688
+    "start": 5.66,
+    "end": 6.14
   },
   {
     "text": "plus",
-    "start": 6.688,
-    "end": 7.125
+    "start": 6.14,
+    "end": 6.54
   },
   {
     "text": "5",
-    "start": 7.125,
-    "end": 7.638
+    "start": 6.54,
+    "end": 7.16
   },
   {
     "text": "plus",
-    "start": 7.638,
-    "end": 8.05
+    "start": 7.16,
+    "end": 7.52
   },
   {
     "text": "5",
-    "start": 8.05,
-    "end": 8.562
+    "start": 7.52,
+    "end": 8.14
   },
   {
     "text": "plus",
-    "start": 8.562,
-    "end": 8.975
+    "start": 8.14,
+    "end": 8.46
   },
   {
     "text": "10",
-    "start": 8.975,
-    "end": 9.412
+    "start": 8.46,
+    "end": 8.94
   },
   {
     "text": "plus",
-    "start": 9.412,
-    "end": 9.812
+    "start": 8.94,
+    "end": 9.38
   },
   {
     "text": "9",
-    "start": 9.812,
-    "end": 10.312
+    "start": 9.38,
+    "end": 9.94
   },
   {
     "text": "equals",
-    "start": 10.312,
-    "end": 10.925
+    "start": 9.94,
+    "end": 10.58
   },
   {
     "text": "38",
-    "start": 10.925,
-    "end": 11.75
+    "start": 10.58,
+    "end": 11.16
   },
   {
-    "text": "centimetres",
-    "start": 11.75,
-    "end": 13.25
+    "text": "centimeters.",
+    "start": 11.16,
+    "end": 11.78
   }
 ]

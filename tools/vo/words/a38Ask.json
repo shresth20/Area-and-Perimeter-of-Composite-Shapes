@@ -1,42 +1,42 @@
 [
   {
     "text": "What",
-    "start": 0.25,
-    "end": 0.425
+    "start": 0.0,
+    "end": 0.4
   },
   {
     "text": "is",
-    "start": 0.425,
-    "end": 0.588
+    "start": 0.4,
+    "end": 0.56
   },
   {
     "text": "the",
-    "start": 0.588,
-    "end": 0.762
+    "start": 0.56,
+    "end": 0.72
   },
   {
     "text": "area",
-    "start": 0.762,
-    "end": 1.2
+    "start": 0.72,
+    "end": 1.18
   },
   {
     "text": "of",
-    "start": 1.2,
-    "end": 1.288
+    "start": 1.18,
+    "end": 1.44
   },
   {
     "text": "the",
-    "start": 1.288,
-    "end": 1.375
+    "start": 1.44,
+    "end": 1.56
   },
   {
     "text": "composite",
-    "start": 1.375,
-    "end": 2.1
+    "start": 1.56,
+    "end": 2.0
   },
   {
-    "text": "shape",
-    "start": 2.1,
-    "end": 2.875
+    "text": "shape?",
+    "start": 2.0,
+    "end": 2.36
   }
 ]

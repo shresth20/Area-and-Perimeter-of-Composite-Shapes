@@ -1,27 +1,27 @@
 [
   {
     "text": "Select",
-    "start": 0.275,
-    "end": 0.662
+    "start": 0.0,
+    "end": 0.58
   },
   {
     "text": "the",
-    "start": 0.662,
-    "end": 0.762
+    "start": 0.58,
+    "end": 0.88
   },
   {
     "text": "top",
-    "start": 0.762,
-    "end": 1.125
+    "start": 0.88,
+    "end": 1.14
   },
   {
     "text": "rectangle",
-    "start": 1.125,
-    "end": 1.837
+    "start": 1.14,
+    "end": 1.62
   },
   {
-    "text": "first",
-    "start": 1.837,
-    "end": 2.725
+    "text": "first.",
+    "start": 1.62,
+    "end": 2.08
   }
 ]

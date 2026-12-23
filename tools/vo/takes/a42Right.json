@@ -3,10 +3,7 @@
   "text": "Correct! 5 × 4 = 20 cm².",
   "said": "Correct! 5 times 4 equals 20 square centimetres.",
   "mood": "right",
-  "prompt": "[cheerfully] Correct! 5 times 4 equals 20 square centimetres.",
-  "spoken": "Correct! 5 times 4 equals 20 square centimetres.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "kəɹˈɛkt! fˈIv tˈImz fˈɔɹ ˈikwᵊlz twˈɛnti skwˈɛɹ sˈɛntəmˌiTəɹz."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

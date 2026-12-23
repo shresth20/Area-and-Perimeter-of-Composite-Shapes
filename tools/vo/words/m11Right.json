@@ -1,47 +1,47 @@
 [
   {
-    "text": "Correct",
-    "start": 0.25,
-    "end": 0.825
+    "text": "Correct!",
+    "start": 0.0,
+    "end": 0.68
   },
   {
     "text": "15",
-    "start": 0.912,
-    "end": 1.475
+    "start": 1.32,
+    "end": 1.78
   },
   {
     "text": "minus",
-    "start": 1.475,
-    "end": 1.887
+    "start": 1.78,
+    "end": 2.14
   },
   {
     "text": "3",
-    "start": 1.887,
-    "end": 2.2
+    "start": 2.14,
+    "end": 2.52
   },
   {
     "text": "minus",
-    "start": 2.2,
-    "end": 2.675
+    "start": 2.52,
+    "end": 2.92
   },
   {
     "text": "6",
-    "start": 2.675,
-    "end": 3.163
+    "start": 2.92,
+    "end": 3.42
   },
   {
     "text": "equals",
-    "start": 3.163,
-    "end": 3.725
+    "start": 3.42,
+    "end": 3.9
   },
   {
     "text": "6",
-    "start": 3.725,
-    "end": 4.088
+    "start": 3.9,
+    "end": 4.26
   },
   {
-    "text": "centimetres",
-    "start": 4.088,
-    "end": 5.3
+    "text": "centimeters.",
+    "start": 4.26,
+    "end": 4.76
   }
 ]

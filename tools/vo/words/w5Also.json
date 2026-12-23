@@ -1,97 +1,97 @@
 [
   {
     "text": "This",
-    "start": 0.275,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.52
   },
   {
     "text": "is",
-    "start": 0.537,
-    "end": 0.775
+    "start": 0.52,
+    "end": 0.78
   },
   {
     "text": "also",
-    "start": 0.775,
-    "end": 1.363
+    "start": 0.78,
+    "end": 1.26
   },
   {
     "text": "a",
-    "start": 1.363,
-    "end": 1.488
+    "start": 1.26,
+    "end": 1.54
   },
   {
     "text": "composite",
-    "start": 1.488,
-    "end": 2.375
+    "start": 1.54,
+    "end": 1.96
   },
   {
-    "text": "shape",
-    "start": 2.375,
-    "end": 3.075
+    "text": "shape.",
+    "start": 1.96,
+    "end": 2.42
   },
   {
     "text": "A",
-    "start": 3.212,
-    "end": 3.337
+    "start": 2.94,
+    "end": 3.02
   },
   {
     "text": "composite",
-    "start": 3.337,
-    "end": 4.15
+    "start": 3.02,
+    "end": 3.48
   },
   {
     "text": "shape",
-    "start": 4.15,
-    "end": 4.588
+    "start": 3.48,
+    "end": 3.88
   },
   {
     "text": "can",
-    "start": 4.588,
-    "end": 4.787
+    "start": 3.88,
+    "end": 4.1
   },
   {
     "text": "also",
-    "start": 4.787,
-    "end": 5.287
+    "start": 4.1,
+    "end": 4.5
   },
   {
     "text": "be",
-    "start": 5.287,
-    "end": 5.513
+    "start": 4.5,
+    "end": 4.72
   },
   {
     "text": "made",
-    "start": 5.513,
-    "end": 5.938
+    "start": 4.72,
+    "end": 4.98
   },
   {
     "text": "by",
-    "start": 5.938,
-    "end": 6.188
+    "start": 4.98,
+    "end": 5.18
   },
   {
     "text": "removing",
-    "start": 6.188,
-    "end": 6.862
+    "start": 5.18,
+    "end": 5.58
   },
   {
     "text": "one",
-    "start": 6.862,
-    "end": 7.225
+    "start": 5.58,
+    "end": 5.92
   },
   {
     "text": "shape",
-    "start": 7.225,
-    "end": 7.638
+    "start": 5.92,
+    "end": 6.28
   },
   {
     "text": "from",
-    "start": 7.638,
-    "end": 7.825
+    "start": 6.28,
+    "end": 6.54
   },
   {
-    "text": "another",
-    "start": 7.825,
-    "end": 8.85
+    "text": "another.",
+    "start": 6.54,
+    "end": 6.84
   }
 ]

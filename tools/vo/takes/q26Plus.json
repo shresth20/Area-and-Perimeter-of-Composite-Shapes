@@ -3,10 +3,7 @@
   "text": "Look at this plus-shaped figure. Each arm is 4 cm wide and extends 5 cm. What is its perimeter?",
   "said": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?",
   "mood": "tell",
-  "prompt": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?",
-  "spoken": "Look at this plus-shaped figure. Each arm is 4 centimetres wide and extends 5 centimetres. What is its perimeter?",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "lˈʊk æt ðɪs plˌʌsʃˈApt fˈɪɡjəɹ. ˈiʧ ˈɑɹm ɪz fˈɔɹ sˈɛntəmˌiTəɹz wˈId ænd ɪkstˈɛndz fˈIv sˈɛntəmˌiTəɹz. wˌʌt ɪz ɪts pəɹˈɪməTəɹ?"
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

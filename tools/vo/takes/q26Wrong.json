@@ -3,10 +3,7 @@
   "text": "Not quite. Add all 12 sides: four sides are 4 cm and eight are 5 cm.",
   "said": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
   "mood": "wrong",
-  "prompt": "[gently] Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
-  "spoken": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "nˌɑt kwˈIt. ˈæd ˈɔl twˈɛlv sˈIdz: fˈɔɹ sˈIdz ɑɹ fˈɔɹ sˈɛntəmˌiTəɹz ænd ˈAt ɑɹ fˈIv sˈɛntəmˌiTəɹz."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

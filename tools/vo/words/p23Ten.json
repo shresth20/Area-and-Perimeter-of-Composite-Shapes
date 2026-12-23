@@ -1,12 +1,12 @@
 [
   {
     "text": "10",
-    "start": 0.25,
-    "end": 0.588
+    "start": 0.0,
+    "end": 0.48
   },
   {
-    "text": "centimetres",
-    "start": 0.588,
-    "end": 1.825
+    "text": "centimeters.",
+    "start": 0.48,
+    "end": 1.04
   }
 ]

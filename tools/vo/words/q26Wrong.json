@@ -1,82 +1,82 @@
 [
   {
     "text": "Not",
-    "start": 0.3,
-    "end": 0.613
+    "start": 0.0,
+    "end": 0.64
   },
   {
-    "text": "quite",
-    "start": 0.613,
-    "end": 1.075
+    "text": "quite.",
+    "start": 0.64,
+    "end": 1.06
   },
   {
     "text": "Add",
-    "start": 1.188,
-    "end": 1.425
+    "start": 1.7,
+    "end": 1.92
   },
   {
     "text": "all",
-    "start": 1.425,
-    "end": 1.712
+    "start": 1.92,
+    "end": 2.3
   },
   {
     "text": "12",
-    "start": 1.712,
-    "end": 2.2
+    "start": 2.3,
+    "end": 2.68
   },
   {
-    "text": "sides",
-    "start": 2.2,
-    "end": 2.95
-  },
-  {
-    "text": "four",
-    "start": 3.1,
-    "end": 3.5
-  },
-  {
-    "text": "sides",
-    "start": 3.5,
-    "end": 4.05
-  },
-  {
-    "text": "are",
-    "start": 4.05,
-    "end": 4.237
+    "text": "sides.",
+    "start": 2.68,
+    "end": 3.28
   },
   {
     "text": "4",
-    "start": 4.237,
-    "end": 4.65
+    "start": 3.88,
+    "end": 4.04
   },
   {
-    "text": "centimetres",
-    "start": 4.65,
-    "end": 5.513
-  },
-  {
-    "text": "and",
-    "start": 5.513,
-    "end": 5.7
-  },
-  {
-    "text": "eight",
-    "start": 5.7,
-    "end": 6.062
+    "text": "sides",
+    "start": 4.04,
+    "end": 4.46
   },
   {
     "text": "are",
-    "start": 6.062,
-    "end": 6.287
+    "start": 4.46,
+    "end": 4.66
+  },
+  {
+    "text": "4",
+    "start": 4.66,
+    "end": 5.02
+  },
+  {
+    "text": "cm",
+    "start": 5.02,
+    "end": 5.5
+  },
+  {
+    "text": "and",
+    "start": 5.5,
+    "end": 6.08
+  },
+  {
+    "text": "8",
+    "start": 6.08,
+    "end": 6.44
+  },
+  {
+    "text": "are",
+    "start": 6.44,
+    "end": 6.72
   },
   {
     "text": "5",
-    "start": 6.287,
-    "end": 6.787
+    "start": 6.72,
+    "end": 7.1
   },
   {
-    "text": "centimetres",
-    "start": 6.787,
-    "end": 8.05
+    "text": "cm.",
+    "start": 7.1,
+    "end": 7.54
   }
 ]

@@ -3,10 +3,7 @@
   "text": "Find the perimeter of the plus-shaped figure.",
   "said": "Find the perimeter of the plus-shaped figure.",
   "mood": "tell",
-  "prompt": "Find the perimeter of the plus-shaped figure.",
-  "spoken": "Find the perimeter of the plus-shaped figure.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "fˈInd ðə pəɹˈɪməTəɹ ʌv ðə plˌʌsʃˈApt fˈɪɡjəɹ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

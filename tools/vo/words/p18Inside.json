@@ -1,47 +1,47 @@
 [
   {
     "text": "That",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.54
   },
   {
     "text": "is",
-    "start": 0.537,
-    "end": 0.713
+    "start": 0.54,
+    "end": 0.76
   },
   {
     "text": "an",
-    "start": 0.713,
-    "end": 0.8
+    "start": 0.76,
+    "end": 0.92
   },
   {
     "text": "internal",
-    "start": 0.8,
-    "end": 1.438
+    "start": 0.92,
+    "end": 1.5
   },
   {
-    "text": "line",
-    "start": 1.438,
-    "end": 1.975
+    "text": "line.",
+    "start": 1.5,
+    "end": 1.96
   },
   {
     "text": "Tap",
-    "start": 2.087,
-    "end": 2.438
+    "start": 2.5,
+    "end": 2.68
   },
   {
     "text": "an",
-    "start": 2.438,
-    "end": 2.538
+    "start": 2.68,
+    "end": 2.9
   },
   {
     "text": "outside",
-    "start": 2.538,
-    "end": 3.225
+    "start": 2.9,
+    "end": 3.46
   },
   {
-    "text": "edge",
-    "start": 3.225,
-    "end": 4.025
+    "text": "edge.",
+    "start": 3.46,
+    "end": 3.88
   }
 ]

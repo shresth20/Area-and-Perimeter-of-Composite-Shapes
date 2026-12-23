@@ -3,10 +3,7 @@
   "text": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
   "said": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
   "mood": "tell",
-  "prompt": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
-  "spoken": "Add 45 and 25 to get 70 square centimetres. The area of the composite shape is 70 square centimetres.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ˈæd fˈɔɹTi fˈIv ænd twˈɛnti fˈIv tə ɡɛt sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz. ði ˈɛɹiə ʌv ðə kəmpˈɑzət ʃˈAp ɪz sˈɛvənti skwˈɛɹ sˈɛntəmˌiTəɹz."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

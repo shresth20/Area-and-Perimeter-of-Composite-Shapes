@@ -3,10 +3,7 @@
   "text": "That's the perimeter. Multiply the length by the breadth.",
   "said": "That's the perimeter. Multiply the length by the breadth.",
   "mood": "wrong",
-  "prompt": "[gently] That's the perimeter. Multiply the length by the breadth.",
-  "spoken": "That's the perimeter. Multiply the length by the breadth.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ðˈæts ðə pəɹˈɪməTəɹ. mˈʌltəplˌI ðə lˈɛŋθ bI ðə bɹˈɛdθ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

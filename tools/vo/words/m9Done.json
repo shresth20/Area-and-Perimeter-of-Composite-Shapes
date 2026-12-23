@@ -1,92 +1,92 @@
 [
   {
     "text": "Well",
-    "start": 0.3,
-    "end": 0.613
+    "start": 0.0,
+    "end": 0.54
   },
   {
-    "text": "done",
-    "start": 0.613,
-    "end": 1.025
+    "text": "done!",
+    "start": 0.54,
+    "end": 0.94
   },
   {
     "text": "The",
-    "start": 1.1,
-    "end": 1.238
+    "start": 1.54,
+    "end": 1.66
   },
   {
     "text": "rectangle",
-    "start": 1.238,
-    "end": 2.138
+    "start": 1.66,
+    "end": 2.16
   },
   {
     "text": "is",
-    "start": 2.138,
-    "end": 2.413
+    "start": 2.16,
+    "end": 2.48
   },
   {
-    "text": "5",
-    "start": 2.413,
-    "end": 2.938
+    "text": "five",
+    "start": 2.48,
+    "end": 2.82
   },
   {
-    "text": "centimetres",
-    "start": 2.938,
-    "end": 3.7
+    "text": "centimeters",
+    "start": 2.82,
+    "end": 3.32
   },
   {
     "text": "wide",
-    "start": 3.7,
-    "end": 4.3
+    "start": 3.32,
+    "end": 3.8
   },
   {
     "text": "and",
-    "start": 4.375,
-    "end": 4.487
+    "start": 3.8,
+    "end": 4.18
   },
   {
     "text": "the",
-    "start": 4.487,
-    "end": 4.588
+    "start": 4.18,
+    "end": 4.34
   },
   {
     "text": "part",
-    "start": 4.588,
-    "end": 4.95
+    "start": 4.34,
+    "end": 4.54
   },
   {
     "text": "above",
-    "start": 4.95,
-    "end": 5.325
+    "start": 4.54,
+    "end": 4.9
   },
   {
     "text": "the",
-    "start": 5.325,
-    "end": 5.463
+    "start": 4.9,
+    "end": 5.14
   },
   {
     "text": "square",
-    "start": 5.463,
-    "end": 6.062
+    "start": 5.14,
+    "end": 5.46
   },
   {
     "text": "is",
-    "start": 6.062,
-    "end": 6.325
+    "start": 5.46,
+    "end": 5.74
   },
   {
-    "text": "4",
-    "start": 6.325,
-    "end": 6.75
+    "text": "four",
+    "start": 5.74,
+    "end": 6.06
   },
   {
-    "text": "centimetres",
-    "start": 6.75,
-    "end": 7.487
+    "text": "centimeters",
+    "start": 6.06,
+    "end": 6.6
   },
   {
-    "text": "tall",
-    "start": 7.487,
-    "end": 8.475
+    "text": "tall.",
+    "start": 6.6,
+    "end": 7.04
   }
 ]

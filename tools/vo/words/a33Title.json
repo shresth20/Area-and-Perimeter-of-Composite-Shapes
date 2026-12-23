@@ -1,42 +1,42 @@
 [
   {
     "text": "Join",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.52
   },
   {
     "text": "the",
-    "start": 0.537,
-    "end": 0.637
+    "start": 0.52,
+    "end": 0.74
   },
   {
     "text": "glowing",
-    "start": 0.637,
-    "end": 1.113
+    "start": 0.74,
+    "end": 1.02
   },
   {
     "text": "points",
-    "start": 1.113,
-    "end": 1.538
+    "start": 1.02,
+    "end": 1.44
   },
   {
     "text": "to",
-    "start": 1.538,
-    "end": 1.65
+    "start": 1.44,
+    "end": 1.66
   },
   {
     "text": "divide",
-    "start": 1.65,
-    "end": 2.087
+    "start": 1.66,
+    "end": 1.98
   },
   {
     "text": "the",
-    "start": 2.087,
-    "end": 2.225
+    "start": 1.98,
+    "end": 2.18
   },
   {
-    "text": "shape",
-    "start": 2.225,
-    "end": 3.025
+    "text": "shape.",
+    "start": 2.18,
+    "end": 2.48
   }
 ]

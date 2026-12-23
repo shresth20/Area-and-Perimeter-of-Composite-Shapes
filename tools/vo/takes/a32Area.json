@@ -3,10 +3,7 @@
   "text": "We've found the perimeter. Now let's find the area of this shape.",
   "said": "We've found the perimeter. Now let's find the area of this shape.",
   "mood": "tell",
-  "prompt": "We've found the perimeter. Now let's find the area of this shape.",
-  "spoken": "We've found the perimeter. Now let's find the area of this shape.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "wˌiv fˈWnd ðə pəɹˈɪməTəɹ. nˈW lˈɛts fˈInd ði ˈɛɹiə ʌv ðɪs ʃˈAp."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

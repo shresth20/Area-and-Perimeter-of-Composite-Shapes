@@ -1,57 +1,57 @@
 [
   {
     "text": "Can",
-    "start": 0.25,
-    "end": 0.45
+    "start": 0.0,
+    "end": 0.36
   },
   {
     "text": "we",
-    "start": 0.45,
-    "end": 0.613
+    "start": 0.36,
+    "end": 0.56
   },
   {
     "text": "divide",
-    "start": 0.613,
-    "end": 1.125
+    "start": 0.56,
+    "end": 0.92
   },
   {
     "text": "this",
-    "start": 1.125,
-    "end": 1.363
+    "start": 0.92,
+    "end": 1.12
   },
   {
     "text": "shape",
-    "start": 1.363,
-    "end": 1.7
+    "start": 1.12,
+    "end": 1.42
   },
   {
     "text": "another",
-    "start": 1.7,
-    "end": 2.237
+    "start": 1.42,
+    "end": 1.76
   },
   {
-    "text": "way",
-    "start": 2.237,
-    "end": 2.7
+    "text": "way?",
+    "start": 1.76,
+    "end": 2.12
   },
   {
     "text": "Join",
-    "start": 2.85,
-    "end": 3.212
+    "start": 2.68,
+    "end": 2.84
   },
   {
     "text": "the",
-    "start": 3.212,
-    "end": 3.312
+    "start": 2.84,
+    "end": 3.1
   },
   {
     "text": "glowing",
-    "start": 3.312,
-    "end": 3.837
+    "start": 3.1,
+    "end": 3.42
   },
   {
-    "text": "points",
-    "start": 3.837,
-    "end": 4.75
+    "text": "points.",
+    "start": 3.42,
+    "end": 3.9
   }
 ]

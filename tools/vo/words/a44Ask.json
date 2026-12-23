@@ -1,42 +1,42 @@
 [
   {
     "text": "What",
-    "start": 0.25,
-    "end": 0.425
+    "start": 0.0,
+    "end": 0.48
   },
   {
     "text": "is",
-    "start": 0.425,
-    "end": 0.588
+    "start": 0.48,
+    "end": 0.64
   },
   {
     "text": "the",
-    "start": 0.588,
-    "end": 0.762
+    "start": 0.64,
+    "end": 0.82
   },
   {
     "text": "area",
-    "start": 0.762,
-    "end": 1.312
+    "start": 0.82,
+    "end": 1.18
   },
   {
     "text": "of",
-    "start": 1.312,
-    "end": 1.438
+    "start": 1.18,
+    "end": 1.48
   },
   {
     "text": "the",
-    "start": 1.438,
-    "end": 1.538
+    "start": 1.48,
+    "end": 1.66
   },
   {
     "text": "bottom",
-    "start": 1.538,
-    "end": 2.038
+    "start": 1.66,
+    "end": 1.92
   },
   {
-    "text": "rectangle",
-    "start": 2.038,
-    "end": 3.275
+    "text": "rectangle?",
+    "start": 1.92,
+    "end": 2.3
   }
 ]

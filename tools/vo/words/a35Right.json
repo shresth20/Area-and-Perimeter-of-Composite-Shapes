@@ -1,42 +1,42 @@
 [
   {
-    "text": "Correct",
-    "start": 0.25,
-    "end": 0.8
+    "text": "Correct!",
+    "start": 0.0,
+    "end": 0.64
   },
   {
-    "text": "5",
-    "start": 0.887,
-    "end": 1.288
+    "text": "Five",
+    "start": 1.36,
+    "end": 1.6
   },
   {
     "text": "times",
-    "start": 1.288,
-    "end": 1.788
+    "start": 1.6,
+    "end": 1.92
   },
   {
-    "text": "9",
-    "start": 1.788,
-    "end": 2.225
+    "text": "nine",
+    "start": 1.92,
+    "end": 2.34
   },
   {
     "text": "equals",
-    "start": 2.225,
-    "end": 2.75
+    "start": 2.34,
+    "end": 2.82
   },
   {
     "text": "45",
-    "start": 2.75,
-    "end": 3.65
+    "start": 2.82,
+    "end": 3.52
   },
   {
     "text": "square",
-    "start": 3.65,
-    "end": 4.112
+    "start": 3.52,
+    "end": 3.98
   },
   {
-    "text": "centimetres",
-    "start": 4.112,
-    "end": 5.325
+    "text": "centimeters.",
+    "start": 3.98,
+    "end": 4.48
   }
 ]

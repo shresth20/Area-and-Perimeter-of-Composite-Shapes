@@ -1,37 +1,37 @@
 [
   {
     "text": "Multiply",
-    "start": 0.25,
-    "end": 0.95
+    "start": 0.0,
+    "end": 0.8
   },
   {
     "text": "5",
-    "start": 0.95,
-    "end": 1.363
+    "start": 0.8,
+    "end": 1.26
   },
   {
     "text": "by",
-    "start": 1.363,
-    "end": 1.587
+    "start": 1.26,
+    "end": 1.52
   },
   {
     "text": "9",
-    "start": 1.587,
-    "end": 1.988
+    "start": 1.52,
+    "end": 2.0
   },
   {
     "text": "instead",
-    "start": 1.988,
-    "end": 2.413
+    "start": 2.0,
+    "end": 2.4
   },
   {
     "text": "of",
-    "start": 2.413,
-    "end": 2.538
+    "start": 2.4,
+    "end": 2.62
   },
   {
-    "text": "adding",
-    "start": 2.538,
-    "end": 3.425
+    "text": "adding.",
+    "start": 2.62,
+    "end": 2.9
   }
 ]

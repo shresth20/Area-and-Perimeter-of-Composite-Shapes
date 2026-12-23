@@ -3,10 +3,7 @@
   "text": "How tall is the part of the rectangle above the square?",
   "said": "How tall is the part of the rectangle above the square?",
   "mood": "ask",
-  "prompt": "How tall is the part of the rectangle above the square?",
-  "spoken": "How tall is the part of the rectangle above the square?",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "hˌW tˈɔl ɪz ðə pˈɑɹt ʌv ðə ɹˈɛktˌæŋɡᵊl əbˈʌv ðə skwˈɛɹ?"
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

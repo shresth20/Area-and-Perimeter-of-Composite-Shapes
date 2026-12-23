@@ -3,10 +3,7 @@
   "text": "Multiply 5 by 4 instead of adding.",
   "said": "Multiply 5 by 4 instead of adding.",
   "mood": "wrong",
-  "prompt": "[gently] Multiply 5 by 4 instead of adding.",
-  "spoken": "Multiply 5 by 4 instead of adding.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "mˈʌltəplˌI fˈIv bI fˈɔɹ ɪnstˈɛd ʌv ˈædɪŋ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

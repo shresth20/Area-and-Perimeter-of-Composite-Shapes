@@ -3,10 +3,7 @@
   "text": "Well done! You can now find the area and perimeter of composite shapes.",
   "said": "Well done! You can now find the area and perimeter of composite shapes.",
   "mood": "right",
-  "prompt": "[cheerfully] Well done! You can now find the area and perimeter of composite shapes.",
-  "spoken": "Well done! You can now find the area and perimeter of composite shapes.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "wˈɛl dˈʌn! jˌu kæn nˈW fˈInd ði ˈɛɹiə ænd pəɹˈɪməTəɹ ʌv kəmpˈɑzət ʃˈAps."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

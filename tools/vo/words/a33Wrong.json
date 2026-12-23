@@ -1,27 +1,27 @@
 [
   {
     "text": "Join",
-    "start": 0.25,
-    "end": 0.512
+    "start": 0.0,
+    "end": 0.58
   },
   {
     "text": "the",
-    "start": 0.512,
-    "end": 0.613
+    "start": 0.58,
+    "end": 0.82
   },
   {
     "text": "two",
-    "start": 0.613,
-    "end": 0.887
+    "start": 0.82,
+    "end": 1.12
   },
   {
     "text": "glowing",
-    "start": 0.887,
-    "end": 1.363
+    "start": 1.12,
+    "end": 1.52
   },
   {
-    "text": "points",
-    "start": 1.363,
-    "end": 2.2
+    "text": "points.",
+    "start": 1.52,
+    "end": 1.98
   }
 ]

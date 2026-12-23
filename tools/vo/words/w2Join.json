@@ -1,82 +1,82 @@
 [
   {
     "text": "Here",
-    "start": 0.275,
-    "end": 0.613
+    "start": 0.0,
+    "end": 0.56
   },
   {
     "text": "are",
-    "start": 0.613,
-    "end": 0.8
+    "start": 0.56,
+    "end": 0.84
   },
   {
     "text": "a",
-    "start": 0.8,
-    "end": 0.938
+    "start": 0.84,
+    "end": 1.04
   },
   {
     "text": "rectangle",
-    "start": 0.938,
-    "end": 1.962
+    "start": 1.04,
+    "end": 1.56
   },
   {
     "text": "and",
-    "start": 1.962,
-    "end": 2.087
+    "start": 1.56,
+    "end": 1.96
   },
   {
     "text": "a",
-    "start": 2.087,
-    "end": 2.2
+    "start": 1.96,
+    "end": 2.1
   },
   {
-    "text": "square",
-    "start": 2.2,
-    "end": 3.05
+    "text": "square.",
+    "start": 2.1,
+    "end": 2.52
   },
   {
     "text": "Drag",
-    "start": 3.225,
-    "end": 3.7
+    "start": 3.18,
+    "end": 3.34
   },
   {
     "text": "the",
-    "start": 3.7,
-    "end": 3.837
+    "start": 3.34,
+    "end": 3.58
   },
   {
     "text": "square",
-    "start": 3.837,
-    "end": 4.338
+    "start": 3.58,
+    "end": 3.9
   },
   {
     "text": "to",
-    "start": 4.338,
-    "end": 4.525
+    "start": 3.9,
+    "end": 4.14
   },
   {
     "text": "join",
-    "start": 4.525,
-    "end": 4.9
+    "start": 4.14,
+    "end": 4.46
   },
   {
     "text": "it",
-    "start": 4.9,
-    "end": 5.037
+    "start": 4.46,
+    "end": 4.68
   },
   {
     "text": "to",
-    "start": 5.037,
-    "end": 5.175
+    "start": 4.68,
+    "end": 4.8
   },
   {
     "text": "the",
-    "start": 5.175,
-    "end": 5.312
+    "start": 4.8,
+    "end": 4.94
   },
   {
-    "text": "rectangle",
-    "start": 5.312,
-    "end": 6.65
+    "text": "rectangle.",
+    "start": 4.94,
+    "end": 5.4
   }
 ]

@@ -1,137 +1,137 @@
 [
   {
     "text": "This",
-    "start": 0.325,
-    "end": 0.588
+    "start": 0.0,
+    "end": 0.5
   },
   {
     "text": "composite",
-    "start": 0.588,
-    "end": 1.425
+    "start": 0.5,
+    "end": 1.02
   },
   {
     "text": "shape",
-    "start": 1.425,
-    "end": 1.863
+    "start": 1.02,
+    "end": 1.42
   },
   {
     "text": "is",
-    "start": 1.863,
-    "end": 2.1
+    "start": 1.42,
+    "end": 1.68
   },
   {
     "text": "9",
-    "start": 2.1,
-    "end": 2.65
+    "start": 1.68,
+    "end": 2.08
   },
   {
-    "text": "centimetres",
-    "start": 2.65,
-    "end": 3.575
+    "text": "cm",
+    "start": 2.08,
+    "end": 2.62
   },
   {
     "text": "tall",
-    "start": 3.575,
-    "end": 4.162
+    "start": 2.62,
+    "end": 3.06
   },
   {
     "text": "and",
-    "start": 4.162,
-    "end": 4.35
+    "start": 3.06,
+    "end": 3.46
   },
   {
     "text": "10",
-    "start": 4.35,
-    "end": 4.8
+    "start": 3.46,
+    "end": 3.78
   },
   {
-    "text": "centimetres",
-    "start": 4.8,
-    "end": 5.725
+    "text": "cm",
+    "start": 3.78,
+    "end": 4.36
   },
   {
     "text": "wide",
-    "start": 5.725,
-    "end": 6.188
+    "start": 4.36,
+    "end": 4.78
   },
   {
     "text": "at",
-    "start": 6.188,
-    "end": 6.275
+    "start": 4.78,
+    "end": 4.98
   },
   {
     "text": "the",
-    "start": 6.275,
-    "end": 6.388
+    "start": 4.98,
+    "end": 5.12
   },
   {
-    "text": "bottom",
-    "start": 6.388,
-    "end": 7.175
+    "text": "bottom.",
+    "start": 5.12,
+    "end": 5.44
   },
   {
     "text": "Each",
-    "start": 7.338,
-    "end": 7.675
+    "start": 6.04,
+    "end": 6.26
   },
   {
     "text": "side",
-    "start": 7.675,
-    "end": 8.037
+    "start": 6.26,
+    "end": 6.54
   },
   {
     "text": "of",
-    "start": 8.037,
-    "end": 8.125
+    "start": 6.54,
+    "end": 6.7
   },
   {
     "text": "the",
-    "start": 8.125,
-    "end": 8.275
+    "start": 6.7,
+    "end": 6.82
   },
   {
     "text": "square",
-    "start": 8.275,
-    "end": 8.863
+    "start": 6.82,
+    "end": 7.12
   },
   {
     "text": "is",
-    "start": 8.863,
-    "end": 9.125
+    "start": 7.12,
+    "end": 7.4
   },
   {
     "text": "5",
-    "start": 9.125,
-    "end": 9.65
+    "start": 7.4,
+    "end": 7.8
   },
   {
-    "text": "centimetres",
-    "start": 9.65,
-    "end": 10.725
+    "text": "cm.",
+    "start": 7.8,
+    "end": 8.34
   },
   {
     "text": "Let's",
-    "start": 10.838,
-    "end": 11.188
+    "start": 9.04,
+    "end": 9.38
   },
   {
     "text": "find",
-    "start": 11.188,
-    "end": 11.537
+    "start": 9.38,
+    "end": 9.62
   },
   {
     "text": "the",
-    "start": 11.537,
-    "end": 11.662
+    "start": 9.62,
+    "end": 9.86
   },
   {
     "text": "missing",
-    "start": 11.662,
-    "end": 12.137
+    "start": 9.86,
+    "end": 10.12
   },
   {
-    "text": "lengths",
-    "start": 12.137,
-    "end": 13.225
+    "text": "lengths.",
+    "start": 10.12,
+    "end": 10.6
   }
 ]

@@ -1,32 +1,32 @@
 [
   {
     "text": "Find",
-    "start": 0.25,
-    "end": 0.537
+    "start": 0.0,
+    "end": 0.58
   },
   {
     "text": "the",
-    "start": 0.537,
-    "end": 0.662
+    "start": 0.58,
+    "end": 0.84
   },
   {
     "text": "area",
-    "start": 0.662,
-    "end": 1.062
+    "start": 0.84,
+    "end": 1.14
   },
   {
     "text": "of",
-    "start": 1.062,
-    "end": 1.137
+    "start": 1.14,
+    "end": 1.42
   },
   {
     "text": "the",
-    "start": 1.137,
-    "end": 1.238
+    "start": 1.42,
+    "end": 1.54
   },
   {
-    "text": "square",
-    "start": 1.238,
-    "end": 2.15
+    "text": "square.",
+    "start": 1.54,
+    "end": 1.84
   }
 ]

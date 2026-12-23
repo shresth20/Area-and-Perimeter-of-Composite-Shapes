@@ -1,57 +1,57 @@
 [
   {
     "text": "Perimeter",
-    "start": 0.25,
-    "end": 1.075
+    "start": 0.0,
+    "end": 0.7
   },
   {
     "text": "is",
-    "start": 1.075,
-    "end": 1.275
+    "start": 0.7,
+    "end": 1.02
   },
   {
     "text": "the",
-    "start": 1.275,
-    "end": 1.425
+    "start": 1.02,
+    "end": 1.22
   },
   {
     "text": "total",
-    "start": 1.425,
-    "end": 2.013
+    "start": 1.22,
+    "end": 1.58
   },
   {
     "text": "length",
-    "start": 2.013,
-    "end": 2.425
+    "start": 1.58,
+    "end": 1.96
   },
   {
     "text": "of",
-    "start": 2.425,
-    "end": 2.513
+    "start": 1.96,
+    "end": 2.16
   },
   {
     "text": "the",
-    "start": 2.513,
-    "end": 2.638
+    "start": 2.16,
+    "end": 2.28
   },
   {
     "text": "boundary",
-    "start": 2.638,
-    "end": 3.3
+    "start": 2.28,
+    "end": 2.68
   },
   {
     "text": "of",
-    "start": 3.3,
-    "end": 3.413
+    "start": 2.68,
+    "end": 2.94
   },
   {
     "text": "a",
-    "start": 3.413,
-    "end": 3.525
+    "start": 2.94,
+    "end": 3.04
   },
   {
-    "text": "shape",
-    "start": 3.525,
-    "end": 4.35
+    "text": "shape.",
+    "start": 3.04,
+    "end": 3.36
   }
 ]

@@ -3,10 +3,7 @@
   "text": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
   "said": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
   "mood": "tell",
-  "prompt": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
-  "spoken": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
-  "voice_id": "kokoro:am_fenrir",
-  "model_id": "kokoro-82m-v1.0@f3ff357",
-  "speed": 0.78,
-  "sounds": "ðˌɪs ɪz ˈɔlsO ɐ kəmpˈɑzət ʃˈAp. ɐ kəmpˈɑzət ʃˈAp kæn ˈɔlsO bi mˌAd bI ɹᵻmˈuvɪŋ wˈʌn ʃˈAp fɹʌm ənˈʌðəɹ."
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
 }

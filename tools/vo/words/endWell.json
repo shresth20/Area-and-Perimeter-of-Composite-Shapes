@@ -1,67 +1,67 @@
 [
   {
     "text": "Well",
-    "start": 0.25,
-    "end": 0.562
+    "start": 0.0,
+    "end": 0.44
   },
   {
-    "text": "done",
-    "start": 0.562,
-    "end": 1.025
+    "text": "done!",
+    "start": 0.44,
+    "end": 0.84
   },
   {
     "text": "You",
-    "start": 1.137,
-    "end": 1.275
+    "start": 1.32,
+    "end": 1.46
   },
   {
     "text": "can",
-    "start": 1.275,
-    "end": 1.462
+    "start": 1.46,
+    "end": 1.62
   },
   {
     "text": "now",
-    "start": 1.462,
-    "end": 1.75
+    "start": 1.62,
+    "end": 1.86
   },
   {
     "text": "find",
-    "start": 1.75,
-    "end": 2.112
+    "start": 1.86,
+    "end": 2.2
   },
   {
     "text": "the",
-    "start": 2.112,
-    "end": 2.3
+    "start": 2.2,
+    "end": 2.44
   },
   {
     "text": "area",
-    "start": 2.3,
-    "end": 2.837
+    "start": 2.44,
+    "end": 2.76
   },
   {
     "text": "and",
-    "start": 2.837,
-    "end": 2.987
+    "start": 2.76,
+    "end": 3.12
   },
   {
     "text": "perimeter",
-    "start": 2.987,
-    "end": 3.725
+    "start": 3.12,
+    "end": 3.58
   },
   {
     "text": "of",
-    "start": 3.725,
-    "end": 3.888
+    "start": 3.58,
+    "end": 3.9
   },
   {
     "text": "composite",
-    "start": 3.888,
-    "end": 4.675
+    "start": 3.9,
+    "end": 4.38
   },
   {
-    "text": "shapes",
-    "start": 4.675,
-    "end": 5.575
+    "text": "shapes.",
+    "start": 4.38,
+    "end": 4.84
   }
 ]
