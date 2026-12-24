@@ -1,0 +1,57 @@
+[
+  {
+    "text": "the",
+    "start": 0.195,
+    "end": 0.415
+  },
+  {
+    "text": "area",
+    "start": 0.415,
+    "end": 0.735
+  },
+  {
+    "text": "of",
+    "start": 0.735,
+    "end": 0.955
+  },
+  {
+    "text": "this",
+    "start": 0.955,
+    "end": 1.115
+  },
+  {
+    "text": "composite",
+    "start": 1.115,
+    "end": 1.635
+  },
+  {
+    "text": "shape",
+    "start": 1.635,
+    "end": 2.055
+  },
+  {
+    "text": "is",
+    "start": 2.055,
+    "end": 2.355
+  },
+  {
+    "text": "seventy",
+    "start": 2.355,
+    "end": 2.475
+  },
+  {
+    "text": "two",
+    "start": 2.475,
+    "end": 3.015
+  },
+  {
+    "text": "square",
+    "start": 3.015,
+    "end": 3.515
+  },
+  {
+    "text": "centimetre",
+    "start": 3.515,
+    "end": 4.348
+  }
+]

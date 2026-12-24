@@ -1,9 +1,13 @@
 {
   "key": "m10Find",
-  "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square has a side length of 6 cm. It is 3 cm from the left and 2 cm from the top. Let's find the missing border widths.",
-  "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. It is 3 centimetres from the left and 2 centimetres from the top. Let's find the missing border widths.",
+  "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square has a side length of 6 cm. Also, consider the lengths 3 cm and 2 cm. Let's find the missing lengths.",
+  "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. Also, consider the lengths 3 centimetres and 2 centimetres. Let's find the missing lengths.",
   "mood": "tell",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    11.82,
+    29.16
+  ]
 }

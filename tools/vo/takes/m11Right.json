@@ -1,9 +1,11 @@
 {
   "key": "m11Right",
-  "text": "Correct! 15 − 3 − 6 = 6 cm.",
-  "said": "Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+  "text": "Correct!",
+  "said": "Correct!",
   "mood": "right",
+  "prompt": "[cheerfully] Correct!",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3",
+  "cut": "from the take of \"Correct! 15 − 3 − 6 = 6 cm.\": 1.05-5.25 s taken out"
 }

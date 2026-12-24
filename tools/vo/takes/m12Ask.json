@@ -1,9 +1,13 @@
 {
   "key": "m12Ask",
-  "text": "How wide is the bottom border?",
-  "said": "How wide is the bottom border?",
+  "text": "What is the missing width?",
+  "said": "What is the missing width?",
   "mood": "ask",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    33.86,
+    35.56
+  ]
 }

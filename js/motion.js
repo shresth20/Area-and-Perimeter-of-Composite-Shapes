@@ -93,8 +93,20 @@
 
   /* ---------- the bridge to the game's pacing ---------- */
   var readFast  = function () { return false; };
+  var readRoom  = function () { return Infinity; };
   function bind(hooks) {
     if (hooks && typeof hooks.fast  === 'function') readFast  = hooks.fast;
+    if (hooks && typeof hooks.room  === 'function') readRoom  = hooks.room;
+  }
+
+  /* A drawing fitted to the words it goes with: the seconds asked for, or
+     fewer when the voice reaches the next thing sooner (pages.js cue), so
+     the board keeps up with the voice and the voice never waits for it.
+     tail: the seconds the drawing still needs once its stroke is done. */
+  var FIT_MIN = 0.35;   /* a stroke is never drawn faster than this */
+  function fit(seconds, tail) {
+    var room = readRoom() - (tail || 0);
+    return room >= seconds ? seconds : Math.max(Math.min(seconds, FIT_MIN), room);
   }
 
   /* Every duration in the game goes through here. Reduced motion and a skip
@@ -679,7 +691,7 @@
     /* ---- rhythm ---- */
     STAGGER_UI: STAGGER_UI, STAGGER_STEP: STAGGER_STEP,
     /* ---- scaling ---- */
-    dur: dur, gap: gap, reducedMotion: reducedMotion,
+    dur: dur, gap: gap, fit: fit, reducedMotion: reducedMotion,
     /* ---- lifecycle ---- */
     bind: bind, retire: retire, skip: skip,
     /* ---- building blocks ---- */

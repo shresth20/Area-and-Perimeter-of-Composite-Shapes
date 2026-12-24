@@ -1,0 +1,13 @@
+{
+  "key": "t1So",
+  "text": "The perimeter of this composite shape is 44 cm.",
+  "said": "The perimeter of this composite shape is 44 centimetres.",
+  "mood": "tell",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    57.84,
+    61.95
+  ]
+}

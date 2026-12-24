@@ -114,8 +114,7 @@
      row's first word).
        `clock`, when given, is the clock `due` is on -- { now(), until(t) }:
      until(t) resolves once now() reaches t. A line said by the voice runs
-     on the board's line clock, which stands still while the voice waits
-     for the board (js/pages.js), so its words wait with it. */
+     on the board's line clock (js/pages.js). */
   function revealWords(words, due, perChar, alive, at, ahead, clock) {
     var from = 0;
     var i = 0;

@@ -92,9 +92,10 @@
   /* A solid line drawn from its start to its end. */
   function growLine(line, seconds, ease) {
     M.set(line, { opacity: 1 });
+    seconds = M.fit(seconds || 0.55);
     var tl = M.timeline({ revert: function () { undash([line]); } });
-    stroke(tl, line, 0, seconds || 0.55, ease || 'power2.out');
-    pencil(tl, 0, seconds || 0.55, line);
+    stroke(tl, line, 0, seconds, ease || 'power2.out');
+    pencil(tl, 0, seconds, line);
     return tl;
   }
 
@@ -134,7 +135,7 @@
     M.set(line, { opacity: 1 });
     var reveal = maskFor(line);
     var tl = M.timeline({ revert: function () { undash([reveal]); } });
-    stroke(tl, reveal, 0, seconds || 0.7, ease || 'power1.inOut');
+    stroke(tl, reveal, 0, M.fit(seconds || 0.7), ease || 'power1.inOut');
     if (!silent) cueAt(tl, 0, 'dots', line);
     return tl;
   }
@@ -144,7 +145,7 @@
      stroke drawn behind it; then the colour is poured in. */
   function drawPoly(s, opts) {
     var o = opts || {};
-    var seconds = o.time || 1.2;
+    var seconds = M.fit(o.time || 1.2, 0.25);
     var tip = G.el('circle', { 'class': 'tg__pen', r: 7 }, s.g);
     var len = pathLength(s.edge) || 1;
     var start = s.pts[0];
@@ -330,6 +331,7 @@
   function partPulse(marks, times, secs) {
     var list = [].concat(marks).filter(Boolean);
     var n = times || 2;
+    while (n > 1 && M.fit(PULSE_SECS * n) < PULSE_SECS * n) n--;     /* as many as the words leave time for */
     function off() {
       list.forEach(function (m) { m.classList.remove('is-pulsing'); m.style.removeProperty('--pulse-times'); });
     }

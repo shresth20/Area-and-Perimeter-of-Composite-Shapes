@@ -1,57 +1,22 @@
 [
   {
-    "text": "How",
-    "start": 0.0,
-    "end": 0.48
-  },
-  {
-    "text": "tall",
-    "start": 0.48,
-    "end": 0.88
-  },
-  {
-    "text": "is",
-    "start": 0.88,
-    "end": 1.12
+    "text": "choose",
+    "start": 0.205,
+    "end": 0.505
   },
   {
     "text": "the",
-    "start": 1.12,
-    "end": 1.28
+    "start": 0.505,
+    "end": 0.745
   },
   {
-    "text": "part",
-    "start": 1.28,
-    "end": 1.46
+    "text": "correct",
+    "start": 0.745,
+    "end": 1.085
   },
   {
-    "text": "of",
-    "start": 1.46,
-    "end": 1.62
-  },
-  {
-    "text": "the",
-    "start": 1.62,
-    "end": 1.76
-  },
-  {
-    "text": "rectangle",
-    "start": 1.76,
-    "end": 2.24
-  },
-  {
-    "text": "above",
-    "start": 2.24,
-    "end": 2.7
-  },
-  {
-    "text": "the",
-    "start": 2.7,
-    "end": 2.98
-  },
-  {
-    "text": "square?",
-    "start": 2.98,
-    "end": 3.22
+    "text": "length",
+    "start": 1.085,
+    "end": 1.56
   }
 ]

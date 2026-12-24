@@ -10,53 +10,48 @@
     "end": 0.6
   },
   {
-    "text": "Today,",
-    "start": 1.02,
-    "end": 1.38
-  },
-  {
     "text": "let's",
-    "start": 1.74,
-    "end": 2.04
+    "start": 1.06,
+    "end": 1.36
   },
   {
     "text": "explore",
-    "start": 2.04,
-    "end": 2.44
+    "start": 1.36,
+    "end": 1.76
   },
   {
     "text": "the",
-    "start": 2.44,
-    "end": 2.7
+    "start": 1.76,
+    "end": 2.02
   },
   {
     "text": "area",
-    "start": 2.7,
-    "end": 3.06
+    "start": 2.02,
+    "end": 2.38
   },
   {
     "text": "and",
-    "start": 3.06,
-    "end": 3.34
+    "start": 2.38,
+    "end": 2.66
   },
   {
     "text": "perimeter",
-    "start": 3.34,
-    "end": 3.84
+    "start": 2.66,
+    "end": 3.16
   },
   {
     "text": "of",
-    "start": 3.84,
-    "end": 4.22
+    "start": 3.16,
+    "end": 3.54
   },
   {
     "text": "composite",
-    "start": 4.22,
-    "end": 4.72
+    "start": 3.54,
+    "end": 4.04
   },
   {
     "text": "shapes.",
-    "start": 4.72,
-    "end": 5.22
+    "start": 4.04,
+    "end": 4.54
   }
 ]

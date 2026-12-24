@@ -1,9 +1,13 @@
 {
   "key": "m8Ask",
-  "text": "How tall is the part of the rectangle above the square?",
-  "said": "How tall is the part of the rectangle above the square?",
+  "text": "Choose the correct length.",
+  "said": "Choose the correct length.",
   "mood": "ask",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    7.02,
+    8.78
+  ]
 }

@@ -1,0 +1,42 @@
+[
+  {
+    "text": "thats",
+    "start": 0.185,
+    "end": 0.575
+  },
+  {
+    "text": "the",
+    "start": 0.575,
+    "end": 0.815
+  },
+  {
+    "text": "large",
+    "start": 0.815,
+    "end": 1.075
+  },
+  {
+    "text": "rectangle",
+    "start": 1.075,
+    "end": 2.075
+  },
+  {
+    "text": "tap",
+    "start": 2.075,
+    "end": 2.315
+  },
+  {
+    "text": "the",
+    "start": 2.315,
+    "end": 2.575
+  },
+  {
+    "text": "smaller",
+    "start": 2.575,
+    "end": 2.915
+  },
+  {
+    "text": "rectangle",
+    "start": 2.915,
+    "end": 3.59
+  }
+]

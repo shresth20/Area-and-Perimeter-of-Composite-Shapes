@@ -1,0 +1,37 @@
+[
+  {
+    "text": "tap",
+    "start": 0.22,
+    "end": 0.46
+  },
+  {
+    "text": "the",
+    "start": 0.46,
+    "end": 0.72
+  },
+  {
+    "text": "smaller",
+    "start": 0.72,
+    "end": 1.08
+  },
+  {
+    "text": "rectangle",
+    "start": 1.08,
+    "end": 1.56
+  },
+  {
+    "text": "to",
+    "start": 1.56,
+    "end": 1.88
+  },
+  {
+    "text": "remove",
+    "start": 1.88,
+    "end": 2.18
+  },
+  {
+    "text": "it",
+    "start": 2.18,
+    "end": 2.425
+  }
+]

@@ -1,9 +1,13 @@
 {
   "key": "m13Done",
-  "text": "Well done! The right border is 6 cm wide, and the bottom border is 2 cm wide.",
-  "said": "Well done! The right border is 6 centimetres wide, and the bottom border is 2 centimetres wide.",
+  "text": "Well done! The width is 6 cm, and other has 2 cm width.",
+  "said": "Well done! The width is 6 centimetres, and other has 2 centimetres width.",
   "mood": "right",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    35.56,
+    41.24
+  ]
 }

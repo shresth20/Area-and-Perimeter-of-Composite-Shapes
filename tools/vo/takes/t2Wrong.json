@@ -1,0 +1,13 @@
+{
+  "key": "t2Wrong",
+  "text": "Not quite. Cut the shape into three rectangles.",
+  "said": "Not quite. Cut the shape into three rectangles.",
+  "mood": "wrong",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    61.95,
+    65.8
+  ]
+}

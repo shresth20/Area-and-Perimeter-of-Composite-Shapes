@@ -1,0 +1,13 @@
+{
+  "key": "t4SubWrong",
+  "text": "Not quite. Subtract these areas and choose the answer.",
+  "said": "Not quite. Subtract these areas and choose the answer.",
+  "mood": "wrong",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    84.5,
+    88.6
+  ]
+}

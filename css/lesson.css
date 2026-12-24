@@ -265,6 +265,15 @@
 .tg__line.is-cut-v  { stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 8; stroke-linecap: butt; }
 .tg__mask { fill: none; stroke: #fff; stroke-width: 22; stroke-linecap: round; }
 
+/* a subtraction acted out on the figure (comp.js takeAway): the whole
+   length, a length laid over it, and what is left of it */
+.tg__line.is-bar { stroke-width: 9; stroke-linecap: butt; }
+.tg__line.is-whole,
+.tg__line.is-rest { stroke: var(--orange); }
+.tg__line.is-part { stroke: var(--pine); }
+/* a part ruled into 1 cm squares (comp.js multiply) */
+.tg__grid-line { fill: none; stroke: rgba(43, 47, 110, .34); stroke-width: 1.8; opacity: 0; }
+
 /* the hit area round a whole outline, and round a part to tap */
 .tg__hit {
   fill: transparent;

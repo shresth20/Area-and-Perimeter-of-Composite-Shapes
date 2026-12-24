@@ -1,9 +1,13 @@
 {
   "key": "m7Ask",
-  "text": "What is the width of the rectangle?",
-  "said": "What is the width of the rectangle?",
+  "text": "Choose the correct width.",
+  "said": "Choose the correct width.",
   "mood": "ask",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    0.0,
+    1.69
+  ]
 }

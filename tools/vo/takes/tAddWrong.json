@@ -1,0 +1,13 @@
+{
+  "key": "tAddWrong",
+  "text": "Not quite. Add these lengths and choose the answer.",
+  "said": "Not quite. Add these lengths and choose the answer.",
+  "mood": "wrong",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    54.14,
+    57.84
+  ]
+}

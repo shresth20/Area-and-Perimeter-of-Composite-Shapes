@@ -1,0 +1,13 @@
+{
+  "key": "t2So",
+  "text": "The area of this composite shape is 52 cm².",
+  "said": "The area of this composite shape is 52 square centimetres.",
+  "mood": "tell",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    69.78,
+    74.3
+  ]
+}

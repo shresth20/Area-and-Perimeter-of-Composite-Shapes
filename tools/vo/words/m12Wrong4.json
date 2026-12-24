@@ -1,47 +1,22 @@
 [
   {
-    "text": "Subtract",
-    "start": 0.0,
-    "end": 0.8
+    "text": "not",
+    "start": 0.21,
+    "end": 0.52
   },
   {
-    "text": "the",
-    "start": 0.8,
-    "end": 1.02
+    "text": "quite",
+    "start": 0.52,
+    "end": 1.43
   },
   {
-    "text": "width",
-    "start": 1.02,
-    "end": 1.22
+    "text": "subtract",
+    "start": 1.43,
+    "end": 2.08
   },
   {
-    "text": "of",
-    "start": 1.22,
-    "end": 1.46
-  },
-  {
-    "text": "the",
-    "start": 1.46,
-    "end": 1.62
-  },
-  {
-    "text": "top",
-    "start": 1.62,
-    "end": 1.86
-  },
-  {
-    "text": "border",
-    "start": 1.86,
-    "end": 2.2
-  },
-  {
-    "text": "as",
-    "start": 2.2,
-    "end": 2.42
-  },
-  {
-    "text": "well.",
-    "start": 2.42,
-    "end": 2.72
+    "text": "carefully",
+    "start": 2.08,
+    "end": 2.8
   }
 ]

@@ -1,0 +1,47 @@
+[
+  {
+    "text": "not",
+    "start": 0.19,
+    "end": 0.5
+  },
+  {
+    "text": "quite",
+    "start": 0.5,
+    "end": 1.41
+  },
+  {
+    "text": "add",
+    "start": 1.41,
+    "end": 1.66
+  },
+  {
+    "text": "these",
+    "start": 1.66,
+    "end": 1.9
+  },
+  {
+    "text": "lengths",
+    "start": 1.9,
+    "end": 2.3
+  },
+  {
+    "text": "and",
+    "start": 2.3,
+    "end": 2.64
+  },
+  {
+    "text": "choose",
+    "start": 2.64,
+    "end": 2.88
+  },
+  {
+    "text": "the",
+    "start": 2.88,
+    "end": 3.14
+  },
+  {
+    "text": "answer",
+    "start": 3.14,
+    "end": 3.505
+  }
+]

@@ -1,9 +1,13 @@
 {
   "key": "m11Ask",
-  "text": "How wide is the right border?",
-  "said": "How wide is the right border?",
+  "text": "What is the missing length?",
+  "said": "What is the missing length?",
   "mood": "ask",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    29.16,
+    30.86
+  ]
 }

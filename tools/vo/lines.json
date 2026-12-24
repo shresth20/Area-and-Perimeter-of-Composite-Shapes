@@ -3,11 +3,18 @@
   "model": "eleven_v4",
   "lines": [
     {
+      "key": "tAddWrong",
+      "text": "Not quite. Add these lengths and choose the answer.",
+      "said": "Not quite. Add these lengths and choose the answer.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Add these lengths and choose the answer."
+    },
+    {
       "key": "h1Hey",
-      "text": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
-      "said": "Hey there! Today, let's explore the area and perimeter of composite shapes.",
+      "text": "Hey there! Let's explore the area and perimeter of composite shapes.",
+      "said": "Hey there! Let's explore the area and perimeter of composite shapes.",
       "mood": "hello",
-      "prompt": "[excited] Hey there! Today, let's explore the area and perimeter of composite shapes."
+      "prompt": "[excited] Hey there! Let's explore the area and perimeter of composite shapes."
     },
     {
       "key": "w2Join",
@@ -52,6 +59,20 @@
       "prompt": "Let's remove a smaller rectangle from this large rectangle."
     },
     {
+      "key": "w4Tap",
+      "text": "Tap the smaller rectangle to remove it.",
+      "said": "Tap the smaller rectangle to remove it.",
+      "mood": "tell",
+      "prompt": "Tap the smaller rectangle to remove it."
+    },
+    {
+      "key": "w4Wrong",
+      "text": "That's the large rectangle. Tap the smaller rectangle.",
+      "said": "That's the large rectangle. Tap the smaller rectangle.",
+      "mood": "wrong",
+      "prompt": "[gently] That's the large rectangle. Tap the smaller rectangle."
+    },
+    {
       "key": "w5Also",
       "text": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
       "said": "This is also a composite shape. A composite shape can also be made by removing one shape from another.",
@@ -67,24 +88,24 @@
     },
     {
       "key": "m7Wrong10",
-      "text": "10 cm is the total width. Subtract the width of the square.",
-      "said": "10 centimetres is the total width. Subtract the width of the square.",
+      "text": "10 cm is the total width. Subtract the side length of the square.",
+      "said": "10 centimetres is the total width. Subtract the side length of the square.",
       "mood": "wrong",
-      "prompt": "[gently] 10 centimetres is the total width. Subtract the width of the square."
+      "prompt": "[gently] 10 centimetres is the total width. Subtract the side length of the square."
     },
     {
       "key": "m7Ask",
-      "text": "What is the width of the rectangle?",
-      "said": "What is the width of the rectangle?",
+      "text": "Choose the correct width.",
+      "said": "Choose the correct width.",
       "mood": "ask",
-      "prompt": "What is the width of the rectangle?"
+      "prompt": "Choose the correct width."
     },
     {
       "key": "m7Right",
-      "text": "Correct! 10 − 5 = 5 cm.",
-      "said": "Correct! 10 minus 5 equals 5 centimetres.",
+      "text": "Correct!",
+      "said": "Correct!",
       "mood": "right",
-      "prompt": "[cheerfully] Correct! 10 minus 5 equals 5 centimetres."
+      "prompt": "[cheerfully] Correct!"
     },
     {
       "key": "m8Wrong9",
@@ -95,94 +116,94 @@
     },
     {
       "key": "m8Ask",
-      "text": "How tall is the part of the rectangle above the square?",
-      "said": "How tall is the part of the rectangle above the square?",
+      "text": "Choose the correct length.",
+      "said": "Choose the correct length.",
       "mood": "ask",
-      "prompt": "How tall is the part of the rectangle above the square?"
+      "prompt": "Choose the correct length."
     },
     {
       "key": "m8Right",
-      "text": "Correct! 9 − 5 = 4 cm.",
-      "said": "Correct! 9 minus 5 equals 4 centimetres.",
+      "text": "Correct!",
+      "said": "Correct!",
       "mood": "right",
-      "prompt": "[cheerfully] Correct! 9 minus 5 equals 4 centimetres."
+      "prompt": "[cheerfully] Correct!"
     },
     {
       "key": "m9Done",
-      "text": "Well done! The rectangle is 5 cm wide, and the part above the square is 4 cm tall.",
-      "said": "Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall.",
+      "text": "Well done! You found the missing lengths.",
+      "said": "Well done! You found the missing lengths.",
       "mood": "right",
-      "prompt": "[cheerfully] Well done! The rectangle is 5 centimetres wide, and the part above the square is 4 centimetres tall."
+      "prompt": "[cheerfully] Well done! You found the missing lengths."
     },
     {
       "key": "m10Find",
-      "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square has a side length of 6 cm. It is 3 cm from the left and 2 cm from the top. Let's find the missing border widths.",
-      "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. It is 3 centimetres from the left and 2 centimetres from the top. Let's find the missing border widths.",
+      "text": "A square is cut out of this rectangle. The rectangle is 15 cm long and 10 cm tall. The square has a side length of 6 cm. Also, consider the lengths 3 cm and 2 cm. Let's find the missing lengths.",
+      "said": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. Also, consider the lengths 3 centimetres and 2 centimetres. Let's find the missing lengths.",
       "mood": "tell",
-      "prompt": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. It is 3 centimetres from the left and 2 centimetres from the top. Let's find the missing border widths."
+      "prompt": "A square is cut out of this rectangle. The rectangle is 15 centimetres long and 10 centimetres tall. The square has a side length of 6 centimetres. Also, consider the lengths 3 centimetres and 2 centimetres. Let's find the missing lengths."
     },
     {
       "key": "m11Ask",
-      "text": "How wide is the right border?",
-      "said": "How wide is the right border?",
+      "text": "What is the missing length?",
+      "said": "What is the missing length?",
       "mood": "ask",
-      "prompt": "How wide is the right border?"
+      "prompt": "What is the missing length?"
     },
     {
       "key": "m11Wrong12",
-      "text": "Subtract the width of the square as well.",
-      "said": "Subtract the width of the square as well.",
+      "text": "Not quite! Subtract carefully.",
+      "said": "Not quite! Subtract carefully.",
       "mood": "wrong",
-      "prompt": "[gently] Subtract the width of the square as well."
+      "prompt": "[gently] Not quite! Subtract carefully."
     },
     {
       "key": "m11Wrong9",
-      "text": "Subtract the width of the left border as well.",
-      "said": "Subtract the width of the left border as well.",
+      "text": "Not quite! Subtract carefully.",
+      "said": "Not quite! Subtract carefully.",
       "mood": "wrong",
-      "prompt": "[gently] Subtract the width of the left border as well."
+      "prompt": "[gently] Not quite! Subtract carefully."
     },
     {
       "key": "m11Right",
-      "text": "Correct! 15 − 3 − 6 = 6 cm.",
-      "said": "Correct! 15 minus 3 minus 6 equals 6 centimetres.",
+      "text": "Correct!",
+      "said": "Correct!",
       "mood": "right",
-      "prompt": "[cheerfully] Correct! 15 minus 3 minus 6 equals 6 centimetres."
+      "prompt": "[cheerfully] Correct!"
     },
     {
       "key": "m12Ask",
-      "text": "How wide is the bottom border?",
-      "said": "How wide is the bottom border?",
+      "text": "What is the missing width?",
+      "said": "What is the missing width?",
       "mood": "ask",
-      "prompt": "How wide is the bottom border?"
+      "prompt": "What is the missing width?"
     },
     {
       "key": "m12Wrong8",
-      "text": "Subtract the height of the square as well.",
-      "said": "Subtract the height of the square as well.",
+      "text": "Not quite! Subtract carefully.",
+      "said": "Not quite! Subtract carefully.",
       "mood": "wrong",
-      "prompt": "[gently] Subtract the height of the square as well."
+      "prompt": "[gently] Not quite! Subtract carefully."
     },
     {
       "key": "m12Wrong4",
-      "text": "Subtract the width of the top border as well.",
-      "said": "Subtract the width of the top border as well.",
+      "text": "Not quite! Subtract carefully.",
+      "said": "Not quite! Subtract carefully.",
       "mood": "wrong",
-      "prompt": "[gently] Subtract the width of the top border as well."
+      "prompt": "[gently] Not quite! Subtract carefully."
     },
     {
       "key": "m12Right",
-      "text": "Correct! 10 − 2 − 6 = 2 cm.",
-      "said": "Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+      "text": "Correct!",
+      "said": "Correct!",
       "mood": "right",
-      "prompt": "[cheerfully] Correct! 10 minus 2 minus 6 equals 2 centimetres."
+      "prompt": "[cheerfully] Correct!"
     },
     {
       "key": "m13Done",
-      "text": "Well done! The right border is 6 cm wide, and the bottom border is 2 cm wide.",
-      "said": "Well done! The right border is 6 centimetres wide, and the bottom border is 2 centimetres wide.",
+      "text": "Well done! The width is 6 cm, and other has 2 cm width.",
+      "said": "Well done! The width is 6 centimetres, and other has 2 centimetres width.",
       "mood": "right",
-      "prompt": "[cheerfully] Well done! The right border is 6 centimetres wide, and the bottom border is 2 centimetres wide."
+      "prompt": "[cheerfully] Well done! The width is 6 centimetres, and other has 2 centimetres width."
     },
     {
       "key": "p14Look",
@@ -276,18 +297,18 @@
       "prompt": "The perimeter of this composite shape is 38 centimetres."
     },
     {
-      "key": "q26Wrong",
-      "text": "Not quite. Add all 12 sides: four sides are 4 cm and eight are 5 cm.",
-      "said": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
-      "mood": "wrong",
-      "prompt": "[gently] Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres."
-    },
-    {
       "key": "q26Title",
       "text": "Find the perimeter of the plus-shaped figure.",
       "said": "Find the perimeter of the plus-shaped figure.",
       "mood": "tell",
       "prompt": "Find the perimeter of the plus-shaped figure."
+    },
+    {
+      "key": "q26Wrong",
+      "text": "Not quite. Add all 12 sides: four sides are 4 cm and eight are 5 cm.",
+      "said": "Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Add all 12 sides: four sides are 4 centimetres and eight are 5 centimetres."
     },
     {
       "key": "q26Plus",
@@ -631,6 +652,76 @@
       "said": "Both methods give the same total area.",
       "mood": "tell",
       "prompt": "Both methods give the same total area."
+    },
+    {
+      "key": "tPerimWrong",
+      "text": "Not quite. Add the lengths of all the sides.",
+      "said": "Not quite. Add the lengths of all the sides.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Add the lengths of all the sides."
+    },
+    {
+      "key": "tPerimAsk",
+      "text": "What is the perimeter of this composite shape?",
+      "said": "What is the perimeter of this composite shape?",
+      "mood": "ask",
+      "prompt": "What is the perimeter of this composite shape?"
+    },
+    {
+      "key": "t2Wrong",
+      "text": "Not quite. Cut the shape into three rectangles.",
+      "said": "Not quite. Cut the shape into three rectangles.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Cut the shape into three rectangles."
+    },
+    {
+      "key": "t2AddWrong",
+      "text": "Not quite. Add the three areas and choose the answer.",
+      "said": "Not quite. Add the three areas and choose the answer.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Add the three areas and choose the answer."
+    },
+    {
+      "key": "t2So",
+      "text": "The area of this composite shape is 52 cm².",
+      "said": "The area of this composite shape is 52 square centimetres.",
+      "mood": "tell",
+      "prompt": "The area of this composite shape is 52 square centimetres."
+    },
+    {
+      "key": "t4Wrong",
+      "text": "Not quite. Subtract the area of the small rectangle from the area of the large rectangle.",
+      "said": "Not quite. Subtract the area of the small rectangle from the area of the large rectangle.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Subtract the area of the small rectangle from the area of the large rectangle."
+    },
+    {
+      "key": "t4SubWrong",
+      "text": "Not quite. Subtract these areas and choose the answer.",
+      "said": "Not quite. Subtract these areas and choose the answer.",
+      "mood": "wrong",
+      "prompt": "[gently] Not quite. Subtract these areas and choose the answer."
+    },
+    {
+      "key": "t4So",
+      "text": "The area of this composite shape is 72 cm².",
+      "said": "The area of this composite shape is 72 square centimetres.",
+      "mood": "tell",
+      "prompt": "The area of this composite shape is 72 square centimetres."
+    },
+    {
+      "key": "t1So",
+      "text": "The perimeter of this composite shape is 44 cm.",
+      "said": "The perimeter of this composite shape is 44 centimetres.",
+      "mood": "tell",
+      "prompt": "The perimeter of this composite shape is 44 centimetres."
+    },
+    {
+      "key": "t3So",
+      "text": "The perimeter of this composite shape is 46 cm.",
+      "said": "The perimeter of this composite shape is 46 centimetres.",
+      "mood": "tell",
+      "prompt": "The perimeter of this composite shape is 46 centimetres."
     },
     {
       "key": "endWell",

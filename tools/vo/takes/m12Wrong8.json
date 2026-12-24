@@ -1,9 +1,13 @@
 {
   "key": "m12Wrong8",
-  "text": "Subtract the height of the square as well.",
-  "said": "Subtract the height of the square as well.",
+  "text": "Not quite! Subtract carefully.",
+  "said": "Not quite! Subtract carefully.",
   "mood": "wrong",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    30.86,
+    33.86
+  ]
 }

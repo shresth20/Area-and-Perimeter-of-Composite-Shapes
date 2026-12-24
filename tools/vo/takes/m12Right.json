@@ -1,9 +1,11 @@
 {
   "key": "m12Right",
-  "text": "Correct! 10 − 2 − 6 = 2 cm.",
-  "said": "Correct! 10 minus 2 minus 6 equals 2 centimetres.",
+  "text": "Correct!",
+  "said": "Correct!",
   "mood": "right",
+  "prompt": "[cheerfully] Correct!",
   "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
   "model_id": "eleven_v4",
-  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3"
+  "source": "ElevenLabs_2026-12-23T04_59_43_Swifty_ivc_s50_sim75_v4.mp3",
+  "cut": "from the take of \"Correct! 10 − 2 − 6 = 2 cm.\": 1.05-4.91 s taken out"
 }

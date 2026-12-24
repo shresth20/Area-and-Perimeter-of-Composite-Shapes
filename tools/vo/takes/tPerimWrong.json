@@ -1,0 +1,13 @@
+{
+  "key": "tPerimWrong",
+  "text": "Not quite. Add the lengths of all the sides.",
+  "said": "Not quite. Add the lengths of all the sides.",
+  "mood": "wrong",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    50.48,
+    54.14
+  ]
+}

@@ -149,30 +149,14 @@
   function hasText() { return dom.promptText.textContent.trim().length > 0; }
 
   /* ---- the line's clock ---------------------------------------------------
-     A line is paced on this clock, not the wall's: its words on the header,
-     the beats timed to its phrases, the turn from one of its sentences to
-     the next. It stands still while the voice waits for the board (hear),
-     so all of them wait with it, and go on together. */
-  var heldMs = 0, holdFrom = 0;
-  var HOLD_POLL = 40;     /* ms: how often a held line looks again           */
-  function lineNow() {
-    var t = performance.now();
-    return t - heldMs - (holdFrom ? t - holdFrom : 0);
-  }
-  function holdLine() { if (!holdFrom) holdFrom = performance.now(); }
-  /* at: the performance.now() it goes on from (the voice's, when it is
-     heard a moment after it is started); now when not given */
-  function freeLine(at) {
-    if (!holdFrom) return;
-    heldMs += Math.max(holdFrom, at == null ? performance.now() : at) - holdFrom;
-    holdFrom = 0;
-  }
-  /* Resolves once the line's clock reaches t: at once under Skip. */
+     A line's words on the header, the beats timed to its phrases and the turn
+     from one of its sentences to the next are all paced from the moment its
+     voice is heard, so they keep together. */
+  function lineNow() { return performance.now(); }
+  /* Resolves once the clock reaches t: at once under Skip. */
   function untilLine(t) {
-    if (Flow.isFast()) return Promise.resolve();
     var left = t - lineNow();
-    if (left <= 0) return Promise.resolve();
-    return Flow.wait(holdFrom ? Math.min(left, HOLD_POLL) : left).then(function () { return untilLine(t); });
+    return Flow.isFast() || left <= 0 ? Promise.resolve() : Flow.wait(left);
   }
   var lineClock = { now: lineNow, until: untilLine };
 
@@ -180,77 +164,24 @@
      has played to its end, false when there is none. onStart(t) is told
      the moment on the line's clock that it is first HEARD -- the speaker's
      own latency included -- so the line's words can start with it.
-       The voice waits for the board. A line said with cues (sayWith) hands
-     in its gates first: for each phrase, whether the thing named before it
-     is finished. When the voice reaches a phrase and that thing is still
-     being acted out (a side still drawing, its number not yet in), the
-     voice is cut just before the phrase and the line's clock stands still;
-     both go on once the board has caught up. So a thing is named as it
-     comes in -- never while the board is still busy with the one before. */
-  var CUT_LEAD = 40;      /* ms before a held phrase's first word: the cut   */
-  var CUT_FADE = 0.02;    /* s: the voice faded out, and in, round a hold    */
-  var HOLD_MAX = 8000;    /* ms the voice ever waits for the board           */
-  var gatesOf = {}, voiceGen = 0;
+       The voice never waits for the board (LxD review: the animations play
+     in parallel with the voice-over). It is the board that keeps up: a
+     drawing cued to a phrase is fitted to the time the voice takes to reach
+     the next one (cue, Motion.fit). */
+  var voiceGen = 0;
   function hear(key, onStart) {
     if (!key || !global.I18n || Flow.isFast()) return Promise.resolve(false);
     var I = global.I18n;
-    var gates = gatesOf[key] || [];
-    delete gatesOf[key];
     var mine = ++voiceGen;
-    var done = false, ok = false, told = false, cutting = false, t0 = 0;
-    function live() { return mine === voiceGen && !Flow.isFast(); }
-    /* the clip from `ms` on; t0: the line's time at which its 0 is heard */
-    function from(ms) {
-      var on = false;
-      quiet(I.say(key, {
-        from: ms / 1000, fadeIn: ms ? CUT_FADE : 0,
-        onStart: function (at) {
-          on = true;
-          if (holdFrom) { t0 = lineNow() - ms; freeLine(at); }
-          else t0 = lineNow() + Math.max(0, at - performance.now()) - ms;
-          if (!told) { told = true; if (onStart) onStart(t0); quiet(watch(0)); }
-        }
-      })).then(function (r) {
-        if (cutting && mine === voiceGen) return;   /* our own hold: it goes on */
-        if (!on) freeLine();
-        done = true; ok = r;
-      }, function () { freeLine(); done = true; });
-    }
-    /* each gate, as the voice reaches it */
-    function watch(i) {
-      var g = gates[i];
-      if (!g) return;
-      return untilLine(t0 + g.at - CUT_LEAD).then(function () {
-        if (!live()) return;
-        if (g.ready()) return watch(i + 1);
-        cutting = true;
-        holdLine();
-        I.stop(CUT_FADE);
-        var since = performance.now();
-        function waiting() {
-          if (!live() || g.ready() || performance.now() - since > HOLD_MAX) return;
-          return Flow.wait(HOLD_POLL).then(waiting);
-        }
-        return waiting().then(function () {
-          if (!live()) { freeLine(); return; }
-          return Flow.wait(g.lead || 0);
-        }).then(function () {
-          if (!live()) { freeLine(); return; }
-          from(g.at - CUT_LEAD);
-          cutting = false;
-          return watch(i + 1);
-        }, function (err) { freeLine(); throw err; });
-      });
-    }
-    from(0);
+    var done = false, ok = false;
+    quiet(I.say(key, {
+      onStart: function (at) { if (onStart) onStart(Math.max(lineNow(), at)); }
+    })).then(function (r) { done = true; ok = r; }, function () { done = true; });
+    function cutOff() { if (mine === voiceGen) { voiceGen++; I.stop(); } }
     function heard() {
-      if (Flow.isFast()) { if (mine === voiceGen) { voiceGen++; I.stop(); } freeLine(); return false; }
+      if (Flow.isFast()) { cutOff(); return false; }
       if (done) return ok;
-      return Flow.wait(80).then(heard, function (err) {
-        if (mine === voiceGen) { voiceGen++; I.stop(); }
-        freeLine();
-        throw err;
-      });
+      return Flow.wait(80).then(heard, function (err) { cutOff(); throw err; });
     }
     return heard();
   }
@@ -264,18 +195,6 @@
     if (heard && heard.then) heard.then(function () { go(null); }, function () { go(null); });
     return { heard: heard, start: start };
   }
-  /* Where a phrase of a key's line is heard: ms into its clip, at the
-     phrase's first word. null when the line has no timed clip. */
-  function clipAt(key, phrase) {
-    var I = global.I18n;
-    var text = plain(T(key));
-    var cues = I && I.cues ? I.cues(key, text) : null;
-    var i = text.toLowerCase().indexOf(plain(phrase).toLowerCase());
-    if (!cues || i < 0) return null;
-    var w = (text.slice(0, i).match(/\S+\s*/g) || []).length;
-    return cues[Math.min(w, cues.length - 1)];
-  }
-
   /* ---- a line on its recording's clock ----------------------------------------
      A recorded line carries cues: when each of its words is heard. The words
      land on those, and a beat timed to a phrase lands on its word. A line
@@ -309,6 +228,12 @@
     var cuts = global.Typer.wordCuts(plain(text));
     for (var w = 0; w < cuts.length && w < cues.length; w++) if (i < cuts[w]) return cues[w];
     return cues[cues.length - 1];
+  }
+  /* The ms from a line's start to its end: its last word, and a breath. */
+  var LAST_WORD = 600;
+  function lineEnd(text) {
+    var cues = cuesFor(text);
+    return (cues ? cues[cues.length - 1] : text.length * global.Typer.TYPE_MS) + LAST_WORD;
   }
   var begun = { text: null, at: 0 };
   var awaiting = [];
@@ -440,12 +365,6 @@
       w += n;
       return { text: s, at: at2 };
     });
-    /* A held phrase that opens a sentence: the sentence before it stays
-       up while the voice waits, and the voice goes on only once the new
-       sentence has taken its place. */
-    var gates = gatesOf[line.vo] || [];
-    function gateAt(ms) { return gates.filter(function (g) { return Math.abs(g.at - ms) < 1; })[0] || null; }
-    split.forEach(function (s, i) { var g = i > 0 && gateAt(s.at[0]); if (g) g.lead = OUT_LEAD; });
     var mine = ++speaking;
     var gone = hasText() ? Flow.anim(Beats.lineOut(dom.promptText)) : Promise.resolve();
     return gone.then(function () {
@@ -460,11 +379,8 @@
         var typed = split.reduce(function (chain, s, i) {
           return chain.then(function () {
             if (mine !== speaking) return;
-            var g = i > 0 ? gateAt(s.at[0]) : null;
             var out = i === 0 ? Promise.resolve() :
               untilLine(t0 + s.at[0] - OUT_LEAD).then(function () {
-                return g ? boardReady(g, mine) : null;
-              }).then(function () {
                 if (mine !== speaking) return;
                 return Flow.anim(Beats.lineOut(dom.promptText));
               });
@@ -480,17 +396,6 @@
         return Promise.all([typed, v.heard, acting]);
       });
     });
-  }
-
-  /* Resolves once a gate's thing is finished (or the line is gone, or it
-     has been waited on too long). */
-  function boardReady(g, mine) {
-    var since = performance.now();
-    function check() {
-      if (g.ready() || mine !== speaking || Flow.isFast() || performance.now() - since > HOLD_MAX) return;
-      return Flow.wait(HOLD_POLL).then(check);
-    }
-    return check();
   }
 
   /* Every line comes through here: by key (its words and its clip), shown
@@ -568,10 +473,10 @@
        sayWith(key, verdict, cues, along) says a line with its cues
      ([phrase, targets, fn, o] each) and waits for every one of them: a cue
      the voice never reached (a skip, a cut) is run as the line ends, so
-     nothing a line names is ever left unshown. Its cues take turns: one
-     heard while the one before it is still being acted out (a side still
-     being drawn, its number not yet in) waits for that to finish, so the
-     things a line names come one at a time, each whole before the next.
+     nothing a line names is ever left unshown. The voice runs on without
+     waiting, and each cue acts as its phrase is heard: what it draws is
+     fitted to the time left before the next one (Motion.fit), so the things
+     a line names still come one at a time, along with the words.
        A lit thing keeps its own look, and its .is-spot class lifts it (a
      thicker outline, a ring round a card). Everything else is taken down:
      a figure mark by its fill- and stroke-opacity, which multiply with the
@@ -713,8 +618,9 @@
   }
 
   /* The words that name the lit thing, marked on the header. ink: 'blue',
-     'green' (a part's own colour); orange when none is given. */
-  function mark(phrase, ink) {
+     'green' (a part's own colour); orange when none is given. first: only
+     that many of the phrase's words (one number of a sum). */
+  function mark(phrase, ink, first) {
     unmark();
     if (!dom || !phrase) return;
     var words = Array.prototype.slice.call(dom.promptText.querySelectorAll('.type .txt .wd'));
@@ -725,7 +631,7 @@
     var to = from + want.length, at = 0;
     words.forEach(function (w) {
       var all = w.textContent.length, core = w.textContent.replace(/\s+$/, '').length;
-      if (at < to && at + core > from) {
+      if (at < to && at + core > from && !(said.length >= first)) {
         w.classList.add('is-said');
         if (ink) w.setAttribute('data-ink', ink);
         said.push(w);
@@ -738,67 +644,56 @@
     said = [];
   }
 
-  /* One phrase of a line, armed before the line is said. Hands back
-     { heard, fire, fired, done }: fire() runs it now, if it has not run
-     yet; done settles once what it acted out is over (never, if that
-     failed). after: the cue before it in the same line -- heard while
-     that one is not done, this one waits for it. */
-  function cue(key, phrase, targets, fn, o, after) {
+  /* The time the cue now acting has: until the voice reaches the next one. */
+  var roomEnd = 0;
+  function room() { return roomEnd ? Math.max(0, roomEnd - lineNow()) / 1000 : Infinity; }
+  M.bind({ room: room });
+
+  /* One phrase of a line, armed before the line is said, and acted out as
+     it is heard. Hands back { fire, fired, out }: fire() runs it now, if it
+     has not run yet. o.ink, o.first: how its words are marked (mark).
+     ms: how long the voice takes from here to the next cue. */
+  function cue(key, phrase, targets, fn, o, ms) {
     o = o || {};
-    var c = { fired: false, out: null, phrase: phrase, isDone: false };
-    var over;
-    c.done = new Promise(function (resolve) { over = resolve; });
-    c.done.then(function () { c.isDone = true; });
+    var c = { fired: false, out: null };
     if (plain(T(key)).toLowerCase().indexOf(plain(phrase).toLowerCase()) < 0 && global.console) {
       global.console.warn('[cue] "' + phrase + '" is not in ' + key);
     }
-    c.fire = function () {
+    c.fire = function (heard) {
       if (c.fired) return c.out;
       c.fired = true;
+      roomEnd = heard && ms != null ? lineNow() + ms : 0;
       var r;
       try { r = fn ? fn() : null; } catch (e) { r = Promise.reject(e); }
-      mark(phrase, o.ink);
+      mark(phrase, o.ink, o.first);
       spot(targets);
       c.out = Promise.resolve(r);
-      c.out.then(over, function () {});
       return c.out;
     };
-    c.heard = onPhrase(key, phrase, function () {
-      return after ? after.done.then(c.fire) : c.fire();
-    });
+    onPhrase(key, phrase, function () { return c.fire(true); });
     return c;
   }
   /* A line said with its cues; resolves once it has been said and every
      cue has run. Said through the kit, so whatever wraps the kit's say
      (Swifty's moods) hears it too. */
   function sayWith(key, verdict, cues, along) {
-    var before = null;
-    var armed = (cues || []).filter(Boolean).map(function (c) {
-      before = cue(key, c[0], c[1], c[2], c[3], before);
-      return before;
+    var text = T(key);
+    var list = (cues || []).filter(Boolean);
+    var at = list.map(function (c) { return wordAt(text, c[0]); }).concat(lineEnd(text));
+    var armed = list.map(function (c, i) {
+      return cue(key, c[0], c[1], c[2], c[3], Math.max(0, at[i + 1] - at[i]));
     });
     var gen = holdGen, held = true;
     holding++;
-    /* the voice's gates: each phrase waits for the thing named before it */
-    var open = true;
-    var gates = armed.map(function (c, i) {
-      var at = i > 0 ? clipAt(key, c.phrase) : null;
-      if (at == null) return null;
-      var prev = armed[i - 1];
-      return { at: at, ready: function () { return !open || prev.isDone; } };
-    }).filter(Boolean).sort(function (a, b) { return a.at - b.at; });
-    if (gates.length) gatesOf[key] = gates;
     function letGo() {
-      open = false;
-      if (gatesOf[key] === gates) delete gatesOf[key];
       if (!held) return;
       held = false;
+      roomEnd = 0;
       if (gen === holdGen) holding = Math.max(0, holding - 1);
     }
     return kit.say(key, verdict, along).then(function (r) {
-      open = false;
       return armed.reduce(function (p, c) {
-        return p.then(function () { return c.fired ? c.out : Flow.wait(CUE_LATE).then(c.fire); });
+        return p.then(function () { return c.fired ? c.out : Flow.wait(CUE_LATE).then(function () { return c.fire(); }); });
       }, Promise.resolve()).then(function () { return r; });
     }).then(function (r) { letGo(); releaseSoon(); return r; },
             function (e) { letGo(); throw e; });
@@ -1142,7 +1037,13 @@
   }
   /* Asked until right: a wrong press is shaken amber, its reason said
      (o.onWrong(i, tries), awaited while every card waits) and struck out;
-     the right one goes green and the rest step back. Resolves { tries, auto }. */
+     the right one goes green and the rest step back. Resolves
+     { tries, auto, solved }.
+       o.tries: asked that many times at most (LxD review, the plus shape).
+     Nothing is struck out then: while a reason is said, with the learner
+     looking at the figure, the cards are away; they come back all of them,
+     in another order. After the last wrong press they stay away and
+     `solved` is false: the page shows the answer itself. */
   function askUntilRight(buttons, right, o) {
     o = o || {};
     var tries = 0;
@@ -1150,6 +1051,7 @@
     gateOpen();
     function round() {
       var open = buttons.filter(function (b) { return !b.classList.contains('is-struck'); });
+      var host = buttons[0].parentNode;
       return askChoice(open, { answer: open.indexOf(buttons[right]) }).then(function (i) {
         var btn = open[i];
         var auto = Flow.isFast() && tries === 0;
@@ -1157,16 +1059,21 @@
         if (btn === buttons[right]) {
           buttons.forEach(function (b) { b.classList.add('is-done'); });
           quiet(Flow.anim(M.focus(btn, buttons, { opacity: 0.4 })));
-          return Flow.anim(Beats.choiceRight(btn)).then(function () { return { tries: tries, auto: auto }; });
+          return Flow.anim(Beats.choiceRight(btn)).then(function () { return { tries: tries, auto: auto, solved: true }; });
         }
         var shook = Flow.anim(Beats.choiceWrong(btn));
+        if (o.tries) shook = shook.then(function () { return Flow.anim(Beats.fadeTo([host], 0, 0.3)); });
         buttons.forEach(function (b) { b.classList.add('is-done'); });
         var said = o.onWrong ? quiet(o.onWrong(buttons.indexOf(btn), tries)) : null;
         return Promise.all([shook, said]).then(function () {
           btn.classList.remove('is-wrong');
-          btn.classList.add('is-struck');
-          return Flow.wait(SHORT);
+          if (!o.tries) { btn.classList.add('is-struck'); return Flow.wait(SHORT); }
+          if (tries >= o.tries) return;
+          var now = Array.prototype.slice.call(host.children);
+          shuffle(now.map(function (b, i) { return i; })).forEach(function (i) { host.appendChild(now[i]); });
+          return Flow.anim(Beats.fadeTo([host], 1, 0.35));
         }).then(function () {
+          if (o.tries && tries >= o.tries) return { tries: tries, auto: false, solved: false };
           /* the cards come back to life only once they are listening again */
           buttons.forEach(function (b) { b.classList.remove('is-done'); });
           return round();
@@ -1306,8 +1213,7 @@
     begun = { text: null, at: 0 };
     if (global.I18n) global.I18n.stop();
     voiceGen++;
-    freeLine();
-    gatesOf = {};
+    roomEnd = 0;
     holdGen++;
     holding = 0;
     spotDrop();

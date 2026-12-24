@@ -22,6 +22,14 @@
  *   C.idea(x, y, key, o)        a key-idea card, its *word* in orange
  *   C.sumCard(x, y, o)          "Perimeter =", the sides added as they come
  *   C.fly(text, from, to)       a number flown from the figure into a card
+ *   C.sumIn(sum, terms, each)   several numbers flown into it, one by one
+ *
+ * What the voice explains, shown on the figure:
+ *   C.takeAway(host, o)         "9 - 5": the 5 laid over the 9, what is left
+ *                               of it carried to the side it measures
+ *   C.multiply(part, a, d, k)   "5 x 9": the part ruled into 1 cm squares
+ *   C.ring(host, pts, lens, outs)   the length of every side of an outline
+ *   C.perimeter(host, o)        a perimeter asked outright, in three tries
  *
  * The learner's turns, each resolving { tries, auto } (auto: a dev-bar skip
  * answered it; the learner's Skip never does -- pages.js turn()):
@@ -138,7 +146,7 @@
   }
   function sideIn(m, o) {
     o = o || {};
-    var secs = o.time || drawTime(m.a, m.b);
+    var secs = M.fit(o.time || drawTime(m.a, m.b), POP_AFTER + 0.2);
     var still = M.reducedMotion();     /* drawn at once: the pop is the one sound */
     var tl = M.timeline({ revert: function () { B.undash([m.line]); } });
     tl.call(function () { light(m, true); }, null, 0);
@@ -282,7 +290,7 @@
     var gap = o.small ? 11 : 14;
     return [
       G.label(host, T('exprTimes', { a: a, b: b }), P(at.x, at.y - gap), { cls: cls }),
-      G.label(host, T('exprEqCm2', { n: n }), P(at.x, at.y + gap), { cls: cls + ' is-orange' })
+      G.label(host, T('exprEqCm2', { n: n }), P(at.x, at.y + gap), { cls: cls + (o.plain ? '' : ' is-orange') })
     ];
   }
 
@@ -303,13 +311,14 @@
   /* The sum a perimeter is built in: "Perimeter = ?", then a term for each
      side as it is tapped, `perRow` to a row (a row that runs on ends in
      "+"), then "= 38 cm". add(n) lays the next term out unseen and hands it
-     back, for a number to be flown into; show(term) reveals it. */
+     back, for a number to be flown into; show(term) reveals it. An area is
+     worked out in the same card: o.head, o.op, o.unit (keys). */
   function sumCard(x, y, o) {
     o = o || {};
     var perRow = o.perRow || 6;
     var el = K.piece('sum', x, y, { anchor: 'topleft' });
     var head = K.h('div', 'sum__head', el);
-    K.h('span', null, head).textContent = T('sumHead');
+    K.h('span', null, head).textContent = T(o.head || 'sumHead');
     var ask = K.h('span', 'sum__ask', head);
     ask.textContent = T('qMark');
     var rows = [], terms = [], total = null;
@@ -325,12 +334,12 @@
       if (i % perRow === 0) {
         if (i > 0) {
           var op0 = K.h('span', 'sum__op', rows[rows.length - 1]);
-          op0.textContent = T('opPlus');
+          op0.textContent = T(o.op || 'opPlus');
         }
         row();
       } else {
         var op = K.h('span', 'sum__op', rows[rows.length - 1]);
-        op.textContent = T('opPlus');
+        op.textContent = T(o.op || 'opPlus');
       }
       var t = K.h('span', 'sum__term', rows[rows.length - 1]);
       t.textContent = String(n);
@@ -347,10 +356,15 @@
       var eq = K.h('span', 'sum__op', r);
       eq.textContent = T('opEquals');
       total = K.h('span', 'sum__total', r);
-      total.textContent = T('unitCm', { n: n });
+      total.textContent = T(o.unit || 'unitCm', { n: n });
       return anim(B.rowIn(r)).then(function () { return anim(beat([total], 2)); });
     };
     api.totalEl = function () { return total; };
+    /* the card moved so that its middle is at cx: over the answers */
+    api.centre = function (cx) {
+      var layer = K.dom().layer;
+      if (layer.clientWidth) K.place(el, cx - el.offsetWidth / layer.clientWidth * K.VB_W / 2, y, { anchor: 'topleft' });
+    };
     return api;
   }
 
@@ -423,6 +437,174 @@
       if (onLand) onLand();
     });
     return tl;
+  }
+
+  /* The card brought in and its terms filled in, each number flown there
+     from where it stands on the figure, `each` s apart.
+     terms: [{ n, from() }]. */
+  function sumIn(sum, terms, each) {
+    var els = terms.map(function (t) { return sum.add(t.n); });
+    sum.centre(COL_X);
+    return Promise.all([anim(B.cardIn(sum.el))].concat(terms.map(function (t, i) {
+      return rest(0.3 + i * (each == null ? 0.12 : each))
+        .then(function () { return anim(fly(String(t.n), t.from(), els[i])); })
+        .then(function () { return sum.show(els[i]); });
+    })));
+  }
+
+  /* ======================================================================
+   * What the voice explains, shown on the figure (LxD review)
+   * ====================================================================== */
+  /* A subtraction of lengths. The whole length is drawn along its side; each
+     length taken away slides off its own side and is laid over the part of
+     the whole it covers; what is left is carried across to the side it
+     measures. o.whole: [p, q]; o.parts: [{ seg: [p, q] on the whole,
+     from: { x, y } where it slides in from }]; o.rest: [p, q];
+     o.to: { x, y } where the rest is carried. */
+  function takeAway(host, o) {
+    var g = G.el('g', { 'class': 'tg__taking' }, host);
+    function bar(seg, cls) { return G.line(g, seg[0], seg[1], { cls: 'is-bar ' + cls }); }
+    var whole = bar(o.whole, 'is-whole');
+    var left = bar(o.rest, 'is-rest');
+    var parts = o.parts.map(function (p) { return bar(p.seg, 'is-part'); });
+    var api = { g: g };
+    api.whole = function () { return anim(B.growLine(whole, 0.5, 'sine.inOut')); };
+    api.part = function (i) {
+      var b = parts[i], from = o.parts[i].from;
+      M.set(b, { x: from.x || 0, y: from.y || 0 });
+      var tl = M.timeline({ willChange: b, willChangeValue: 'transform, opacity' });
+      tl.to(b, { opacity: 1, duration: M.dur(0.18), ease: 'power2.out' }, 0);
+      tl.call(sound, ['slide', b], M.gap(0.18));
+      tl.to(b, { x: 0, y: 0, duration: M.dur(0.5), ease: 'power2.inOut' }, M.gap(0.18));
+      return anim(tl);
+    };
+    api.parts = function (gap) {
+      var each = typeof gap === 'number' ? gap : 0.3;
+      return Promise.all(parts.map(function (b, i) { return rest(i * each).then(function () { return api.part(i); }); }));
+    };
+    api.rest = function () {
+      M.set(left, { opacity: 1 });
+      var tl = M.timeline({ willChange: left, willChangeValue: 'transform' });
+      tl.to([whole].concat(parts), { opacity: 0, duration: M.dur(0.3), ease: 'power2.in' }, 0);
+      tl.call(sound, ['slide', left], M.gap(0.15));
+      tl.to(left, { x: o.to.x || 0, y: o.to.y || 0, duration: M.dur(0.5), ease: 'power2.inOut' }, M.gap(0.15));
+      return anim(tl);
+    };
+    api.away = function () {
+      return anim(B.fadeTo([g], 0, 0.3)).then(function () { if (g.parentNode) g.parentNode.removeChild(g); });
+    };
+    return api;
+  }
+
+  /* An area as so many 1 cm squares: the part ruled into columns as the
+     length along it is named, into rows as the length down it is. trace():
+     its outline run round once, for an answer that was its perimeter.
+     across, down: the two lengths (C.side); k: units to a centimetre. */
+  function multiply(part, across, down, k) {
+    var a = part.pts[0], c = part.pts[2];
+    var g = null, bound = null;
+    function rule(n, from, step) {
+      if (!g || !g.isConnected) g = G.el('g', { 'class': 'tg__grid' }, part.g);
+      var each = Math.min(0.06, 0.4 / n);
+      var lines = [];
+      for (var i = 1; i < n; i++) {
+        var p = G.add(a, G.mul(step, i));
+        lines.push(G.el('path', { 'class': 'tg__grid-line', d: G.seg(p, G.add(p, from)) }, g));
+      }
+      M.set(lines, { opacity: 1 });
+      var tl = M.timeline({ revert: function () { B.undash(lines); } });
+      lines.forEach(function (l, j) { B.stroke(tl, l, j * each, 0.3, 'power2.out'); });
+      return anim(tl);
+    }
+    var api = {};
+    api.els = function () { return [part, across, down]; };
+    api.across = function () {
+      return Promise.all([anim(B.partPulse([across.line], 1)), rule(Math.round((c.x - a.x) / k), P(0, c.y - a.y), P(k, 0))]);
+    };
+    api.down = function () {
+      return Promise.all([anim(B.partPulse([down.line], 1)), rule(Math.round((c.y - a.y) / k), P(c.x - a.x, 0), P(0, k))]);
+    };
+    api.both = function () { return api.across().then(api.down); };
+    api.trace = function () {
+      bound = G.line(part.g, a, a, { cls: 'is-bound' });
+      bound.setAttribute('d', G.pathOf(part.pts));
+      return anim(B.growLine(bound, 1.1, 'sine.inOut'));
+    };
+    api.away = function () {
+      var out = [g, bound].filter(Boolean);
+      g = bound = null;
+      return anim(B.fadeTo(out, 0, 0.3)).then(function () {
+        out.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+      });
+    };
+    return api;
+  }
+
+  /* The length of every side of an outline, side i from pts[i] to pts[i + 1],
+     all laid out unseen. outs: where each one's words sit. name(i): one side
+     drawn and its length popped in; first(list): those lengths alone, popped
+     in one after another; others(): every length not yet shown, all at once,
+     their sides lit. */
+  function ring(host, pts, lens, outs) {
+    var list = pts.map(function (p, i) {
+      return side(host, p, pts[(i + 1) % pts.length], { text: T('unitCm', { n: lens[i] }), out: outs[i] });
+    });
+    var seen = [];
+    function hidden(i) { if (seen[i]) return false; seen[i] = true; return true; }
+    var api = { list: list };
+    api.name = function (i) { hidden(i); return anim(sideIn(list[i])); };
+    api.first = function (which, each) {
+      return anim(B.popIn(which.filter(hidden).map(function (i) { return list[i].label; }), each == null ? 0.16 : each));
+    };
+    api.others = function (which) {
+      var idx = (which || list.map(function (x, i) { return i; })).filter(hidden);
+      return Promise.all(idx.map(function (i) { return anim(sideIn(list[i])); }));
+    };
+    return api;
+  }
+
+  /* ---- a perimeter asked outright, in three tries (LxD review) -----------------
+     The answers are never struck out; they come back in another order.
+       1st wrong  a hint (o.hint, a key; o.hintCues(api) its cues), and every
+                  length written on the figure
+       2nd wrong  the sum itself, 4 + 5 + 5 ..., over the answers: add it up
+       3rd wrong  no more asking: the page shows the total
+     o.shape, o.marks, o.ring: the figure, its lengths' group and C.ring;
+     o.pts, o.lens; o.values, o.right (index), o.remind (a key).
+       api.q: the question; api.board(): all of it, to light; api.work(y):
+     the boundary traced and the sum filled in, once; api.total(). */
+  var SUM_TOP = 36, SUM_MID = 110;
+  function perimeter(host, o) {
+    var api = { sum: null, bound: null };
+    var n = o.lens.reduce(function (a, b) { return a + b; }, 0);
+    api.board = function () { return [o.shape, o.marks, api.bound, api.sum && api.sum.el]; };
+    api.work = function (y) {
+      if (api.sum) return anim(B.partPulse([api.bound], 1));
+      api.bound = G.line(host, o.pts[0], o.pts[0], { cls: 'is-bound' });
+      api.bound.setAttribute('d', G.pathOf(o.pts));
+      host.appendChild(o.marks);                    /* the lengths stay over the line */
+      api.sum = sumCard(COL_X, y == null ? SUM_MID : y);
+      return Promise.all([
+        anim(B.growLine(api.bound, 1.6, 'sine.inOut')),
+        o.ring.others(),
+        sumIn(api.sum, o.lens.map(function (len, i) { return { n: len, from: o.ring.list[i].centre }; }))
+      ]).then(function () { sideRest(); });
+    };
+    api.total = function () { return api.sum.total(n); };
+    api.q = question({
+      title: 'qPlus', unit: 'unitCm', values: o.values, right: o.right, remind: o.remind,
+      steps: [
+        function () {
+          return K.sayWith(o.hint, 'no', o.hintCues(api)).then(function () { sideRest(); });
+        },
+        function () {
+          return K.sayWith('tAddWrong', 'no', [
+            ['Add these lengths', api.board, function () { return Promise.all([api.q.titleAway(), api.work(SUM_TOP)]); }]
+          ]).then(function () { api.q.under(api.sum.el); });
+        }
+      ]
+    });
+    return api;
   }
 
   /* ---- geometry for taps ----------------------------------------------------- */
@@ -836,26 +1018,35 @@
      right one from the start until it is touched. */
   function tapPart(o) {
     var d = K.dom();
-    var live = true, busy = false, tapped = false, tries = 0, stopHand = null;
+    var live = true, busy = false, tapped = false, early = false, tries = 0, stopHand = null;
     var parts = [o.right, o.wrong];
     function handOff() { if (stopHand) { stopHand(); stopHand = null; } }
+    function done() {
+      tapped = true;
+      live = false;
+      d.gate.dispatchEvent(new MouseEvent('click'));
+    }
     function onTap(ev) {
-      if (!live || busy) return;
-      handOff();
-      K.ripple(ev, ev.currentTarget);
-      if (ev.currentTarget === o.right.fill) {
-        tapped = true;
-        live = false;
-        B.sfx('click');
-        d.gate.dispatchEvent(new MouseEvent('click'));
+      if (!live) return;
+      var right = ev.currentTarget === o.right.fill;
+      if (busy) {
+        /* the right part, tapped while a wrong tap's reason is still being
+           said: kept, and taken as soon as it has been */
+        if (right && !early) { early = true; K.ripple(ev, ev.currentTarget); B.sfx('click'); }
         return;
       }
+      handOff();
+      K.ripple(ev, ev.currentTarget);
+      if (right) { B.sfx('click'); done(); return; }
       tries++;
       busy = true;
       var shook = anim(B.markWrong(o.wrong.g, 0.2));
       var said = o.onWrong ? o.onWrong(tries) : null;
-      quiet(Promise.all([shook, said]).then(function () { o.wrong.g.classList.remove('is-wrong'); busy = false; },
-                                             function () { busy = false; }));
+      quiet(Promise.all([shook, said]).then(function () {
+        o.wrong.g.classList.remove('is-wrong');
+        busy = false;
+        if (early && live) done(); else nudge();
+      }, function () { busy = false; }));
     }
     parts.forEach(function (s) {
       s.fill.classList.add('is-live');
@@ -864,11 +1055,14 @@
       s.fill.setAttribute('aria-label', T('a11yPart'));
       s.fill.addEventListener('click', onTap);
     });
-    quiet(Flow.wait(o.nudgeAfter == null ? 700 : o.nudgeAfter).then(function () {
-      if (!live) return;
-      var c = o.right.centre();
-      stopHand = W.handNudge(o.right.fill, function () { var q = clientOf(c); return { x: q.x, y: q.y, h: 64 * Math.max(0.8, pxPerUnit()) }; });
-    }));
+    function nudge() {
+      return Flow.wait(o.nudgeAfter == null ? 700 : o.nudgeAfter).then(function () {
+        if (!live || busy || stopHand) return;
+        var c = o.right.centre();
+        stopHand = W.handNudge(o.right.fill, function () { var q = clientOf(c); return { x: q.x, y: q.y, h: 64 * Math.max(0.8, pxPerUnit()) }; });
+      });
+    }
+    quiet(nudge());
     function off() {
       live = false;
       handOff();
@@ -923,7 +1117,15 @@
      unit key such as 'unitCm' for a perimeter), right (index),
      wrongs { index: key }, remind (key), x, y, w; cues { key: function
      giving K.sayWith's cues }: a wrong answer's reason, acted out on the
-     figure as it is said. api.els(): the title and the answers, to light. */
+     figure as it is said; after { key: fn }: what that left on the figure
+     taken off once it has been. api.els(): the title and the answers, to
+     light.
+       steps [fn, fn], instead of wrongs: a question asked steps.length + 1
+     times at most, whatever is pressed. The first wrong answer plays the
+     first step, the second the next; nothing is struck out, and the answers
+     come back reshuffled (pages.js askUntilRight). ask() then resolves
+     { solved }. A step may take the title away (titleAway) and set the
+     answers under a card (under), out of sight. */
   /* The title and the answers share one column (COL_X, COL_W unless o.x,
      o.w say otherwise): the title centred over it, the answers centred
      under it, each CHOICE_W wide (o.cw): an answer is a short number, so a
@@ -949,14 +1151,29 @@
       return Promise.all([t, K.offerChoices(labels, { x: x - cw / 2, y: y + tall + Q_GAP, w: cw })])
         .then(function (r) { api.buttons = r[1]; });
     };
+    api.titleAway = function () { return anim(B.fadeTo([api.title], 0, 0.3)); };
+    api.under = function (el) {
+      if (api.buttons.length) K.place(api.buttons[0].parentNode, x - cw / 2, bottomOf(el) + Q_GAP * 0.7, { anchor: 'topleft', w: cw });
+    };
+    function stepped() {
+      return K.askUntilRight(api.buttons, o.right, {
+        tries: o.steps.length + 1,
+        onWrong: function (i, tries) {
+          var step = o.steps[tries - 1];
+          return step ? step().then(function () { K.unspot(); if (o.remind && tries === 1) K.remind(o.remind); }) : null;
+        }
+      });
+    }
     api.ask = function () {
+      if (o.steps) return stepped();
       return K.askUntilRight(api.buttons, o.right, {
         onWrong: function (i) {
           var key = o.wrongs[i];
           var cues = o.cues && o.cues[key] ? o.cues[key]() : null;
           var said = cues ? K.sayWith(key, 'no', cues) : K.say(key, 'no');
           /* the answers come back to life lit, with the board round them */
-          return said.then(function () { K.unspot(); K.remind(o.remind); });
+          return said.then(function () { return o.after && o.after[key] ? o.after[key]() : null; })
+            .then(function () { K.unspot(); K.remind(o.remind); });
         }
       });
     };
@@ -1061,7 +1278,8 @@
     frame: frame, L: L, measuresL: measuresL, hollow: hollow, dim: dim, areaText: areaText,
     side: side, sideIn: sideIn, sideRest: sideRest, sideLight: sideLight, sideText: sideText, beat: beat,
     zone: zone, zoneIn: zoneIn, zoneOut: zoneOut, flashZones: flashZones,
-    emph: emph, idea: idea, sumCard: sumCard, fly: fly, clientOf: clientOf, figOf: figOf, useSpace: useSpace,
+    takeAway: takeAway, multiply: multiply, ring: ring, perimeter: perimeter,
+    emph: emph, idea: idea, sumCard: sumCard, sumIn: sumIn, fly: fly, clientOf: clientOf, figOf: figOf, useSpace: useSpace,
     dragSnap: dragSnap, tapSides: tapSides, joinPoints: joinPoints, tapPart: tapPart,
     markUp: markUp, cutParts: cutParts, question: question, focusPart: focusPart, centreOf: centreOf, bottomOf: bottomOf, areaL: areaL,
     COL_X: COL_X, COL_W: COL_W

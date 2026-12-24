@@ -1,17 +1,11 @@
 /* ==========================================================================
- * s7-summary.js -- both cuts side by side (storyboard 47), and the end
- *   summary  the vertically cut shape slides in on the left, the
- *            horizontally cut one on the right; each sum card below its
- *            shape; "=" between them; both totals beat; the bottom line
- *   end      only Swifty and Play again: the board is cleared, Swifty glides
- *            from his corner to the middle of the panel (js/swifty.js
- *            finale), celebrates and says well done in his tablet over
- *            him, and Play again comes in under his feet. No recap of the
- *            shape or its numbers.
+ * s7-summary.js -- both cuts side by side (storyboard 47)
+ * The vertically cut shape slides in on the left, the horizontally cut one
+ * on the right; each sum card below its shape; "=" between them; both totals
+ * beat; the bottom line.
  *
- * The summary's lines are said with their cues (K.sayWith): what a line
- * names comes in, or is lit, as it is heard, and the rest of the board
- * steps back. The end has nothing on the board to name.
+ * The lines are said with their cues (K.sayWith): what a line names comes
+ * in, or is lit, as it is heard, and the rest of the board steps back.
  * ========================================================================== */
 (function (global) {
   'use strict';
@@ -126,59 +120,11 @@
     ]);
   }
 
-  /* ======================================================================
-   * The end
-   * ====================================================================== */
-  /* #endActions sits in the lesson, placed in board widths and centred on
-     x: under Swifty's feet (`foot`, from Swifty.finale), or, with no
-     Swifty, in the middle of the panel. */
-  var END_GAP = 1.6;                   /* cqw from his feet to Play again */
-  function placeEnd(foot) {
-    var e = K.dom().endActions || document.getElementById('endActions');
-    var x = foot ? foot.x : 50, y = foot ? foot.y + END_GAP : 30;
-    e.style.left = x.toFixed(2) + 'cqw';
-    e.style.top = y.toFixed(2) + 'cqw';
-    M.set(e, { xPercent: -50 });
-    return e;
-  }
-  function playEnd() {
-    var foot = null;
-    return K.seq([
-      K.wipeBoard,
-      function () {
-        var S = global.Swifty;
-        return Promise.resolve(S && S.finale ? S.finale() : null).then(function (f) { foot = f; });
-      },
-      function () {
-        K.celebrate();
-        return K.say('endWell', 'yes');
-      },
-      function () {
-        K.lessonOver();
-        /* his feet measured again: the line over him may have pushed him down */
-        var S = global.Swifty;
-        var e = placeEnd((S && S.foot && S.foot()) || foot);
-        e.removeAttribute('hidden');
-        var btn = document.getElementById('replayBtn');
-        M.button3d(btn, { edge: 5 });
-        B.controlIn(btn);
-        return Flow.wait(0);
-      }
-    ]);
-  }
-
   global.Pages.addSection({
     name: 'summary',
-    scenes: [
-      { name: 'summary', play: playSummary },
-      { name: 'the end', play: playEnd }
-    ],
+    scenes: [{ name: 'summary', play: playSummary }],
     build: function () { gSum = document.getElementById('figSum'); },
     parts: function () { return [gSum].filter(Boolean); },
-    reset: function () {
-      if (gSum) gSum.textContent = '';
-      var e = document.getElementById('endActions');
-      if (e) e.setAttribute('hidden', '');
-    }
+    reset: function () { if (gSum) gSum.textContent = ''; }
   });
 })(window);

@@ -3,45 +3,5 @@
     "text": "Correct!",
     "start": 0.0,
     "end": 0.64
-  },
-  {
-    "text": "Ten",
-    "start": 1.28,
-    "end": 1.48
-  },
-  {
-    "text": "minus",
-    "start": 1.48,
-    "end": 1.82
-  },
-  {
-    "text": "two",
-    "start": 1.82,
-    "end": 2.2
-  },
-  {
-    "text": "minus",
-    "start": 2.2,
-    "end": 2.56
-  },
-  {
-    "text": "six",
-    "start": 2.56,
-    "end": 3.04
-  },
-  {
-    "text": "equals",
-    "start": 3.04,
-    "end": 3.54
-  },
-  {
-    "text": "two",
-    "start": 3.54,
-    "end": 3.88
-  },
-  {
-    "text": "centimeters.",
-    "start": 3.88,
-    "end": 4.4
   }
 ]

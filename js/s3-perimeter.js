@@ -2,9 +2,9 @@
  * s3-perimeter.js -- the boundary and the perimeter (storyboard slides 14-25)
  * The header says each idea; the board shows it. There are no cards that
  * repeat the header: the shape stands in the middle with its lengths.
- *   boundary      14  the shape is drawn, then its sides lit one at a time
- *                     round the boundary, each length written beside it
- *                 15-16  an orange line runs once round it: the perimeter
+ *   boundary      14  the shape is drawn as its boundary is named
+ *                 15-16  an orange line runs once round it, each side's
+ *                     length written in as the line passes: the perimeter
  *                 17  the join inside is not part of it
  *   perimeter     18  tap each side of the boundary, one by one (the shape
  *                     on the left, the sum on the right)
@@ -40,6 +40,20 @@
     return p;
   }
 
+  /* The line run once round the boundary at an even pace, the length of
+     each side popping in as the line reaches its middle. */
+  function runRound(s) {
+    var secs = global.Motion.fit(2.8, 0.2);
+    var round = s.L.lens.reduce(function (a, b) { return a + b; }, 0), at = 0;
+    var tl = global.Motion.timeline();
+    tl.add(B.growLine(s.bound, secs, 'none'), 0);
+    s.m.list.forEach(function (m, i) {
+      tl.add(B.popIn([m.label]), global.Motion.gap((at + s.L.lens[i] / 2) / round * secs));
+      at += s.L.lens[i];
+    });
+    return tl;
+  }
+
   /* ======================================================================
    * Slides 14-17 -- the boundary
    * ====================================================================== */
@@ -52,12 +66,7 @@
       function () {
         build(s, MIDDLE);
         return K.sayWith('p14Look', null, [
-          ['Look at the boundary', [s.shape, s.marks], function () {
-            return K.seq([
-              function () { return anim(B.drawPoly(s.shape, { time: 1.1 })); },
-              function () { return s.m.show(); }
-            ]);
-          }]
+          ['Look at the boundary', [s.shape], function () { return anim(B.drawPoly(s.shape, { time: 1.6 })); }]
         ]);
       },
 
@@ -65,12 +74,7 @@
       function () {
         s.bound = boundary(s);
         return K.sayWith('p15Perimeter', null, [
-          ['the total length', [s.shape, s.bound, s.marks], function () {
-            return anim(B.growLine(s.bound, 2.2, 'sine.inOut'));
-          }],
-          ['the boundary of a shape', [s.shape, s.bound, s.marks], function () {
-            return anim(B.partPulse([s.bound], 1));
-          }]
+          ['is the total length', [s.shape, s.bound, s.marks], function () { return anim(runRound(s)); }]
         ]);
       },
       function () { return K.handOver(); },
@@ -102,17 +106,15 @@
     var s = {};
     return K.seq([
       K.wipeBoard,
-      function () {
-        build(s, LEFT);
-        return Promise.all([anim(B.showPoly(s.shape, 0.5)), s.m.show(60)]);
-      },
 
       /* ---- 18: tap each side ---------------------------------------------------- */
       function () {
+        build(s, LEFT);
         s.sum = C.sumCard(SUM_X, SUM_Y);
         return K.sayWith('p18Tap', null, [
-          ['find the perimeter', [s.shape, s.marks, s.sum.el], function () { return anim(B.cardIn(s.sum.el)); }],
-          ['Tap each boundary side', [s.shape, s.marks, s.sum.el], function () { return anim(B.partPulse([s.shape.edge], 2)); }]
+          ["Let's find", [s.shape, s.marks], function () { return Promise.all([anim(B.showPoly(s.shape, 0.5)), s.m.show(60)]); }],
+          ['the perimeter', [s.shape, s.marks, s.sum.el], function () { return anim(B.cardIn(s.sum.el)); }],
+          ['Tap each boundary side', [s.shape, s.marks, s.sum.el], function () { return anim(B.partPulse([s.shape.edge], 1)); }]
         ]);
       },
 
@@ -126,12 +128,14 @@
             onSide: function (i, count) {
               var key = SAID[count - 1];
               if (count === 6) {
-                /* the sum read out: its terms breathe as "add the lengths"
-                   is said, the total comes in on "= 38 cm" */
-                return K.sayWith(key, null, [
-                  ['add the lengths', [s.shape, s.marks, s.sum.el], function () { return anim(C.beat(s.sum.terms, 1)); }],
-                  ['= 38 cm', [s.shape, s.marks, s.sum.el], function () { return s.sum.total(38); }]
-                ]);
+                /* the sum read out: each number beats, and its side with
+                   it, as it is said; the total comes in on "= 38 cm" */
+                var all = [s.shape, s.marks, s.sum.el];
+                return K.sayWith(key, null, ['5 + 4', '4 + 5', '5 + 5', '5 + 10', '10 + 9', '9 = 38'].map(function (at, j) {
+                  return [at, all, function () {
+                    return Promise.all([anim(C.beat([s.sum.terms[j]], 1)), anim(B.partPulse([s.m.list[j].line], 1))]);
+                  }, { first: 1 }];
+                }).concat([['= 38 cm', all, function () { return s.sum.total(38); }]]));
               }
               return K.say(key);
             },

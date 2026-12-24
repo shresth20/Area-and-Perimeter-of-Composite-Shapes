@@ -1,32 +1,27 @@
 [
   {
-    "text": "How",
-    "start": 0.0,
-    "end": 0.46
-  },
-  {
-    "text": "wide",
-    "start": 0.46,
-    "end": 0.86
+    "text": "what",
+    "start": 0.21,
+    "end": 0.42
   },
   {
     "text": "is",
-    "start": 0.86,
-    "end": 1.06
+    "start": 0.42,
+    "end": 0.56
   },
   {
     "text": "the",
-    "start": 1.06,
-    "end": 1.26
+    "start": 0.56,
+    "end": 0.78
   },
   {
-    "text": "bottom",
-    "start": 1.26,
-    "end": 1.54
+    "text": "missing",
+    "start": 0.78,
+    "end": 1.04
   },
   {
-    "text": "border?",
-    "start": 1.54,
-    "end": 1.86
+    "text": "width",
+    "start": 1.04,
+    "end": 1.5
   }
 ]

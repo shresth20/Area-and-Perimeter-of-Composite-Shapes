@@ -1,0 +1,82 @@
+[
+  {
+    "text": "not",
+    "start": 0.19,
+    "end": 0.5
+  },
+  {
+    "text": "quite",
+    "start": 0.5,
+    "end": 1.39
+  },
+  {
+    "text": "subtract",
+    "start": 1.39,
+    "end": 1.94
+  },
+  {
+    "text": "the",
+    "start": 1.94,
+    "end": 2.18
+  },
+  {
+    "text": "area",
+    "start": 2.18,
+    "end": 2.48
+  },
+  {
+    "text": "of",
+    "start": 2.48,
+    "end": 2.72
+  },
+  {
+    "text": "the",
+    "start": 2.72,
+    "end": 2.92
+  },
+  {
+    "text": "small",
+    "start": 2.92,
+    "end": 3.2
+  },
+  {
+    "text": "rectangle",
+    "start": 3.2,
+    "end": 3.76
+  },
+  {
+    "text": "from",
+    "start": 3.76,
+    "end": 4.12
+  },
+  {
+    "text": "the",
+    "start": 4.12,
+    "end": 4.32
+  },
+  {
+    "text": "area",
+    "start": 4.32,
+    "end": 4.62
+  },
+  {
+    "text": "of",
+    "start": 4.62,
+    "end": 4.86
+  },
+  {
+    "text": "the",
+    "start": 4.86,
+    "end": 5.06
+  },
+  {
+    "text": "large",
+    "start": 5.06,
+    "end": 5.3
+  },
+  {
+    "text": "rectangle",
+    "start": 5.3,
+    "end": 5.945
+  }
+]

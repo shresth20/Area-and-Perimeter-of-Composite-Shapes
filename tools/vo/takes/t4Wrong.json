@@ -1,0 +1,13 @@
+{
+  "key": "t4Wrong",
+  "text": "Not quite. Subtract the area of the small rectangle from the area of the large rectangle.",
+  "said": "Not quite. Subtract the area of the small rectangle from the area of the large rectangle.",
+  "mood": "wrong",
+  "voice_id": "elevenlabs:Swifty (ivc, s50, sim75)",
+  "model_id": "eleven_v4",
+  "source": "ElevenLabs_2026-12-24T09_38_52_Swifty_ivc_s50_sim75_v4.mp3",
+  "span": [
+    78.36,
+    84.5
+  ]
+}

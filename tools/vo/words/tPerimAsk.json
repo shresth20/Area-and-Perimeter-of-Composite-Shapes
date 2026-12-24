@@ -1,0 +1,42 @@
+[
+  {
+    "text": "what",
+    "start": 0.225,
+    "end": 0.425
+  },
+  {
+    "text": "is",
+    "start": 0.425,
+    "end": 0.585
+  },
+  {
+    "text": "the",
+    "start": 0.585,
+    "end": 0.745
+  },
+  {
+    "text": "perimeter",
+    "start": 0.745,
+    "end": 1.165
+  },
+  {
+    "text": "of",
+    "start": 1.165,
+    "end": 1.485
+  },
+  {
+    "text": "this",
+    "start": 1.485,
+    "end": 1.665
+  },
+  {
+    "text": "composite",
+    "start": 1.665,
+    "end": 2.165
+  },
+  {
+    "text": "shape",
+    "start": 2.165,
+    "end": 2.625
+  }
+]

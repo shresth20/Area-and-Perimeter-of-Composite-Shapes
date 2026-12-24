@@ -8,7 +8,8 @@
  *              the middle of the board; the two simple shapes it is made
  *              of are picked out as the definition is said. The header
  *              holds the definition -- no card repeating it.
- *   remove  4  a smaller rectangle is lifted out of a big one
+ *   remove  4  the learner taps a smaller rectangle, and it is lifted out of
+ *              the big one (LxD review: never on its own)
  *           5  the hollow shape is a composite shape too (no card)
  * Every line is said with its cues (K.sayWith): the thing it names is lit,
  * and acted out, as it is named.
@@ -92,8 +93,20 @@
               function () { return anim(B.partPulse([s.comp.edge], 1)); }
             ]);
           }],
+          /* taken apart, then joined again as "joining" is said */
+          ['can be made', [s.comp, s.zRect, s.zSq], function () {
+            return Promise.all([
+              C.zoneIn(s.zRect), C.zoneIn(s.zSq), anim(B.fadeTo([s.comp.g], 0, 0.3)),
+              anim(B.slideGroup(s.zSq.g, 70, 0, 0.45))
+            ]);
+          }],
+          ['joining', [s.comp, s.zRect, s.zSq], function () {
+            return anim(B.slideGroup(s.zSq.g, 0, 0, 0.5)).then(function () { B.sfx('snap'); });
+          }],
           ['two or more simple shapes', [s.comp, s.zRect, s.zSq], function () {
-            return C.flashZones([s.zRect, s.zSq], 1000);
+            return anim(B.partPulse([s.zRect.edge, s.zSq.edge], 1)).then(function () {
+              return Promise.all([C.zoneOut([s.zRect, s.zSq]), anim(B.fadeTo([s.comp.g], 1, 0.3))]);
+            });
           }]
         ]);
       },
@@ -104,6 +117,20 @@
   /* ======================================================================
    * Slides 4-5 -- a rectangle taken out of the middle
    * ====================================================================== */
+  /* The small rectangle picked up off the big one and carried away. */
+  function takeOut(s, pts) {
+    var c = G.centroid(pts);
+    s.piece.g.classList.add('is-lifted');
+    return K.seq([
+      function () { return anim(B.moveGroup(s.piece.g, { scale: 1.05 }, 0.3, 'power2.out', c.x + ' ' + c.y)); },
+      function () {
+        return Promise.all([
+          anim(B.moveGroup(s.lift, { x: 300, y: -40 }, 0.8, 'power2.in')),
+          anim(B.fadeTo([s.lift], 0, 0.8))
+        ]);
+      }
+    ]);
+  }
   function playRemove() {
     var s = {};
     /* the big rectangle fills the board's height; the hole sits in its middle */
@@ -112,7 +139,7 @@
     return K.seq([
       K.wipeBoard,
 
-      /* ---- 4: take out a smaller rectangle ------------------------------------ */
+      /* ---- 4: tap the smaller rectangle to take it out ------------------------ */
       function () {
         s.big = G.poly(gWarm, O, { tone: 'is-ice' });
         s.white = G.poly(gWarm, I, { tone: 'is-white' });
@@ -124,32 +151,37 @@
         return K.sayWith('w4Remove', null, [
           ["Let's remove", [s.big], function () { return anim(B.drawPoly(s.big, { time: 1.2 })); }],
           ['a smaller rectangle', [s.big, s.piece], function () {
-            return K.seq([
-              function () {
-                M.set(s.piece.fill, { opacity: 0 });
-                return anim(B.drawDashed(s.piece.edge, 0.9));
-              },
-              function () { return anim(B.partPulse([s.piece.edge], 2)); }
-            ]);
-          }]
+            M.set(s.piece.fill, { opacity: 0 });
+            return anim(B.drawDashed(s.piece.edge, 0.9));
+          }],
+          ['this large rectangle', [s.big], function () { return anim(B.partPulse([s.big.edge], 1)); }]
         ]);
       },
       function () {
-        /* the piece is lifted out: underneath, the white hole */
-        var c = G.centroid(I);
+        return K.sayWith('w4Tap', null, [
+          ['the smaller rectangle', [s.big, s.piece], function () { return anim(B.partPulse([s.piece.edge], 2)); }]
+        ]);
+      },
+      function () {
+        return K.turn(function () {
+          return C.tapPart({
+            right: s.piece, wrong: s.big,
+            onWrong: function () {
+              return K.sayWith('w4Wrong', 'no', [
+                ["That's the large rectangle", [s.big], function () { return anim(B.partPulse([s.big.edge], 1)); }],
+                ['Tap the smaller rectangle', [s.big, s.piece], function () { return anim(B.partPulse([s.piece.edge], 1)); }]
+              ]).then(function () { K.unspot(); });
+            }
+          });
+        });
+      },
+      /* tapped: the piece is lifted out as he says well done; underneath,
+         the white hole */
+      function () {
         M.set([s.white.fill, s.hollow.fill, s.hollow.edge, s.hollow.hole, s.piece.fill], { opacity: 1 });
         M.set([s.big.fill, s.big.edge], { opacity: 0 });
-        return K.seq([
-          function () {
-            s.piece.g.classList.add('is-lifted');
-            return anim(B.moveGroup(s.piece.g, { scale: 1.05 }, 0.35, 'power2.out', c.x + ' ' + c.y));
-          },
-          function () {
-            return Promise.all([
-              anim(B.moveGroup(s.lift, { x: 300, y: -40 }, 0.9, 'power2.in')),
-              anim(B.fadeTo([s.lift], 0, 0.9))
-            ]);
-          }
+        return K.sayWith('w2Right', 'yes', [
+          ['Well done', [s.hollow, s.lift], function () { return takeOut(s, I); }]
         ]);
       },
       function () { return K.handOver(); },
@@ -160,8 +192,16 @@
           ['This is also a composite shape', [s.hollow], function () {
             return anim(B.partPulse([s.hollow.edge, s.hollow.hole], 1));
           }],
-          ['removing one shape', [s.hollow], function () { return anim(B.partPulse([s.hollow.hole], 2)); }],
-          ['from another', [s.hollow], function () { return anim(B.partPulse([s.hollow.edge], 2)); }]
+          /* the rectangle back in its place, and out of it again as
+             "removing" is said */
+          ['can also be made', [s.hollow, s.lift], function () {
+            M.set(s.lift, { x: 0, y: 0 });
+            M.set(s.piece.g, { scale: 1 });
+            s.piece.g.classList.remove('is-lifted');
+            return anim(B.fadeTo([s.lift], 1, 0.35));
+          }],
+          ['removing one shape', [s.hollow, s.lift], function () { return takeOut(s, I); }],
+          ['from another', [s.hollow], function () { return anim(B.partPulse([s.hollow.edge], 1)); }]
         ]);
       },
       function () { return K.handOver(); }

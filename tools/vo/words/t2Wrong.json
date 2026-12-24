@@ -1,0 +1,42 @@
+[
+  {
+    "text": "not",
+    "start": 0.19,
+    "end": 0.49
+  },
+  {
+    "text": "quite",
+    "start": 0.49,
+    "end": 1.41
+  },
+  {
+    "text": "cut",
+    "start": 1.41,
+    "end": 1.61
+  },
+  {
+    "text": "the",
+    "start": 1.61,
+    "end": 1.79
+  },
+  {
+    "text": "shape",
+    "start": 1.79,
+    "end": 2.11
+  },
+  {
+    "text": "into",
+    "start": 2.11,
+    "end": 2.43
+  },
+  {
+    "text": "three",
+    "start": 2.43,
+    "end": 2.81
+  },
+  {
+    "text": "rectangles",
+    "start": 2.81,
+    "end": 3.65
+  }
+]

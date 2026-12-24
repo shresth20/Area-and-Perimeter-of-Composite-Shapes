@@ -7,13 +7,13 @@
  * answered, the box goes and the length is written like the others.
  *   lengths L       6  the rectangle-and-square shape: 9, 10 and 5 cm, two
  *                      question marks
- *                   7  the rectangle's width (10 - 5)
- *                   8  the part of the rectangle above the square (9 - 5)
+ *                   7  the missing width (10 - 5)
+ *                   8  the missing length (9 - 5)
  *                   9  well done
  *   border          10 a square cut out of a 15 x 10 rectangle: 15, 10, the
  *                      3 cm and 2 cm gaps (dashed), the square's 6 cm
- *                   11 the border on the right (15 - 3 - 6)
- *                   12 the border at the bottom (10 - 2 - 6)
+ *                   11 the missing length: the gap on the right (15 - 3 - 6)
+ *                   12 the missing width: the gap at the bottom (10 - 2 - 6)
  *                   13 well done
  * ========================================================================== */
 (function (global) {
@@ -25,9 +25,6 @@
   function anim(a) { return Flow.anim(a); }
 
   var g = null;
-  var MINUS = '−';
-  var SETTLE = 1500;     /* ms a right answer stays in its box before it is written on the figure */
-
   function cm(n) { return T('unitCm', { n: n }); }
   function opts(list) {
     return list.map(function (n) { return { key: 'o' + n, text: cm(n) }; });
@@ -48,17 +45,22 @@
       }
     };
   }
-  /* The right answer, a moment in its box; then the box goes and the
-     length is written on the figure the way every other one is -- once the
-     box has gone, so the answer is never seen twice, the box's words over
-     the written ones. */
-  function settle(d, m, n) {
-    return Flow.wait(SETTLE).then(function () {
-      return anim(B.cardOut([d.spot])).then(function () {
+  /* The right answer, worked out on the figure (LxD review: what is
+     explained is shown): the whole length, the known ones laid over it, and
+     what is left carried to the asked side. As it lands the box goes and the
+     length is written there the way every other one is -- once the box has
+     gone, so the answer is never seen twice, the box's words over the
+     written ones. take: C.takeAway. */
+  function settle(d, m, n, take) {
+    return K.seq([
+      /* "Correct!" is under a second: whole and parts come in together */
+      function () { return Promise.all([take.whole(), take.parts(0.12)]); },
+      function () { return Promise.all([take.rest(), anim(B.cardOut([d.spot]))]); },
+      function () {
         if (d.spot.parentNode) d.spot.parentNode.removeChild(d.spot);
-        return anim(C.sideText(m, cm(n)));
-      });
-    });
+        return Promise.all([anim(C.sideText(m, cm(n))), take.away()]);
+      }
+    ]);
   }
   /* A length named: the one named before it let go, its side lit and its
      words written in. */
@@ -74,11 +76,12 @@
   }
   /* A wrong answer's reason, acted out on the figure as it is said; then
      the board back and the question on the header again. reasons: a
-     wrong option's key -> function giving [line key, cues]. */
+     wrong option's key -> function giving [line key, cues, take]. */
   function reason(remindKey, reasons) {
     return function (key) {
       var r = reasons[key]();
-      return K.sayWith(r[0], 'no', r[1]).then(function () { K.unspot(); K.remind(remindKey); });
+      return K.sayWith(r[0], 'no', r[1]).then(function () { return r[2].away(); })
+        .then(function () { K.unspot(); K.remind(remindKey); });
     };
   }
 
@@ -88,6 +91,17 @@
   function playL() {
     var s = {};
     var L = C.L(C.frame(320, 58, 36));           /* 360 x 324: the middle of the board */
+    var k = L.f.k;
+    /* 10 - 5: the square's width off the bottom; what is left, up to the top */
+    function width() {
+      return C.takeAway(g, { whole: [L.F, L.E], parts: [{ seg: [L.J, L.E], from: P(0, -5 * k) }],
+                             rest: [L.F, L.J], to: P(0, -9 * k) });
+    }
+    /* 9 - 5: the square's height off the left side; what is left, to the step */
+    function height() {
+      return C.takeAway(g, { whole: [L.A, L.F], parts: [{ seg: [L.H, L.F], from: P(10 * k, 0) }],
+                             rest: [L.A, L.H], to: P(5 * k, 0) });
+    }
     return K.seq([
       K.wipeBoard,
 
@@ -105,10 +119,10 @@
           ['5 cm', [s.shape, m.side], function () {
             return Promise.all([C.zoneOut(s.zSq), name(m.side)()]);
           }],
-          ['the missing lengths', [s.shape, m.top, m.step], function () {
+          ["Let's find the missing lengths", [s.shape, m.top, m.step], function () {
             C.sideRest();
             return Promise.all([anim(C.sideIn(m.top)), anim(C.sideIn(m.step))])
-              .then(function () { return anim(B.markPulse([m.top.label, m.step.label], 2)); });
+              .then(function () { return anim(B.markPulse([m.top.label, m.step.label], 1)); });
           }]
         ]).then(function () { C.sideRest(); });
       },
@@ -117,10 +131,11 @@
       function () {
         var m = s.m, d;
         function widthWhy() {
+          var take = width();
           return ['m7Wrong10', [
-            ['10 cm is the total width', [s.shape, m.bottom, d.spot], function () { return lens(m.bottom); }],
-            ['the width of the square', [s.shape, m.side, d.spot], function () { return lens(m.side); }]
-          ]];
+            ['10 cm is the total width', [s.shape, m.bottom, d.spot, take], take.whole],
+            ['the side length of the square', [s.shape, m.bottom, m.side, d.spot, take], function () { return take.part(0); }]
+          ], take];
         }
         d = s.d1 = dropdownAt(m.top, 'centre', {
           options: opts([4, 5, 6]), right: 'o5', placeholder: T('qMark'), openOnAsk: true, openDelay: 200,
@@ -132,7 +147,7 @@
           })
         }, { dy: -4 });
         return K.sayWith('m7Ask', null, [
-          ['the width of the rectangle', [s.shape, m.top, d.spot], function () {
+          ['the correct width', [s.shape, m.top, d.spot], function () {
             C.sideLight(m.top);
             return d.show();
           }]
@@ -142,9 +157,9 @@
       function () {
         var m = s.m, d = s.d1;
         K.burstAt(m.top.at.x, m.top.at.y);
+        var take = width();
         return K.sayWith('m7Right', 'yes', [
-          ['Correct', [s.shape, m.top, d.spot], function () { return settle(d, m.top, 5); }, { ink: 'green' }],
-          ['10 ' + MINUS + ' 5 = 5 cm', [s.shape, m.top, m.bottom, m.side], function () { return lens([m.bottom, m.side]); }]
+          ['Correct', [s.shape, m.top, m.bottom, m.side, d.spot, take], function () { return settle(d, m.top, 5, take); }, { ink: 'green' }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); },
@@ -153,10 +168,11 @@
       function () {
         var m = s.m, d;
         function heightWhy() {
+          var take = height();
           return ['m8Wrong9', [
-            ['9 cm is the total height', [s.shape, m.left, d.spot], function () { return lens(m.left); }],
-            ['the height of the square', [s.shape, m.side, d.spot], function () { return lens(m.side); }]
-          ]];
+            ['9 cm is the total height', [s.shape, m.left, d.spot, take], take.whole],
+            ['the height of the square', [s.shape, m.left, m.side, d.spot, take], function () { return take.part(0); }]
+          ], take];
         }
         d = s.d2 = dropdownAt(m.step, 'left', {
           options: opts([4, 5, 6]), right: 'o4', placeholder: T('qMark'), openOnAsk: true, openDelay: 200,
@@ -168,7 +184,7 @@
           })
         });
         return K.sayWith('m8Ask', null, [
-          ['above the square', [s.shape, m.step, d.spot], function () {
+          ['the correct length', [s.shape, m.step, d.spot], function () {
             C.sideLight(m.step);
             return d.show();
           }]
@@ -178,9 +194,9 @@
       function () {
         var m = s.m, d = s.d2;
         K.burstAt(m.step.at.x + 60, m.step.at.y);
+        var take = height();
         return K.sayWith('m8Right', 'yes', [
-          ['Correct', [s.shape, m.step, d.spot], function () { return settle(d, m.step, 4); }, { ink: 'green' }],
-          ['9 ' + MINUS + ' 5 = 4 cm', [s.shape, m.step, m.left, m.side], function () { return lens([m.left, m.side]); }]
+          ['Correct', [s.shape, m.step, m.left, m.side, d.spot, take], function () { return settle(d, m.step, 4, take); }, { ink: 'green' }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); },
@@ -190,8 +206,12 @@
         var m = s.m;
         K.celebrate();
         return K.sayWith('m9Done', 'yes', [
-          ['5 cm wide', [s.shape, m.top], function () { C.sideRest(); C.sideLight(m.top); return lens(m.top); }],
-          ['4 cm tall', [s.shape, m.step], function () { C.sideRest(); C.sideLight(m.step); return lens(m.step); }]
+          /* both the lengths just found, lit together as they are named */
+          ['the missing lengths', [s.shape, m.top, m.step], function () {
+            C.sideRest();
+            C.sideLight([m.top, m.step]);
+            return lens([m.top, m.step]);
+          }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); }
@@ -209,6 +229,18 @@
     /* where the gaps are measured across the border: off the middle, so a
        gap's dots never run on from the 10 cm or 15 cm written there */
     var midY = f(0, 6.5).y, midX = f(4.5, 0).x;
+    /* 15 - 3 - 6 along the top; what is left, down to the gap on the right */
+    function across() {
+      var down = P(0, midY - O[0].y);
+      return C.takeAway(g, { whole: [O[0], O[1]], rest: [f(9, 0), f(15, 0)], to: down,
+                             parts: [{ seg: [f(0, 0), f(3, 0)], from: down }, { seg: [f(3, 0), f(9, 0)], from: P(0, 2 * f.k) }] });
+    }
+    /* 10 - 2 - 6 down the left side; what is left, over to the gap below */
+    function down() {
+      var over = P(midX - O[0].x, 0);
+      return C.takeAway(g, { whole: [O[0], O[3]], rest: [f(0, 8), f(0, 10)], to: over,
+                             parts: [{ seg: [f(0, 0), f(0, 2)], from: over }, { seg: [f(0, 2), f(0, 8)], from: P(3 * f.k, 0) }] });
+    }
     return K.seq([
       K.wipeBoard,
 
@@ -246,10 +278,10 @@
           ['6 cm', [s.hollow, s.m6], name(s.m6)],
           ['3 cm', [s.hollow, s.m3], name(s.m3)],
           ['2 cm', [s.hollow, s.m2], name(s.m2)],
-          ['the missing border widths', [s.hollow, s.qR, s.qB], function () {
+          ["Let's find the missing lengths", [s.hollow, s.qR, s.qB], function () {
             C.sideRest();
             return Promise.all([anim(C.sideIn(s.qR)), anim(C.sideIn(s.qB))])
-              .then(function () { return anim(B.markPulse([s.qR.label, s.qB.label], 2)); });
+              .then(function () { return anim(B.markPulse([s.qR.label, s.qB.label], 1)); });
           }]
         ]).then(function () { C.sideRest(); });
       },
@@ -257,25 +289,26 @@
       /* ---- 11: the border on the right ---------------------------------------- */
       function () {
         var d;
+        /* either wrong length gets the same reason: 3 and 6 taken off the 15
+           as "Subtract carefully" is said */
+        function why(key) {
+          return function () {
+            var take = across();
+            return [key, [
+              ['Not quite', [s.hollow, s.m15, d.spot, take], take.whole],
+              ['Subtract carefully', [s.hollow, s.m15, s.m3, s.m6, d.spot, take], take.parts]
+            ], take];
+          };
+        }
         d = s.d1 = dropdownAt(s.qR, 'centre', {
           options: opts([12, 6, 9]), right: 'o6', placeholder: T('qMark'), openOnAsk: true, openDelay: 200,
           onWrong: reason('m11Ask', {
-            o12: function () {
-              return ['m11Wrong12', [
-                ['the width of the square', [s.hollow, s.m6, d.spot], function () { return lens(s.m6); }],
-                ['as well', [s.hollow, s.m15, s.m3, s.m6, d.spot], function () { return lens([s.m15, s.m3, s.m6]); }]
-              ]];
-            },
-            o9: function () {
-              return ['m11Wrong9', [
-                ['the left border', [s.hollow, s.m3, d.spot], function () { return lens(s.m3); }],
-                ['as well', [s.hollow, s.m15, s.m3, s.m6, d.spot], function () { return lens([s.m15, s.m3, s.m6]); }]
-              ]];
-            }
+            o12: why('m11Wrong12'),
+            o9: why('m11Wrong9')
           })
         }, { dy: -2, cls: 'is-small' });
         return K.sayWith('m11Ask', null, [
-          ['the right border', [s.hollow, s.qR, d.spot], function () {
+          ['the missing length', [s.hollow, s.qR, d.spot], function () {
             C.sideLight(s.qR);
             return d.show();
           }]
@@ -285,10 +318,9 @@
       function () {
         var d = s.d1;
         K.burstAt(s.qR.at.x, s.qR.at.y);
+        var take = across();
         return K.sayWith('m11Right', 'yes', [
-          ['Correct', [s.hollow, s.qR, d.spot], function () { return settle(d, s.qR, 6); }, { ink: 'green' }],
-          ['15 ' + MINUS + ' 3 ' + MINUS + ' 6 = 6 cm', [s.hollow, s.qR, s.m15, s.m3, s.m6],
-            function () { return lens([s.m15, s.m3, s.m6]); }]
+          ['Correct', [s.hollow, s.qR, s.m15, s.m3, s.m6, d.spot, take], function () { return settle(d, s.qR, 6, take); }, { ink: 'green' }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); },
@@ -296,25 +328,24 @@
       /* ---- 12: the border at the bottom --------------------------------------- */
       function () {
         var d;
+        function why(key) {
+          return function () {
+            var take = down();
+            return [key, [
+              ['Not quite', [s.hollow, s.m10, d.spot, take], take.whole],
+              ['Subtract carefully', [s.hollow, s.m10, s.m2, s.m6, s.m6v, d.spot, take], take.parts]
+            ], take];
+          };
+        }
         d = s.d2 = dropdownAt(s.qB, 'left', {
           options: opts([8, 4, 2]), right: 'o2', placeholder: T('qMark'), openOnAsk: true, openDelay: 200, up: true,
           onWrong: reason('m12Ask', {
-            o8: function () {
-              return ['m12Wrong8', [
-                ['the height of the square', [s.hollow, s.m6, s.m6v, d.spot], function () { return lens(s.m6v); }],
-                ['as well', [s.hollow, s.m10, s.m2, s.m6, s.m6v, d.spot], function () { return lens([s.m10, s.m2, s.m6v]); }]
-              ]];
-            },
-            o4: function () {
-              return ['m12Wrong4', [
-                ['the top border', [s.hollow, s.m2, d.spot], function () { return lens(s.m2); }],
-                ['as well', [s.hollow, s.m10, s.m2, s.m6, s.m6v, d.spot], function () { return lens([s.m10, s.m2, s.m6v]); }]
-              ]];
-            }
+            o8: why('m12Wrong8'),
+            o4: why('m12Wrong4')
           })
         }, { cls: 'is-small' });
         return K.sayWith('m12Ask', null, [
-          ['the bottom border', [s.hollow, s.qB, d.spot], function () {
+          ['the missing width', [s.hollow, s.qB, d.spot], function () {
             C.sideLight(s.qB);
             return d.show();
           }]
@@ -324,10 +355,9 @@
       function () {
         var d = s.d2;
         K.burstAt(s.qB.at.x + 60, s.qB.at.y);
+        var take = down();
         return K.sayWith('m12Right', 'yes', [
-          ['Correct', [s.hollow, s.qB, d.spot], function () { return settle(d, s.qB, 2); }, { ink: 'green' }],
-          ['10 ' + MINUS + ' 2 ' + MINUS + ' 6 = 2 cm', [s.hollow, s.qB, s.m10, s.m2, s.m6, s.m6v],
-            function () { return lens([s.m10, s.m2, s.m6v]); }]
+          ['Correct', [s.hollow, s.qB, s.m10, s.m2, s.m6v, d.spot, take], function () { return settle(d, s.qB, 2, take); }, { ink: 'green' }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); },
@@ -336,8 +366,8 @@
       function () {
         K.celebrate();
         return K.sayWith('m13Done', 'yes', [
-          ['The right border is 6 cm wide', [s.hollow, s.qR], function () { C.sideRest(); C.sideLight(s.qR); return lens(s.qR); }],
-          ['the bottom border is 2 cm wide', [s.hollow, s.qB], function () { C.sideRest(); C.sideLight(s.qB); return lens(s.qB); }]
+          ['The width is 6 cm', [s.hollow, s.qR], function () { C.sideRest(); C.sideLight(s.qR); return lens(s.qR); }],
+          ['other has 2 cm width', [s.hollow, s.qB], function () { C.sideRest(); C.sideLight(s.qB); return lens(s.qB); }]
         ]).then(function () { C.sideRest(); });
       },
       function () { return K.handOver(); }

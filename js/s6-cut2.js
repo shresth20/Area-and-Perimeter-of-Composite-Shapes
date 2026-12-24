@@ -40,29 +40,27 @@
     var b = K.choices();
     return q ? [q.title, b.length ? b[0].parentNode : null] : [];
   }
-  function lens(ms) {
-    return anim(B.partPulse(ms.map(function (m) { return m.line || m; }), 1));
-  }
   function rim(parts) {
     return anim(B.partPulse([].concat(parts).map(function (p) { return p.edge; }), 1));
   }
   function wrong(key, cues, remindKey) {
     return K.sayWith(key, 'no', cues).then(function () { K.unspot(); K.remind(remindKey); });
   }
-  /* The reasons for a wrong area of one part: the perimeter, or the two
-     lengths added. */
-  function partCues(part, ms, addKey, added) {
-    var c = {};
-    c.wPerimLB = function () {
+  /* The question of one part's area. A wrong answer's reason: the part's
+     outline traced (that was its perimeter), or the part ruled into 1 cm
+     squares, the two lengths multiplied. sq: C.multiply. */
+  function partQuestion(sq, part, values, addKey, added, remindKey) {
+    var cues = {}, after = { wPerimLB: sq.away };
+    cues.wPerimLB = function () {
       return [
-        ["That's the perimeter", [part], function () { return rim(part); }],
-        ['the length by the breadth', [part].concat(ms), function () { return lens(ms); }]
+        ["That's the perimeter", [part], sq.trace],
+        ['Multiply', sq.els, function () { return sq.away().then(sq.both); }]
       ];
     };
-    c[addKey] = function () {
-      return [[added, [part].concat(ms), function () { return lens(ms); }]];
-    };
-    return c;
+    cues[addKey] = function () { return [[added, sq.els, sq.both]]; };
+    after[addKey] = sq.away;
+    return C.question({ title: 'qShape', values: values, right: 0, wrongs: { 1: 'wPerimLB', 2: addKey },
+                        remind: remindKey, cues: cues, after: after });
   }
 
   function play() {
@@ -115,23 +113,25 @@
       /* ---- 42: the top rectangle's area ---------------------------------------------- */
       function () {
         s.back = C.focusPart(s.pp[0], s.pp[1]);
-        s.q = C.question({ title: 'qShape', values: [20, 18, 9], right: 0,
-                           wrongs: { 1: 'wPerimLB', 2: 'a42Wrong9' }, remind: 'a42Title',
-                           cues: partCues(s.pp[0], [s.m.top, s.m.step], 'a42Wrong9', '5 by 4') });
+        s.sq = C.multiply(s.pp[0], s.m.top, s.m.step, L.f.k);
+        s.q = partQuestion(s.sq, s.pp[0], [20, 18, 9], 'a42Wrong9', '5 by 4', 'a42Title');
         /* the shape to the left, then the question beside it */
         return K.sayWith('a42Ask', null, [
           ['the top rectangle', function () { return [s.pp[0], s.m.top, s.m.step].concat(asked(s.q)); }, null, { ink: 'blue' }]
-        ], function () { return s.slide(0).then(function () { return s.q.show(); }); });
+        ], function () {
+          return Promise.all([s.slide(0), Flow.wait(300).then(function () { return s.q.show(); })]);
+        });
       },
       function () { return s.q.ask(); },
       function () {
         var c = s.pp[0].centre();
         K.burstAt(c.x, c.y);
         return K.sayWith('a42Right', 'yes', [
-          ['5 × 4', [s.pp[0], s.m.top, s.m.step], function () { return lens([s.m.top, s.m.step]); }],
+          ['5 ×', s.sq.els, s.sq.across],
+          ['× 4', s.sq.els, s.sq.down],
           ['= 20 cm²', function () { return [s.pp[0]].concat(s.topWords); }, function () {
             s.topWords = C.areaText(s.words, s.pp[0].centre(), 5, 4, 20);
-            return anim(B.labelsIn(s.topWords, 0.2));
+            return Promise.all([anim(B.labelsIn(s.topWords, 0.2)), s.sq.away()]);
           }, { ink: 'blue' }]
         ], function () { return s.back(); });
       },
@@ -164,9 +164,8 @@
       /* ---- 44: the bottom rectangle's area ------------------------------------------- */
       function () {
         s.back = C.focusPart(s.pp[1], s.pp[0]);
-        s.q = C.question({ title: 'qShape', values: [50, 30, 15], right: 0,
-                           wrongs: { 1: 'wPerimLB', 2: 'a44Wrong15' }, remind: 'a44Title',
-                           cues: partCues(s.pp[1], [s.m.bottom, s.m.side], 'a44Wrong15', '10 by 5') });
+        s.sq = C.multiply(s.pp[1], s.m.bottom, s.m.side, L.f.k);
+        s.q = partQuestion(s.sq, s.pp[1], [50, 30, 15], 'a44Wrong15', '10 by 5', 'a44Title');
         return K.sayWith('a44Ask', null, [
           ['the bottom rectangle', function () { return [s.pp[1], s.m.bottom, s.m.side].concat(asked(s.q)); }, null, { ink: 'green' }]
         ], function () { return s.q.show(); });
@@ -176,10 +175,11 @@
         var c = s.pp[1].centre();
         K.burstAt(c.x, c.y);
         return K.sayWith('a44Right', 'yes', [
-          ['10 × 5', [s.pp[1], s.m.bottom, s.m.side], function () { return lens([s.m.bottom, s.m.side]); }],
+          ['10 ×', s.sq.els, s.sq.across],
+          ['× 5', s.sq.els, s.sq.down],
           ['= 50 cm²', function () { return [s.pp[1]].concat(s.botWords); }, function () {
             s.botWords = C.areaText(s.words, s.pp[1].centre(), 10, 5, 50, { one: true });
-            return anim(B.labelsIn(s.botWords));
+            return Promise.all([anim(B.labelsIn(s.botWords)), s.sq.away()]);
           }, { ink: 'green' }]
         ], function () { return s.back(); });
       },
@@ -214,7 +214,7 @@
           ['20 + 50', function () { return s.pp.concat([s.topWords[1], s.botWords[0]]); }, function () {
             return anim(B.markPulse([s.topWords[1], s.botWords[0]], 1));
           }],
-          ['= 70 cm²', function () { return s.pp.concat([s.words]).concat(asked(s.q)); }]
+          ['= 70 cm²', function () { return s.pp.concat([s.words]).concat(asked(s.q)); }, function () { return rim(s.pp); }]
         ]);
       },
       function () { return K.handOver(); },
